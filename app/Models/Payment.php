@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Payment extends Model
+{
+    protected $fillable = [
+        'order_id',
+        'reference_number',
+        'receipt_image',
+        'status',
+        'rejection_reason'
+    ];
+
+    public function order()
+    {
+        return $this->belongsTo(Order::class);
+    }
+}
