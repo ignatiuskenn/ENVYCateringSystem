@@ -246,6 +246,109 @@
     <!-- ORDERS -->
 
     <div id="orders" class="dashboard-section">
+        <style>
+            #orders { color: #0f172a; }
+            #orders .capacity-calendar-card {
+                padding: 22px !important;
+                border-color: #e2e8f0 !important;
+                border-radius: 16px !important;
+                box-shadow: 0 4px 18px rgba(15,23,42,.04) !important;
+            }
+            #orders .capacity-calendar-card > div:first-child { padding-bottom: 14px !important; border-bottom: 1px solid #f1f5f9 !important; }
+            #orders .orders-calendar-title { display: inline-flex; align-items: center; gap: 9px; color: #0f172a !important; font-size: 16px !important; font-weight: 800 !important; }
+            #orders .orders-calendar-title svg { width: 19px; height: 19px; fill: none; stroke: #800000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+            #orders .calendar-container-grid[style*="text-align: center"] { background: #f8fafc !important; border-radius: 9px !important; }
+            #orders .calendar-day-box { min-height: 82px; border-radius: 9px !important; }
+            #orders .calendar-day-box:not([data-date]) { border-radius: 9px !important; }
+            #orders .calendar-tooltip-panel { border-color: #e2e8f0 !important; border-radius: 12px !important; box-shadow: 0 16px 32px rgba(15,23,42,.14) !important; }
+            #orders .orders-management-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 16px; }
+            #orders .orders-management-title { margin: 0; color: #0f172a; font-size: 21px; font-weight: 800; letter-spacing: -.45px; }
+            #orders .orders-management-caption { margin: 5px 0 0; color: #64748b; font-size: 12.5px; }
+            #orders .orders-add-call-btn { min-height: 42px; flex: 0 0 auto; padding: 10px 15px !important; border-radius: 9px !important; box-shadow: 0 3px 8px rgba(128,0,0,.15); text-transform: none !important; transition: background .15s ease, transform .15s ease; }
+            #orders .orders-add-call-btn:hover { background: #991b1b !important; transform: translateY(-1px); }
+            #orders .orders-add-call-btn svg { width: 16px !important; height: 16px !important; }
+            #orders .order-filters {
+                display: flex !important; flex-direction: row !important; align-items: center; flex-wrap: wrap;
+                gap: 10px !important; margin: 0 0 16px !important; padding: 12px;
+                border: 1px solid #e2e8f0; border-radius: 12px; background: #fff;
+            }
+            #orders .order-filters input {
+                width: auto !important; min-width: 180px; min-height: 40px; flex: 1 1 200px;
+                padding: 9px 12px !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important;
+                background: #fff; color: #0f172a; font-size: 13px;
+            }
+            #orders .order-filters input:focus { border-color: #800000 !important; outline: none; box-shadow: 0 0 0 3px rgba(128,0,0,.07); }
+            #orders .order-filters button {
+                min-height: 40px; padding: 9px 14px !important; border-radius: 8px !important;
+                background: #800000; font-size: 12.5px; font-weight: 750; cursor: pointer;
+            }
+            #orders .order-filters > div { margin-left: auto; }
+            #orders .clear-filter-btn { min-height: 40px; padding: 9px 13px !important; border: 1px solid #e2e8f0; border-radius: 8px !important; background: #f8fafc !important; color: #475569 !important; font-size: 12.5px; }
+            #orders .clear-filter-btn:hover { background: #f1f5f9 !important; }
+            #orders .order-tabs {
+                display: flex; flex-wrap: nowrap; gap: 7px; margin: 0 0 18px; padding: 4px;
+                overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 11px; background: #f8fafc;
+                scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+            }
+            #orders .order-tabs button {
+                flex: 0 0 auto; padding: 9px 13px; border: 1px solid transparent; border-radius: 8px;
+                background: transparent; color: #64748b; font-size: 12px; font-weight: 700; white-space: nowrap;
+                transition: color .15s ease, background .15s ease, box-shadow .15s ease;
+            }
+            #orders .order-tabs button.active { background: #fff; color: #800000; border-color: #f1d7d7; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+            #orders .order-tabs button:hover:not(.active) { background: #eef2f7; color: #1e293b; }
+            #orders .order-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); align-items: stretch; gap: 16px; margin-top: 0; }
+            #orders .order-card {
+                display: flex; flex-direction: column; min-width: 0; margin: 0 !important; padding: 17px !important;
+                border: 1px solid #e2e8f0 !important; border-radius: 14px !important; background: #fff;
+                box-shadow: 0 2px 8px rgba(15,23,42,.035) !important; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+            }
+            #orders .order-card:hover { border-color: #cbd5e1 !important; box-shadow: 0 10px 24px rgba(15,23,42,.07) !important; transform: translateY(-2px); }
+            #orders .order-header { gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
+            #orders .order-header h4 { margin: 0 0 4px; color: #0f172a; font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+            #orders .order-header small { color: #94a3b8; font-size: 11px; }
+            #orders .status-badge { flex: 0 0 auto; padding: 6px 9px !important; border: 1px solid transparent; font-size: 9.5px !important; font-weight: 800 !important; letter-spacing: .35px; }
+            #orders .status-new { background: #fff7ed; border-color: #fed7aa; color: #c2410c; }
+            #orders .status-preparing { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+            #orders .status-ready { background: #f5f3ff; border-color: #ddd6fe; color: #6d28d9; }
+            #orders .status-delivery { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+            #orders .status-completed { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+            #orders .status-cancelled, #orders .status-rejected { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+            #orders .customer-summary { align-items: flex-start; gap: 11px; margin-top: 13px !important; }
+            #orders .customer-avatar { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; background: #fff1f2; color: #800000; font-size: 15px; }
+            #orders .orders-customer-name { display: block; margin: 1px 0 5px; color: #0f172a; font-size: 14px; font-weight: 800; line-height: 1.35; }
+            #orders .orders-customer-meta { display: block; margin-bottom: 7px; color: #64748b; font-size: 12px; font-weight: 600; }
+            #orders .orders-fulfillment-type { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; font-size: 10.5px !important; font-weight: 750 !important; }
+            #orders .orders-fulfillment-type svg, #orders .orders-inline-icon { width: 14px; height: 14px; flex: 0 0 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+            #orders .progress-section { margin-top: 10px; padding: 11px; border: 1px solid #f1f5f9; border-radius: 10px; background: #f8fafc; }
+            #orders .progress-top { margin-bottom: 8px; color: #64748b; font-size: 11px; font-weight: 700; }
+            #orders .progress-top span:last-child { color: #334155; font-weight: 800; }
+            #orders .mini-progress { height: 6px; background: #e2e8f0; }
+            #orders .progress-completed { width: 100%; background: #16a34a; }
+            #orders .progress-cancelled, #orders .progress-rejected { width: 100%; background: #dc2626; }
+            #orders .payment-preview { margin-top: 12px; color: #64748b; font-size: 11px; }
+            #orders .payment-preview > small { display: block; padding: 8px 10px; border: 1px solid #f1f5f9; border-radius: 8px; background: #fff; overflow-wrap: anywhere; }
+            #orders .footer-actions { margin-top: auto !important; padding-top: 12px; }
+            #orders .assigned-driver-indicator-box { border-radius: 9px !important; }
+            #orders .order-card button { border-radius: 8px; }
+            #orders .orders-empty-icon { display: inline-flex; margin-right: 5px; vertical-align: -3px; }
+            #orders .orders-empty-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+            @media (max-width: 700px) {
+                #orders .orders-management-header { align-items: flex-start; }
+                #orders .order-filters { align-items: stretch; }
+                #orders .order-filters input { min-width: 100%; }
+                #orders .order-filters button, #orders .order-filters > div, #orders .clear-filter-btn { width: 100%; }
+                #orders .order-filters > div { margin-left: 0; }
+                #orders .capacity-calendar-card { padding: 14px !important; }
+            }
+            @media (max-width: 460px) {
+                #orders .orders-management-header { flex-direction: column; }
+                #orders .orders-add-call-btn { width: 100%; justify-content: center; }
+                #orders .order-grid { grid-template-columns: minmax(0, 1fr); }
+                #orders .order-tabs button { padding: 8px 11px; }
+            }
+            @media (prefers-reduced-motion: reduce) { #orders .order-card, #orders .order-tabs button, #orders .orders-add-call-btn { transition: none; } #orders .order-card:hover, #orders .orders-add-call-btn:hover { transform: none; } }
+        </style>
 
         <!-- CATERING RESERVATION CAPACITY CALENDAR VIEW WORKSPACE (Batch 1: Structural Setup & Styling) -->
         <style>
@@ -269,8 +372,9 @@
 
         <div class="capacity-calendar-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); text-align: left; box-sizing: border-box; width: 100%;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-                <h3 style="margin: 0; font-size: 15px; color: #800000; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                    📅 {{ \Carbon\Carbon::create($year, $month, 1)->format('F Y') }}
+                <h3 class="orders-calendar-title" style="margin: 0;">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                    {{ \Carbon\Carbon::create($year, $month, 1)->format('F Y') }}
                 </h3>
                 <span style="font-size: 11.5px; font-weight: 600; color: #64748b; background: #f8fafc; padding: 3px 8px; border-radius: 20px; border: 1px solid #e2e8f0;">
                     Cap Limit: <strong>{{ $setting->daily_capacity ?? 5 }} Orders</strong>
@@ -333,8 +437,9 @@
                         <!-- INTERACTIVE POPUP TOOLTIP OVERLAY PANEL: Renders if ANY orders exist (even if cancelled) -->
                         @if($dayOrdersCollection->count() > 0)
                             <div class="calendar-tooltip-panel" style="display: none; position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%); width: 280px; background: #ffffff; border: 1px solid #cbd5e1; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.15); border-radius: 12px; padding: 14px; z-index: 99999; box-sizing: border-box;">
-                                <h4 style="margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase; color: #800000; font-weight: 700; border-bottom: 1px dashed #e2e8f0; padding-bottom: 4px; letter-spacing: 0.3px;">
-                                    📝 Bookings Summary
+                                <h4 style="margin: 0 0 8px 0; font-size: 12px; text-transform: uppercase; color: #800000; font-weight: 700; border-bottom: 1px dashed #e2e8f0; padding-bottom: 4px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                                    Bookings Summary
                                 </h4>
                                 <div style="display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto;">
                                     @foreach($dayOrdersCollection as $ord)
@@ -353,15 +458,28 @@
                                                     </span>
                                                     
                                                     <!-- DYNAMIC UNIVERSAL LABELLING STATUS: Prints indicators directly below fulfillment badges -->
-                                                    <span style="font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px;
+                                                    <span style="font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; display: inline-flex; align-items: center; gap: 4px;
                                                                 color: {{ $ord->order_status === 'completed' ? '#16a34a' : (in_array($ord->order_status, ['cancelled','rejected']) ? '#dc2626' : '#ea580c') }};">
-                                                        @if($ord->order_status === 'new') ⏳ New
-                                                        @elseif($ord->order_status === 'preparing') 👨‍🍳 Preparing
-                                                        @elseif($ord->order_status === 'ready') ✅ Ready
-                                                        @elseif($ord->order_status === 'delivery') 🛵 Delivering
-                                                        @elseif($ord->order_status === 'completed') ✓ Completed
-                                                        @elseif($ord->order_status === 'cancelled') ✕ Cancelled
-                                                        @elseif($ord->order_status === 'rejected') ✕ Rejected
+                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" style="width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true">
+                                                                    @if($ord->order_status === 'new')
+                                                                        <circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.2 1.4"/>
+                                                                    @elseif($ord->order_status === 'preparing')
+                                                                        <path d="M3 9h10a0 0 0 0 1 0 0v1a5 5 0 0 1-10 0V9ZM5 5c0-1 1-1 1-2M9 5c0-1 1-1 1-2M2 15h12"/>
+                                                                    @elseif($ord->order_status === 'ready' || $ord->order_status === 'completed')
+                                                                        <path d="m3 8 3 3 7-7"/>
+                                                                    @elseif($ord->order_status === 'delivery')
+                                                                        <path d="M2 5h8v7H2zM10 8h3l2 2v2h-5z"/><circle cx="5" cy="14" r="1.5"/><circle cx="13" cy="14" r="1.5"/>
+                                                                    @else
+                                                                        <path d="m4 4 8 8M12 4l-8 8"/>
+                                                                    @endif
+                                                                </svg>
+                                                                @if($ord->order_status === 'new') New
+                                                        @elseif($ord->order_status === 'preparing') Preparing
+                                                        @elseif($ord->order_status === 'ready') Ready
+                                                        @elseif($ord->order_status === 'delivery') Delivering
+                                                        @elseif($ord->order_status === 'completed') Completed
+                                                        @elseif($ord->order_status === 'cancelled') Cancelled
+                                                        @elseif($ord->order_status === 'rejected') Rejected
                                                         @endif
                                                     </span>
                                                 </div>
@@ -374,7 +492,10 @@
                                             <div style="background: #f8fafc; padding: 4px 6px; border-radius: 4px; border: 1px solid #f1f5f9; color: #475569; font-size: 11px;">
                                                 @foreach($ord->items as $itm)
                                                     <div style="display: flex; justify-content: space-between;">
-                                                        <span>🍽️ {{ $itm->item_name }}</span>
+                                                        <span style="display: inline-flex; align-items: center; gap: 5px;">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 12px; height: 12px; fill: none; stroke: #94a3b8; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M3 3v7a3 3 0 0 0 6 0V3M6 3v18M18 3v18M18 3a4 4 0 0 0-4 4v4h4"/></svg>
+                                                            {{ $itm->item_name }}
+                                                        </span>
                                                         <strong style="color: #334155;">x{{ $itm->quantity }}</strong>
                                                     </div>
                                                 @endforeach
@@ -389,11 +510,14 @@
             </div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 4px;">
-            <h2 style="margin: 0;">Order Management</h2>
+        <div class="orders-management-header">
+            <div>
+                <h2 class="orders-management-title">Order Management</h2>
+                <p class="orders-management-caption">Review incoming orders and track fulfillment progress.</p>
+            </div>
             
             <!-- 🚀 MANUAL BOOKING ACTION: Open the modal window instantly with an elegant plus icon -->
-            <button type="button" onclick="openManualOrderModal()" style="background: #800000; color: #ffffff; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer; text-transform: uppercase;">
+            <button type="button" class="orders-add-call-btn" onclick="openManualOrderModal()" style="background: #800000; color: #ffffff; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
                 <svg style="width: 14px; height: 14px; fill: #ffffff;" viewBox="0 0 448 512"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>
                 Add Call Order
             </button>
@@ -481,19 +605,25 @@
                     <div class="customer-summary" style="margin-bottom: 12px;"> 
                         <div class="customer-avatar">@if(str_starts_with($order->tracking_number, 'CALL-')){{ strtoupper(substr($order->recipient_name, 0, 1)) }}@else{{ strtoupper(substr($order->customer->name, 0, 1)) }}@endif</div> 
                         <div style="text-align: left;"> 
-                            <strong style="font-size: 14px; color: #1e293b; display: block; margin-bottom: 2px;"> 
+                            <strong class="orders-customer-name"> 
                                 @if(str_starts_with($order->tracking_number, 'CALL-'))
                                     {{ $order->recipient_name }}
                                 @else
                                     {{ $order->customer->name }} 
                                 @endif
                             </strong> 
-                            <span style="font-size: 13px; color: #475569; display: block; margin-bottom: 4px;"> 
+                            <span class="orders-customer-meta"> 
                                 {{ $order->items->count() }} Items • ₱{{ number_format($order->total_amount, 2) }} 
                             </span> 
                             <!-- DYNAMIC ORDER TYPE LOGISTICS LINE DISPLAY --> 
-                            <div style="font-size: 12.5px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; font-weight: 600; background: {{ $order->delivery_type === 'pickup' ? '#eff6ff' : '#f0fdf4' }}; color: {{ $order->delivery_type === 'pickup' ? '#1d4ed8' : '#15803d' }};"> 
-                                <span>{{ $order->delivery_type === 'pickup' ? '🏪 Store Pickup' : '🛵 Home Delivery' }}</span> 
+                            <div class="orders-fulfillment-type" style="background: {{ $order->delivery_type === 'pickup' ? '#eff6ff' : '#f0fdf4' }}; color: {{ $order->delivery_type === 'pickup' ? '#1d4ed8' : '#15803d' }};"> 
+                                @if($order->delivery_type === 'pickup')
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-1.5-6h-15L3 10ZM5 10v10h14V10M9 20v-6h6v6M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg>
+                                    <span>Store Pickup</span>
+                                @else
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+                                    <span>Home Delivery</span>
+                                @endif
                             </div> 
                         </div> 
                     </div>
@@ -538,8 +668,11 @@
                         @if(str_starts_with($order->tracking_number, 'CALL-'))
                             <div style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px; height: 110px; display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; margin-top: 6px;">
                                 <span class="receipt-purged-text" style="display: block; font-size: 12px; color: #64748b; font-style: italic; font-weight: 700; text-align: center; line-height: 1.4;">
-                                    📞 Phone Call Order<br>
-                                    <span style="font-weight: 500; font-size: 11px; color: #94a3b8;">(No Receipt Image)</span>
+                                    <span style="display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                                        <svg class="orders-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.5a15 15 0 0 0 6.4 6.4l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A16 16 0 0 1 4.6 5c0-1.1.9-2 2-2Z"/></svg>
+                                        Phone Call Order
+                                    </span><br>
+                                    <span style="font-weight: 500; font-size: 11px; color: #94a3b8;">No receipt image</span>
                                 </span>
                             </div>
                         @elseif($order->payment)
@@ -585,7 +718,10 @@
                             @else
                                 <!-- Clean fallback label block if an order has no rider upload yet -->
                                 <div style="width: 100%; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px; font-size: 12px; color: #94a3b8; font-weight: 600; text-align: center; box-sizing: border-box;">
-                                    ⏳ No photo uploaded yet
+                                    <span style="display: inline-flex; align-items: center; justify-content: center; gap: 5px;">
+                                        <svg class="orders-inline-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-5-5L5 19"/></svg>
+                                        No photo uploaded yet
+                                    </span>
                                 </div>
                             @endif
                         </div>
@@ -934,7 +1070,8 @@
                                     </button>
 
                                     <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 10px; border-radius: 8px; font-size: 12.5px; color: #78350f; text-align: left; box-sizing: border-box; width: 100%;">
-                                        ⚠️ <strong>Refund Required:</strong> Send money to <strong>{{ $order->recipient_contact ?? $order->customer->phone }}</strong> via GCash, then upload proof below.
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 15px; height: 15px; margin-right: 4px; vertical-align: -3px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                                        <strong>Refund Required:</strong> Send money to <strong>{{ $order->recipient_contact ?? $order->customer->phone }}</strong> via GCash, then upload proof below.
                                     </div>
 
                                     <!-- Instant Refund Proof Processing Upload Form Wrapper -->
@@ -955,13 +1092,17 @@
                                 @else
                                     <!-- Displays this success block once the refund has been cleared by the admin -->
                                     <div style="background: #d1fae5; border: 1px solid #a7f3d0; padding: 10px; border-radius: 8px; font-size: 12.5px; color: #065f46; text-align: left; font-weight: 600; width: 100%; box-sizing: border-box;">
-                                        <span>✅ Refund Processed successfully.</span>
+                                        <span style="display: inline-flex; align-items: center; gap: 5px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" style="width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m5 8 2 2 4-4"/></svg>
+                                            Refund processed successfully.
+                                        </span>
                                         <span style="font-size: 11px; display: block; color: #047857; margin-top: 2px; font-weight: 500;">Ref Code: {{ $order->refund_reference_number }}</span>
                                         
                                         <!-- 🚀 📦 PREMIUM REFUND RECEIPT VIEWER WITH SAFETY LAG FILTERS -->
                                         @if($order->refund_receipt_image && $order->refund_receipt_image !== 'purged_to_save_space.jpg' && !str_contains($order->refund_receipt_image, '[PURGED]'))
                                             <button type="button" onclick="openReceiptModal('{{ asset('storage/' . $order->refund_receipt_image) }}')" style="margin-top: 8px; width: 100%; background: #ffffff; border: 1px solid #a7f3d0; color: #065f46; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; transition: background 0.1s ease;" onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#ffffff'">
-                                                📄 View Refund Slip
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+                                                View Refund Slip
                                             </button>
                                         @else
                                             <span style="display: block; margin-top: 6px; font-size: 11px; color: #047857; font-style: italic; font-weight: 500;">Refund proof deleted to save storage</span>
@@ -1039,33 +1180,137 @@
         .ios-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 2px; bottom: 2px; background-color: white; transition: .2s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
         input:checked + .ios-slider { background-color: #16a34a; }
         input:checked + .ios-slider:before { transform: translateX(16px); }
+
+        /* Menu management surface refresh */
+        #menu { color: #0f172a; }
+        #menu .menu-wrapper { gap: 18px; }
+        #menu .menu-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        #menu .menu-section-title-group { display: flex; align-items: center; gap: 12px; }
+        #menu .menu-section-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 13px; background: #fff1f2; color: #800000; }
+        #menu .menu-section-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        #menu .menu-section-title-copy { min-width: 0; }
+        #menu .menu-main-title { padding: 0; border: 0; color: #0f172a; font-size: 21px; font-weight: 800; letter-spacing: -.45px; text-transform: none; }
+        #menu .menu-section-caption { margin: 4px 0 0; color: #64748b; font-size: 12.5px; line-height: 1.45; }
+        #menu .menu-item-count { padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8fafc; color: #475569; font-size: 11px; font-weight: 800; white-space: nowrap; }
+        #menu .menu-control-panel { display: flex; flex-direction: column; gap: 14px; padding: 15px; border: 1px solid #e2e8f0; border-radius: 13px; background: #fff; }
+        #menu .category-filter-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #475569; font-size: 11px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+        #menu .category-filter-heading span:last-child { color: #94a3b8; font-size: 10px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+        #menu .category-scroll-row { gap: 8px; padding: 2px 1px 5px; }
+        #menu .filter-pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 8px 12px; border-color: #e2e8f0; border-radius: 10px; background: #fff; color: #475569; font-size: 12px; font-weight: 700; transition: color .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+        #menu .filter-pill-btn:hover:not(.active) { border-color: #d7b7b7; background: #fffafa; color: #800000; transform: translateY(-1px); }
+        #menu .filter-pill-btn.active, #menu .filter-pill-btn.active:hover { border-color: #800000; background: #800000; color: #fff !important; box-shadow: 0 3px 8px rgba(128,0,0,.18); }
+        #menu .filter-pill-count { min-width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; border-radius: 999px; background: #f1f5f9; color: #64748b; font-size: 10px; font-weight: 800; line-height: 1; }
+        #menu .filter-pill-btn.active .filter-pill-count { background: rgba(255,255,255,.18); color: #fff; }
+        #menu .filter-pill-btn:focus-visible { outline: 3px solid rgba(128,0,0,.25); outline-offset: 2px; }
+        #menu .menu-filter-summary { margin: -5px 0 0; color: #64748b; font-size: 11px; }
+        #menu .menu-filter-summary strong { color: #334155; }
+        #menu .menu-filter-empty { grid-column: 1 / -1; display: none; padding: 30px 18px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; color: #64748b; text-align: center; font-size: 13px; }
+        #menu .menu-utility-bar { gap: 10px; }
+        #menu .search-input-field { min-height: 42px; padding: 10px 13px; border-color: #cbd5e1; border-radius: 9px; font-size: 13px; }
+        #menu .search-input-field:focus { border-color: #800000; box-shadow: 0 0 0 3px rgba(128,0,0,.08); }
+        #menu .menu-utility-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+        #menu .add-product-action-btn { min-height: 40px; padding: 9px 13px; border-radius: 9px; font-size: 12.5px; box-shadow: 0 2px 6px rgba(128,0,0,.12); transition: background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease; }
+        #menu .add-product-action-btn:hover { opacity: 1; transform: translateY(-1px); }
+        #menu .add-product-action-btn svg { width: 15px !important; height: 15px !important; margin: 0 !important; }
+        #menu .menu-add-category-btn { border-color: #e2e8f0 !important; background: #fff !important; color: #475569 !important; box-shadow: none !important; }
+        #menu .menu-add-category-btn:hover { border-color: #cbd5e1 !important; background: #f8fafc !important; color: #1e293b !important; }
+        #menu .menu-cards-grid-matrix { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 18px; margin-top: 0; align-items: stretch; }
+        #menu .premium-menu-card { border-color: #e2e8f0; border-radius: 15px; box-shadow: 0 2px 9px rgba(15,23,42,.035); }
+        #menu .premium-menu-card:hover { border-color: #cbd5e1; box-shadow: 0 12px 26px rgba(15,23,42,.085); transform: translateY(-3px); }
+        #menu .menu-card-hero-frame { height: 190px; border-color: #f1f5f9; }
+        #menu .menu-card-hero-frame img { transition: transform .3s ease; }
+        #menu .premium-menu-card:hover .menu-card-hero-frame img { transform: scale(1.035); }
+        #menu .menu-card-inner-body { padding: 17px; }
+        #menu .menu-meta-badge-row { margin-bottom: 12px; }
+        #menu .menu-meta-badge-row form { display: flex; align-items: center; }
+        #menu .menu-category-tag { padding: 5px 9px; border-color: #f3d1d1; border-radius: 7px; background: #fff5f5; font-size: 9.5px; letter-spacing: .45px; }
+        #menu .menu-availability { display: inline-flex; align-items: center; gap: 7px; color: #64748b; font-size: 10px; font-weight: 750; white-space: nowrap; }
+        #menu .menu-availability.is-available { color: #15803d; }
+        #menu .menu-availability.is-unavailable { color: #64748b; }
+        #menu .menu-availability .ios-switch { width: 34px; height: 20px; }
+        #menu .menu-availability .ios-slider:before { width: 16px; height: 16px; }
+        #menu .menu-availability input:checked + .ios-slider:before { transform: translateX(14px); }
+        #menu .menu-availability input:focus-visible + .ios-slider { outline: 3px solid rgba(128,0,0,.25); outline-offset: 2px; }
+        #menu .menu-item-h3-title { margin-bottom: 9px; color: #0f172a; font-size: 16px; letter-spacing: -.15px; }
+        #menu .premium-inclusions-list { gap: 6px; margin-bottom: 17px; }
+        #menu .premium-inclusions-list li { color: #475569; font-size: 12px; line-height: 1.45; }
+        #menu .premium-inclusions-list li::before { content: ""; width: 5px; height: 5px; flex: 0 0 5px; margin-top: 6px; border-radius: 50%; background: #b45353; }
+        #menu .menu-serving-pax-line { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; color: #64748b; font-size: 10px; letter-spacing: .35px; }
+        #menu .menu-serving-pax-line svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        #menu .menu-bold-price-tag { margin-bottom: 14px; color: #800000; font-size: 20px; letter-spacing: -.35px; }
+        #menu .menu-action-footer-row { padding-top: 13px; }
+        #menu .menu-solid-edit-trigger { min-height: 39px; border-color: #e2e8f0; border-radius: 9px; color: #334155; font-size: 12px; }
+        #menu .menu-solid-edit-trigger:hover { border-color: #f0caca; background: #fff8f8; color: #800000; }
+        #menu .menu-solid-edit-trigger svg { width: 14px !important; height: 14px !important; fill: currentColor !important; }
+        #menu .menu-empty-state { grid-column: 1 / -1; padding: 42px 20px; border: 1px dashed #cbd5e1; border-radius: 13px; background: #f8fafc; color: #64748b; text-align: center; }
+        @media (max-width: 700px) {
+            #menu .menu-section-heading { align-items: flex-start; }
+            #menu .menu-utility-bar { align-items: stretch; }
+            #menu .search-input-field { min-width: 100%; }
+            #menu .menu-utility-actions { width: 100%; }
+            #menu .menu-utility-actions .add-product-action-btn { flex: 1 1 auto; justify-content: center; }
+            #menu .menu-cards-grid-matrix { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+        }
+        @media (max-width: 460px) {
+            #menu .menu-section-heading { gap: 10px; }
+            #menu .menu-section-icon { width: 38px; height: 38px; flex-basis: 38px; }
+            #menu .menu-main-title { font-size: 19px; }
+            #menu .menu-item-count { font-size: 10px; }
+            #menu .menu-cards-grid-matrix { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #menu .premium-menu-card, #menu .menu-card-hero-frame img, #menu .add-product-action-btn { transition: none; }
+            #menu .premium-menu-card:hover, #menu .add-product-action-btn:hover { transform: none; }
+            #menu .premium-menu-card:hover .menu-card-hero-frame img { transform: none; }
+        }
     </style>
 
     <div id="menu" class="dashboard-section" style="display:none;">
         <div class="menu-wrapper">
             
-            <h2 class="menu-main-title">Menu Management</h2>
+            <div class="menu-section-heading">
+                <div class="menu-section-title-group">
+                    <span class="menu-section-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M17 3v18M17 3a4 4 0 0 0-4 4v4h4"/></svg>
+                    </span>
+                    <div class="menu-section-title-copy">
+                        <h2 class="menu-main-title">Menu Management</h2>
+                        <p class="menu-section-caption">Organize your offerings, availability, and pricing.</p>
+                    </div>
+                </div>
+                <span class="menu-item-count">{{ $menuItems->count() }} {{ \Illuminate\Support\Str::plural('item', $menuItems->count()) }}</span>
+            </div>
 
-            <!-- HORIZONTAL SWIPE CATEGORY NAV BAR FILTER PILLS (UPGRADED WITH SAFE SLUG TRIMMING) -->
-            <div class="category-scroll-row">
-                <!-- Keep the master "All Categories" button static at the front -->
-                <button class="menu-filter filter-pill-btn active" onclick="filterMenu('all')">All Categories</button>
+            <div class="menu-control-panel">
+            <div class="category-filter-heading">
+                <span>Browse categories</span>
+                <span>Choose a category to filter items</span>
+            </div>
+            <div class="category-scroll-row" role="group" aria-label="Filter menu by category">
+                <button type="button" class="menu-filter filter-pill-btn active" aria-pressed="true" onclick="filterMenu('all', this)">
+                    <span>All categories</span>
+                    <span class="filter-pill-count">{{ $menuItems->count() }}</span>
+                </button>
                 
                 <!-- Dynamically pulls every category stored in your database safely without trailing space bugs -->
                 @foreach($categories as $cat)
-                    <button class="menu-filter filter-pill-btn" onclick="filterMenu('{{ strtolower(trim($cat->slug)) }}')">
-                        {{ $cat->name }}
+                    <button type="button" class="menu-filter filter-pill-btn" aria-pressed="false" onclick="filterMenu('{{ strtolower(trim($cat->slug)) }}', this)">
+                        <span>{{ $cat->name }}</span>
+                        <span class="filter-pill-count">{{ $menuItems->where('category_id', $cat->id)->count() }}</span>
                     </button>
                 @endforeach
             </div>
+            <p id="menuFilterSummary" class="menu-filter-summary" aria-live="polite">
+                Showing <strong>{{ $menuItems->count() }}</strong> {{ \Illuminate\Support\Str::plural('item', $menuItems->count()) }}
+            </p>
 
             <!-- SEARCH UTILITY AND QUICK ADD ACTION BAR ROW -->
             <div class="menu-utility-bar">
-                <input type="text" id="menuSearch" class="search-input-field" placeholder="Search menu item by name..." onkeyup="searchMenu()">
+                <input type="search" id="menuSearch" class="search-input-field" placeholder="Search menu item by name..." oninput="searchMenu()" aria-label="Search menu items">
                 
-                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <div class="menu-utility-actions">
                     <!-- NEW ACCESSORY ACTION: Add Category Button Trigger -->
-                    <button type="button" class="add-product-action-btn" onclick="openAddCategoryModal()" style="background: #ffffff; border: 1px solid #cbd5e1; color: #475569; box-shadow: none;">
+                    <button type="button" class="add-product-action-btn menu-add-category-btn" onclick="openAddCategoryModal()">
                         <svg xmlns="http://w3.org" viewBox="0 0 448 512" style="width: 13px; height: 13px; fill: #475569; margin-right: 2px;"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z"/></svg>
                         Add Category
                     </button>
@@ -1077,11 +1322,12 @@
                     </button>
                 </div>
             </div>
+            </div>
 
             <!-- UNIFIED DECK MATRIX INTERACTIVE GRID ROW CARDS START -->
             <div class="menu-cards-grid-matrix">
 
-                @foreach($menuItems as $item)
+                @forelse($menuItems as $item)
                     
                     <div class="premium-menu-card" data-category="{{ strtolower(trim($item->category->slug)) }}">
                         
@@ -1099,10 +1345,13 @@
                                 <!-- iOS-Style Availability Toggle Form Container (References your original form fields exactly) -->
                                 <form method="POST" action="/admin/menu/{{ $item->id }}/toggle" style="margin:0; padding:0;">
                                     @csrf
-                                    <label class="ios-switch">
-                                        <input type="checkbox" onchange="this.form.submit()" {{ $item->status ? 'checked' : '' }}>
-                                        <span class="ios-slider"></span>
-                                    </label>
+                                    <div class="menu-availability {{ $item->status ? 'is-available' : 'is-unavailable' }}">
+                                        <span>{{ $item->status ? 'Available' : 'Hidden' }}</span>
+                                        <label class="ios-switch" title="{{ $item->status ? 'Hide item' : 'Make item available' }}">
+                                            <input type="checkbox" aria-label="{{ $item->status ? 'Hide' : 'Make available' }} {{ $item->name }}" onchange="this.form.submit()" {{ $item->status ? 'checked' : '' }}>
+                                            <span class="ios-slider"></span>
+                                        </label>
+                                    </div>
                                 </form>
                             </div>
 
@@ -1117,7 +1366,10 @@
                                 @endforeach
                             </ul>
 
-                            <div class="menu-serving-pax-line">Capacity: {{ $item->capacity }}</div>
+                            <div class="menu-serving-pax-line">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20"/></svg>
+                                Capacity: {{ $item->capacity }}
+                            </div>
                             <div class="menu-bold-price-tag">₱{{ number_format($item->price, 2) }}</div>
 
                             <!-- Footer Management Edit Trigger Trigger Action -->
@@ -1135,7 +1387,9 @@
                         <div class="modal-content" style="background: #ffffff; width: 100%; max-width: 440px; border-radius: 14px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); text-align: left; position: relative; font-family: inherit;">
                             
                             <!-- Close Window Trigger Button -->
-                            <button type="button" onclick="closeEditModal({{ $item->id }})" style="position: absolute; right: 20px; top: 22px; background: #f1f5f9; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 13px; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; z-index: 10;">✕</button>
+                            <button type="button" onclick="closeEditModal({{ $item->id }})" aria-label="Close edit menu item" style="position: absolute; right: 20px; top: 22px; background: #f1f5f9; border: none; border-radius: 50%; width: 30px; height: 30px; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;">
+                                <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                            </button>
 
                             <!-- Form handles your exact model route configuration fields -->
                             <form method="POST" action="/admin/menu/{{ $item->id }}/update" enctype="multipart/form-data" style="margin: 0; display: flex; flex-direction: column; gap: 14px;">
@@ -1197,20 +1451,33 @@
                             </form>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="menu-empty-state">
+                        <strong style="display: block; margin-bottom: 5px; color: #334155;">No menu items yet</strong>
+                        Add a menu item to start building your offerings.
+                    </div>
+                @endforelse
+                <div id="menuFilterEmpty" class="menu-filter-empty" role="status">
+                    No menu items match this category and search.
+                </div>
             </div> <!-- Closes .menu-cards-grid-matrix -->
 
             <div id="addMenuModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999999; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
                 <div class="modal-content" style="background: #ffffff; width: 100%; max-width: 440px; border-radius: 14px; padding: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); text-align: left; position: relative; font-family: inherit;">
                     
                     <!-- Close Add Window Button -->
-                    <button type="button" onclick="closeAddModal()" style="position: absolute; right: 20px; top: 22px; background: #f1f5f9; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 13px; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 700; z-index: 10;">✕</button>
+                    <button type="button" onclick="closeAddModal()" aria-label="Close add menu item" style="position: absolute; right: 20px; top: 22px; background: #f1f5f9; border: none; border-radius: 50%; width: 30px; height: 30px; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;">
+                        <svg viewBox="0 0 24 24" style="width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;"><path d="m18 6-12 12M6 6l12 12"/></svg>
+                    </button>
 
                     <!-- Form maps exactly to your original action target attributes route lines -->
                     <form method="POST" action="/admin/menu" enctype="multipart/form-data" class="menu-form" style="margin: 0; display: flex; flex-direction: column; gap: 14px;">
                         @csrf
 
-                        <h3 style="margin: 0 0 4px 0; font-size: 16px; color: #800000; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">➕ Add New Menu Item</h3>
+                        <h3 style="margin: 0 0 4px 0; display: flex; align-items: center; gap: 7px; font-size: 16px; color: #800000; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <svg viewBox="0 0 24 24" style="width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;"><path d="M12 5v14M5 12h14"/></svg>
+                            Add New Menu Item
+                        </h3>
 
                         <!-- Category Selector Input Box Element -->
                         <div style="display: flex; flex-direction: column; gap: 4px;">
@@ -1291,19 +1558,73 @@
 
     <!-- DRIVERS -->
 
+    <style>
+        #drivers { padding: 24px; box-sizing: border-box; font-family: inherit; color: #0f172a; }
+        .drivers-workspace { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; width: 100%; text-align: left; }
+        .driver-registration-card, .drivers-fleet-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 18px rgba(15,23,42,.04); box-sizing: border-box; }
+        .driver-registration-card, .drivers-fleet-panel { padding: 22px; }
+        .drivers-card-heading { display: flex; align-items: center; gap: 11px; margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid #f1f5f9; }
+        .drivers-heading-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: #fff1f2; color: #800000; }
+        .drivers-heading-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .drivers-heading-copy { min-width: 0; }
+        .drivers-heading-copy h3 { margin: 0; color: #0f172a; font-size: 16px; font-weight: 800; letter-spacing: -.2px; }
+        .drivers-heading-copy p { margin: 4px 0 0; color: #64748b; font-size: 12px; line-height: 1.45; }
+        .driver-registration-form { display: flex; flex-direction: column; gap: 15px; margin: 0; }
+        .driver-registration-form > div { display: flex; flex-direction: column; gap: 6px; }
+        .driver-registration-form label { color: #334155 !important; font-size: 12.5px !important; font-weight: 700 !important; }
+        .driver-registration-form input { min-height: 42px; padding: 10px 12px !important; border: 1px solid #cbd5e1 !important; border-radius: 9px !important; background: #fff; color: #0f172a; font: inherit; font-size: 13px !important; transition: border-color .15s ease, box-shadow .15s ease; }
+        .driver-registration-form input:focus { border-color: #800000 !important; outline: none; box-shadow: 0 0 0 3px rgba(128,0,0,.08); }
+        .driver-submit-btn { width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 3px; padding: 11px 14px; border: 0; border-radius: 9px; background: #800000; color: #fff; font-size: 13px; font-weight: 750; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+        .driver-submit-btn:hover { background: #991b1b; transform: translateY(-1px); }
+        .driver-submit-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .drivers-fleet-panel { min-width: 0; }
+        .drivers-fleet-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .drivers-count-badge { flex: 0 0 auto; padding: 5px 10px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8fafc; color: #475569; font-size: 11px; font-weight: 800; }
+        .drivers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; width: 100%; }
+        .driver-card { min-width: 0; padding: 17px; border: 1px solid #e2e8f0 !important; border-radius: 13px !important; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.025) !important; display: flex; flex-direction: column; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+        .driver-card:hover { border-color: #cbd5e1 !important; box-shadow: 0 10px 24px rgba(15,23,42,.07) !important; transform: translateY(-2px); }
+        .driver-card-header { display: flex; align-items: center; gap: 11px; min-width: 0; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
+        .driver-avatar { width: 44px !important; height: 44px !important; flex: 0 0 44px; border: 0 !important; border-radius: 13px !important; background: #fff1f2 !important; color: #800000 !important; font-size: 16px !important; font-weight: 800 !important; }
+        .driver-identity { min-width: 0; flex: 1; }
+        .driver-name { display: block; overflow: hidden; color: #0f172a; font-size: 14px; font-weight: 800; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+        .driver-id { display: block; margin-top: 3px; color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; }
+        .driver-status-badge { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 5px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1; white-space: nowrap; }
+        .driver-status-badge svg { width: 7px; height: 7px; fill: currentColor; }
+        .driver-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 14px 0; }
+        .driver-detail-item { min-width: 0; padding: 10px; border: 1px solid #f1f5f9; border-radius: 9px; background: #f8fafc; }
+        .driver-detail-label { display: block; margin-bottom: 5px; color: #64748b; font-size: 10px; font-weight: 700; letter-spacing: .25px; text-transform: uppercase; }
+        .driver-detail-value { display: block; overflow: hidden; color: #1e293b; font-size: 12px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+        .driver-detail-value.driver-total-value { color: #800000; }
+        .driver-attendance-control { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #f1f5f9; }
+        .driver-attendance-control > span { color: #475569; font-size: 11px; font-weight: 700; }
+        .driver-attendance-control select { max-width: 155px; padding: 7px 9px !important; border: 1px solid #cbd5e1 !important; border-radius: 8px !important; background: #fff !important; font-size: 11px !important; font-weight: 700 !important; cursor: pointer; }
+        .driver-card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+        .driver-card-actions button { min-height: 36px; border-radius: 8px !important; }
+        .drivers-empty-state { grid-column: 1 / -1; padding: 38px 20px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; color: #64748b; text-align: center; }
+        @media (max-width: 920px) { .drivers-workspace { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 520px) { #drivers { padding: 14px; } .driver-registration-card, .drivers-fleet-panel { padding: 17px; } .drivers-grid { grid-template-columns: minmax(0, 1fr); } }
+        @media (prefers-reduced-motion: reduce) { .driver-card, .driver-submit-btn { transition: none; } .driver-card:hover, .driver-submit-btn:hover { transform: none; } }
+    </style>
+
     <!-- DRIVERS MANAGEMENT TERMINAL CONTAINER WORKSPACE (Batch 1: Registration Form Terminal) -->
-    <div id="drivers" class="dashboard-section" style="display:none; padding: 20px; box-sizing: border-box; font-family: inherit;">
+    <div id="drivers" class="dashboard-section" style="display:none;">
         
             <!-- UPGRADED RESPONSIVE AUTO-GRID WORKSPACE (Direct Safe Replacement) -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: flex-start; text-align: left; width: 100%;">
+        <div class="drivers-workspace">
             
             <!-- COLUMN 1: VERTICAL DRIVER REGISTRATION TERMINAL FORM CARD -->
-            <div class="driver-registration-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); width: 100%; box-sizing: border-box;">
-                <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 16px; color: #800000; font-weight: 700; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px;">
-                    ➕ Register New Driver
-                </h3>
+            <div class="driver-registration-card">
+                <div class="drivers-card-heading">
+                    <span class="drivers-heading-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </span>
+                    <div class="drivers-heading-copy">
+                        <h3>Register New Driver</h3>
+                        <p>Create a driver account and add them to your fleet.</p>
+                    </div>
+                </div>
                 
-                <form method="POST" action="/admin/drivers" style="margin: 0; display: flex; flex-direction: column; gap: 12px;">
+                <form method="POST" action="/admin/drivers" class="driver-registration-form">
                     @csrf
                     
                     <div style="display: flex; flex-direction: column; gap: 4px;">
@@ -1349,91 +1670,84 @@
                         <input type="text" name="plate_number" placeholder="e.g., 123-ABC or MV File" style="padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; width: 100%; box-sizing: border-box;" required>
                     </div>
 
-                    <button type="submit" style="width: 100%; background: #800000; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.1s ease; margin-top: 6px;">
+                    <button type="submit" class="driver-submit-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                         Register Driver Account
                     </button>
                 </form>
             </div>
 
             <!-- COLUMN 2: ACTIVE TEAM FLEET MONITOR GRID PANEL -->
-            <div style="display: flex; flex-direction: column; gap: 14px; width: 100%; box-sizing: border-box;">
-                <h3 style="margin: 0; font-size: 16px; color: #334155; font-weight: 700; padding-bottom: 8px; border-bottom: 2px solid #f1f5f9;">
-                    🏍️ Your Drivers
-                </h3>
+            <div class="drivers-fleet-panel">
+                <div class="drivers-fleet-heading">
+                    <div class="drivers-card-heading" style="margin: 0; padding: 0; border: 0;">
+                        <span class="drivers-heading-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="m8.5 16.5 3-7h4l3 7M9.5 13.5h7M13 9.5l-2-3H8"/></svg>
+                        </span>
+                        <div class="drivers-heading-copy">
+                            <h3>Your Drivers</h3>
+                            <p>Manage availability and delivery activity.</p>
+                        </div>
+                    </div>
+                    <span class="drivers-count-badge">{{ $drivers->count() }} {{ \Illuminate\Support\Str::plural('driver', $drivers->count()) }}</span>
+                </div>
                 
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; width: 100%;">
+                <div class="drivers-grid">
                     @forelse($drivers as $driver)
-                        <div class="driver-card" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01); display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                        <div class="driver-card">
                             
                             <div>
-                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                                    <div style="width: 42px; height: 42px; border-radius: 50%; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #475569; font-size: 15px;">
+                                <div class="driver-card-header">
+                                    <div class="driver-avatar" style="display: flex; align-items: center; justify-content: center;">
                                         {{ strtoupper(substr($driver->user->name ?? 'D', 0, 1)) }}
                                     </div>
-                                    <div style="text-align: left; flex: 1;">
-                                        <strong style="font-size: 14.5px; color: #1e293b; display: block; line-height: 1.2;">{{ $driver->user->name }}</strong>
-                                        <span style="font-size: 11.5px; color: #64748b; font-family: monospace; font-weight: 600;">ID: #DR-00{{ $driver->id }}</span>
+                                    <div class="driver-identity">
+                                        <strong class="driver-name">{{ $driver->user->name }}</strong>
+                                        <span class="driver-id">ID: #DR-00{{ $driver->id }}</span>
                                     </div>
                                     
-                                    <!-- REAL VECTOR SVG ICON STATUS PIN INDICATOR -->
-                                    <svg xmlns="http://w3.org" viewBox="0 0 24 24" style="width: 10px; height: 10px; fill: {{ $driver->status === 'available' ? '#16a34a' : ($driver->status === 'on_delivery' ? '#ea580c' : '#dc2626') }}; flex-shrink: 0;">
-                                        <circle cx="12" cy="12" r="12"/>
-                                    </svg>
+                                    <span class="driver-status-badge" style="color: {{ $driver->status === 'available' ? '#15803d' : ($driver->status === 'on_delivery' ? '#c2410c' : '#b91c1c') }}; background: {{ $driver->status === 'available' ? '#f0fdf4' : ($driver->status === 'on_delivery' ? '#fff7ed' : '#fef2f2') }};">
+                                        <svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="4"/></svg>
+                                        {{ $driver->status === 'available' ? 'Available' : ($driver->status === 'on_delivery' ? 'On Delivery' : 'Off Duty') }}
+                                    </span>
                                 </div>
 
-                                <!-- Middle Rows: Metadata Operational Grid Rows Layout -->
-                                <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #334155; border-top: 1px dashed #f1f5f9; padding-top: 10px; margin-bottom: 14px;">
+                                <div class="driver-details-grid">
+                                    <div class="driver-detail-item">
+                                        <span class="driver-detail-label">Phone</span>
+                                        <strong class="driver-detail-value">{{ $driver->phone_number ?? 'None' }}</strong>
+                                    </div>
+                                    <div class="driver-detail-item">
+                                        <span class="driver-detail-label">Plate number</span>
+                                        <strong class="driver-detail-value" style="text-transform: uppercase;">{{ $driver->plate_number }}</strong>
+                                    </div>
+                                    <div class="driver-detail-item">
+                                        <span class="driver-detail-label">Deliveries today</span>
+                                        <strong class="driver-detail-value">{{ $driver->daily_deliveries }}</strong>
+                                    </div>
+                                    <div class="driver-detail-item">
+                                        <span class="driver-detail-label">Total deliveries</span>
+                                        <strong class="driver-detail-value driver-total-value">{{ $driver->total_deliveries }}</strong>
+                                    </div>
+                                </div>
                                     
-                                    <!-- NEW EXPLICIT DRIVER STATUS TEXT LINE -->
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
-                                        <span style="color: #64748b;">Driver Status:</span>
-                                        <span style="font-weight: 700; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;
-                                                    color: {{ $driver->status === 'available' ? '#16a34a' : ($driver->status === 'on_delivery' ? '#ea580c' : '#dc2626') }};">
-                                            <!-- Sharp nested SVG vector accent dot -->
-                                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" style="width: 7px; height: 7px; fill: currentColor; flex-shrink: 0;">
-                                                <circle cx="12" cy="12" r="12"/>
-                                            </svg>
-                                            {{ $driver->status === 'available' ? 'Available' : ($driver->status === 'on_delivery' ? 'On Delivery' : 'Absent (Off-Duty)') }}
-                                        </span>
-                                    </div>
-
-                                    <div style="display: flex; justify-content: space-between;">
-                                        <span style="color: #64748b;">Phone:</span>
-                                        <strong>{{ $driver->phone_number ?? 'None' }}</strong>
-                                    </div>
-                                    <div style="display: flex; justify-content: space-between;">
-                                        <span style="color: #64748b;">Plate Number:</span>
-                                        <strong style="text-transform: uppercase;">{{ $driver->plate_number }}</strong>
-                                    </div>
-                                    <div style="display: flex; justify-content: space-between;">
-                                        <span style="color: #64748b;">Deliveries Today:</span>
-                                        <strong style="color: #1e293b;">{{ $driver->daily_deliveries }}</strong>
-                                    </div>
-                                    <div style="display: flex; justify-content: space-between;">
-                                        <span style="color: #64748b;">Total Delivery:</span>
-                                        <strong style="color: #800000;">{{ $driver->total_deliveries }}</strong>
-                                    </div>
-                                    
-                                    <!-- DYNAMIC ATTENDANCE STATUS DROPDOWN CONTROLLER TOGGLER INPUT -->
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; border-top: 1px solid #f8fafc; padding-top: 6px;">
-                                        <span style="color: #475569; font-weight: 700; font-size: 12px;">Attendance Status:</span>
+                                <div class="driver-attendance-control">
+                                        <span>Attendance status</span>
                                         
                                         <!-- Appended ?tab=drivers parameter directly to form route path -->
                                         <form method="POST" action="/admin/drivers/{{ $driver->id }}/toggle-status?tab=drivers" style="margin: 0; padding: 0;">
                                             @csrf
-                                            <select name="status" onchange="this.form.submit()" style="font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; cursor: pointer; outline: none;
-                                                        color: {{ $driver->status === 'available' ? '#16a34a' : ($driver->status === 'on_delivery' ? '#ea580c' : '#dc2626') }};">
+                                            <select name="status" onchange="this.form.submit()" style="color: {{ $driver->status === 'available' ? '#16a34a' : ($driver->status === 'on_delivery' ? '#ea580c' : '#dc2626') }};">
                                                 <option value="available" {{ $driver->status === 'available' ? 'selected' : '' }}>Available</option>
                                                 <option value="on_delivery" {{ $driver->status === 'on_delivery' ? 'selected' : '' }} disabled>On Delivery</option>
                                                 <option value="inactive" {{ $driver->status === 'inactive' ? 'selected' : '' }}>Absent (Off-Duty)</option>
                                             </select>
                                         </form>
-                                    </div>
                                 </div>
                             </div>
 
                             <!-- Footer Rows: Balanced Action Management Edit and Delete Buttons Flex Row -->
-                            <div style="display: flex; gap: 8px; border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: auto;">
+                            <div class="driver-card-actions">
                                 <!-- Edit Trigger Button (SVG icon integrated safely) -->
                                 <button type="button" onclick="openEditDriverModal({ id: '{{ $driver->id }}', name: '{{ addslashes($driver->user->name) }}', phone: '{{ $driver->phone_number }}', plate: '{{ addslashes($driver->plate_number) }}' })" style="flex: 1; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 6px; padding: 8px; font-size: 12.5px; font-weight: 700; color: #475569; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
                                     <svg xmlns="http://w3.org" viewBox="0 0 512 512" style="width: 13px; height: 13px; fill: #475569;"><path d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L362.3 51.7l97.9 97.9 30.1-30.1c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.8 15.7-7.4 21.9-13.5L437.7 172.3 339.8 74.4 172.4 241.7zM96 64C43 64 0 107 0 160V416c0 53 43 96 96 96H352c53 0 96-43 96-96V320c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V160c0-17.7 14.3-32 32-32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H96z"/></svg>
@@ -1454,8 +1768,9 @@
                     @empty
 
                         <!-- Fallback Placeholder -->
-                        <div style="grid-column: 1 / -1; background: #f8fafc; border: 2px dashed #cbd5e1; padding: 30px; border-radius: 12px; color: #64748b; font-weight: 500; font-size: 13.5px; text-align: center;">
-                            No drivers registered yet.
+                        <div class="drivers-empty-state">
+                            <strong style="display: block; margin-bottom: 5px; color: #334155;">No drivers yet</strong>
+                            Register your first driver using the form to get your fleet started.
                         </div>
                     @endforelse
                 </div>
@@ -1467,222 +1782,425 @@
     <!-- SETTINGS -->
 
     <!-- =========================================================================
-        ⚙️ PREMIUM SIDE-BY-SIDE E-COMMERCE CONFIGURATION TERMINAL (Batch 1: Framework Styles)
+        ⚙️ MODERN CLEAN AESTHETIC SETTINGS & OPERATIONAL CONSOLE
         ========================================================================= -->
     <style>
-        /* Modern E-Commerce Core Structure Layout Grid */
-        .settings-console-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; text-align: left; align-items: start; box-sizing: border-box; }
-        .settings-panel-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01); display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; box-sizing: border-box; width: 100%; }
-        .settings-panel-card:last-child { margin-bottom: 0; }
+        /* Modern Settings Layout System */
+        .settings-console-layout { display: flex; flex-direction: column; gap: 24px; width: 100%; box-sizing: border-box; text-align: left; }
         
-        /* Modern Structured Header Typography Elements */
-        .settings-main-title { margin: 0 0 4px 0; font-size: 20px; color: #800000; font-weight: 800; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; text-align: left; }
-        .settings-card-header-line { margin: 0; font-size: 15px; font-weight: 800; color: #1e293b; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; }
-        .settings-card-subtitle { margin: -10px 0 6px 0; font-size: 12px; color: #64748b; font-weight: 500; line-height: 1.4; text-align: left; }
-
-        /* Unified Form Controls and Form Groups Grid Elements */
-        .settings-input-wrapper { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; box-sizing: border-box; }
-        .settings-field-label { font-size: 13px; font-weight: 700; color: #475569; margin: 0; }
-        .settings-clean-field { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; width: 100%; box-sizing: border-box; color: #1e293b; font-weight: 600; outline: none; background: #ffffff; transition: border-color 0.15s ease; }
-        .settings-clean-field:focus { border-color: #800000; }
-        .settings-clean-field[readonly] { background: #f8fafc; color: #64748b; cursor: not-allowed; }
-        textarea.settings-clean-field { resize: vertical; min-height: 80px; font-family: inherit; }
-
-        /* Premium Actions Triggers Buttons Deck */
-        .settings-action-submit-btn { background: #800000; color: #ffffff; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.1s ease; width: 100%; text-align: center; box-shadow: 0 4px 6px -1px rgba(128,0,0,0.15); display: block; }
-        .settings-action-submit-btn:hover { opacity: 0.9; }
-        .settings-mini-action-btn { background: #800000; color: #ffffff; border: none; border-radius: 6px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity 0.1s ease; display: inline-flex; align-items: center; justify-content: center; }
-        .settings-mini-action-btn:hover { opacity: 0.9; }
-
-        /* Premium Structured E-Commerce Log Data Tables System */
-        .settings-premium-data-table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 4px; }
-        .settings-premium-data-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; letter-spacing: 0.3px; }
-        .settings-premium-data-table td { font-size: 13px; color: #334155; padding: 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; vertical-align: middle; }
-        .settings-premium-data-table tr:last-child td { border-bottom: none; }
+        /* Section Header Banner */
+        .settings-header-banner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; padding-bottom: 4px; }
+        .settings-title-group { display: flex; flex-direction: column; gap: 4px; }
+        .settings-heading-title { margin: 0; font-size: 22px; color: #0f172a; font-weight: 800; letter-spacing: -0.4px; display: flex; align-items: center; gap: 10px; }
+        .settings-title-icon-badge { width: 30px; height: 30px; border-radius: 8px; background: #800000; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(128,0,0,0.25); }
+        .settings-subheading-caption { margin: 0; font-size: 13px; color: #64748b; font-weight: 500; }
         
-        /* Modals Backdrops Overlays Framework Keyframes */
-        .settings-modal-backdrop-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px; box-sizing: border-box; }
-        .settings-modal-content-card { background: #ffffff; padding: 28px 24px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); position: relative; display: flex; flex-direction: column; gap: 16px; animation: settingsModalSlideIn 0.2s ease-out; box-sizing: border-box; }
-        @keyframes settingsModalSlideIn { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        /* Two-Column Harmonious Grid Layout */
+        .settings-two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; box-sizing: border-box; align-items: start; }
+        .settings-column-stack { display: flex; flex-direction: column; gap: 24px; width: 100%; box-sizing: border-box; }
 
-        /* 📱 ADVANCED INTUITIVE SCREEN ADAPTABILITY MEDIA OVERRIDES */
-        @media screen and (max-width: 900px) {
-            .settings-console-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
-            .settings-panel-card { padding: 16px !important; border-radius: 12px !important; }
+        /* Unified Card Surface */
+        .settings-surface-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(15,23,42,0.03), 0 4px 12px rgba(15,23,42,0.02); display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; width: 100%; position: relative; }
+        .settings-surface-card:hover { border-color: #cbd5e1; }
+        
+        /* Card Header & Icon Avatars */
+        .settings-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; width: 100%; box-sizing: border-box; }
+        .settings-card-identity { display: flex; align-items: center; gap: 12px; }
+        .settings-icon-avatar { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .settings-card-title-box { display: flex; flex-direction: column; gap: 2px; }
+        .settings-card-title { margin: 0; font-size: 15.5px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px; }
+        .settings-card-desc { margin: 0; font-size: 12px; color: #64748b; font-weight: 500; line-height: 1.4; }
+
+        /* Clean Form Controls */
+        .settings-form-stack { display: flex; flex-direction: column; gap: 16px; width: 100%; margin: 0; }
+        .settings-input-group { display: flex; flex-direction: column; gap: 6px; width: 100%; text-align: left; box-sizing: border-box; }
+        .settings-label { font-size: 12.5px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px; }
+        .settings-label-helper { font-size: 11px; font-weight: 500; color: #94a3b8; }
+        .settings-input-field { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; width: 100%; box-sizing: border-box; color: #0f172a; font-weight: 600; outline: none; background: #ffffff; transition: all 0.15s ease; }
+        .settings-input-field:focus { border-color: #800000; box-shadow: 0 0 0 3px rgba(128,0,0,0.08); }
+        .settings-input-field[readonly] { background: #f8fafc; color: #64748b; cursor: default; }
+        textarea.settings-input-field { resize: vertical; min-height: 76px; font-family: inherit; line-height: 1.5; }
+
+        /* Interactive Buttons */
+        .settings-primary-btn { background: #800000; color: #ffffff; border: none; padding: 11px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 2px 6px rgba(128,0,0,0.18); width: 100%; }
+        .settings-primary-btn:hover { background: #991b1b; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(128,0,0,0.22); }
+        .settings-primary-btn:active { transform: translateY(0); }
+        
+        .settings-header-action-btn { background: #f8fafc; border: 1px solid #cbd5e1; color: #1e293b; border-radius: 8px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease; white-space: nowrap; }
+        .settings-header-action-btn:hover { background: #800000; border-color: #800000; color: #ffffff; transform: translateY(-1px); }
+        .settings-header-action-btn:active { transform: translateY(0); }
+
+        /* Action Chips & Table Buttons */
+        .settings-chip-btn { padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; border: 1px solid transparent; background: transparent; text-decoration: none; transition: all 0.15s ease; }
+        .settings-chip-edit { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+        .settings-chip-edit:hover { background: #dbeafe; border-color: #93c5fd; }
+        .settings-chip-delete { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+        .settings-chip-delete:hover { background: #fee2e2; border-color: #fca5a5; }
+        .settings-chip-unlock { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+        .settings-chip-unlock:hover { background: #fef3c7; border-color: #fcd34d; }
+
+        /* Data Tables */
+        .settings-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid #f1f5f9; }
+        .settings-clean-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+        .settings-clean-table thead tr { background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+        .settings-clean-table th { padding: 11px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; }
+        .settings-clean-table tbody tr { border-bottom: 1px solid #f1f5f9; transition: background 0.15s ease; }
+        .settings-clean-table tbody tr:hover { background: #f8fafc; }
+        .settings-clean-table tbody tr:last-child { border-bottom: none; }
+        .settings-clean-table td { padding: 12px 14px; vertical-align: middle; color: #334155; font-weight: 600; }
+
+        /* Capacity Display Widget */
+        .capacity-stat-widget { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .capacity-number-badge { font-size: 28px; font-weight: 800; color: #0f172a; line-height: 1; letter-spacing: -0.5px; display: flex; align-items: baseline; gap: 4px; }
+        .capacity-number-badge span { font-size: 13px; font-weight: 600; color: #64748b; }
+
+        /* QR Code Display Card */
+        .qr-display-box { display: flex; align-items: center; gap: 16px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 14px; }
+        .qr-thumbnail-img { width: 90px; height: 90px; object-fit: contain; border-radius: 8px; background: #ffffff; padding: 4px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,23,42,0.05); }
+        .qr-status-info { display: flex; flex-direction: column; gap: 4px; }
+
+        /* Modern Modal System */
+        .settings-modal-backdrop-layer { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; background: rgba(15, 23, 42, 0.45) !important; backdrop-filter: blur(6px) !important; display: none; align-items: center !important; justify-content: center !important; z-index: 99999 !important; padding: 16px !important; box-sizing: border-box !important; }
+        .settings-modal-content-card { background: #ffffff; padding: 26px; border-radius: 18px; width: 100%; max-width: 440px; box-shadow: 0 25px 30px -5px rgba(15,23,42,0.15), 0 15px 15px -5px rgba(15,23,42,0.06); position: relative; display: flex; flex-direction: column; gap: 18px; animation: settingsModalZoomIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); box-sizing: border-box; text-align: left; }
+        @keyframes settingsModalZoomIn { from { transform: scale(0.96) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .settings-modal-close-x { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; border-radius: 8px; background: #f1f5f9; border: none; color: #64748b; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s ease; }
+        .settings-modal-close-x:hover { background: #fee2e2; color: #dc2626; }
+
+        /* Responsive Screen Breakpoints */
+        @media screen and (max-width: 960px) {
+            .settings-two-col-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+            .settings-surface-card { padding: 18px !important; border-radius: 14px !important; }
+            .capacity-stat-widget { flex-direction: column; align-items: flex-start; }
         }
-
-                /* 🚀 ENFORCED LAYOUT EXCLUSIVITY ISOLATION OVERRIDE SYSTEM RULES */
-        .settings-modal-backdrop-layer.settings-override-isolated {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            display: none; /* Controlled dynamically via your custom javascript onclick triggers */
-            align-items: center !important;
-            justify-content: center !important;
-            background: rgba(15, 23, 42, 0.4) !important;
-            backdrop-filter: blur(4px) !important;
-            z-index: 99999 !important;
-            padding: 16px !important;
-            box-sizing: border-box !important;
-        }
-        
     </style>
 
     <div id="settings" class="dashboard-section" style="display:none; width: 100%; box-sizing: border-box;">
-        <h2 class="settings-main-title">Business Console & Operational Settings</h2>
-        
-        <div class="settings-console-grid">
+        <div class="settings-console-layout">
+            
+            <!-- SECTION HEADER BANNER -->
+            <div class="settings-header-banner">
+                <div class="settings-title-group">
+                    <h2 class="settings-heading-title">
+                        <span class="settings-title-icon-badge">
+                            <!-- Sliders / Settings SVG -->
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        </span>
+                        Operational Console & Store Settings
+                    </h2>
+                    <p class="settings-subheading-caption">Configure store details, payment gateways, kitchen daily capacity, and delivery courier zones</p>
+                </div>
+            </div>
 
             <!-- =========================================================================
-                ◀️ LEFT COLUMN PANELS CONTAINER: OPERATIONS & BUSINESS PROFILES
+                ROW 1: PRIMARY STORE CONFIGURATION (BUSINESS INFO & PAYMENTS/CAPACITY)
                 ========================================================================= -->
-            <div class="settings-column-lane">
+            <div class="settings-two-col-grid">
                 
-                <!-- CARD A: CORE BUSINESS PROFILE & FREE EMAIL ALERTS TRACKER -->
-                <div class="settings-panel-card">
-                    <h3 class="settings-card-header-line">
-                        🏢 Business Information
-                    </h3>
-                    
-                    <form method="POST" action="/admin/settings/business" style="display: flex; flex-direction: column; gap: 14px; margin: 0; width: 100%;">
-                        @csrf
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Catering Business Name</label>
-                            <input type="text" name="business_name" class="settings-clean-field" placeholder="Business Name" value="{{ $setting->business_name ?? '' }}" required>
-                        </div>
-
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Contact Number</label>
-                            <input type="text" name="contact_number" class="settings-clean-field" placeholder="Contact Number" value="{{ $setting->contact_number ?? '' }}">
-                        </div>
-
-                        <!-- 📨 FREE EMAIL NOTIFICATION ALERTS TRACKER FIELD FIELD -->
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Order Notification Recipient Email (Personal Gmail)</label>
-                            <input type="email" name="notification_email" class="settings-clean-field" placeholder="e.g., manager.ilaanju@gmail.com" value="{{ $setting->notification_email ?? '' }}">
-                            <span style="font-size: 11px; color: #64748b; font-weight: 500; margin-top: -2px;">* Website will loop free order alerts and receipt logs straight to this address inbox instantly.</span>
-                        </div>
-
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Business Physical Address</label>
-                            <textarea name="business_address" class="settings-clean-field" placeholder="Complete Street, Barangay, Town Location">{{ $setting->business_address ?? '' }}</textarea>
-                        </div>
-
-                        <!-- 📝 LIVE EDITABLE FRONTEND POLICY NOTICE EDITOR TEXTAREA -->
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Live Checkout Policies & Terms Notice Box Text</label>
-                            <textarea name="checkout_policy_notice" class="settings-clean-field" style="min-height: 110px;" placeholder="Type your custom guidelines list text here... Checkouts view updates live!">{{ $setting->checkout_policy_notice ?? '' }}</textarea>
-                        </div>
-
-                        <button type="submit" class="settings-action-submit-btn" style="margin-top: 4px;">Save Business Info & Policies</button>
-                    </form>
-                </div>
-
-                <!-- CARD B: MAXIMUM DAILY CATERING CAPACITY LIMIT COMPONENT -->
-                <div class="settings-panel-card">
-                    <div class="settings-card-header-line">
-                        <span>📊 Kitchen Capacity Cap</span>
-                        <button type="button" class="settings-mini-action-btn" onclick="openCapacityModal()">Edit Limit</button>
-                    </div>
-                    <p class="settings-card-subtitle">Limits maximum booking intakes per day. Triggers warnings on customer checkout fields.</p>
-                    
-                    <div class="settings-input-wrapper">
-                        <input type="number" class="settings-clean-field" value="{{ optional($setting)->max_orders_per_day ?? 5 }}" readonly>
-                    </div>
-
-                    <!-- CAPACITY MODIFICATION POP-UP MODAL OVERLAY -->
-                    <div id="capacitySettingsModal" class="settings-modal-backdrop-layer" style="display: none;" onclick="closeCapacityModal()">
-                        <div class="settings-modal-content-card" onclick="event.stopPropagation();">
-                            <button type="button" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 16px; font-weight: bold; color: #94a3b8; cursor: pointer;" onclick="closeCapacityModal()">✕</button>
-
-                            <form method="POST" action="/admin/settings/capacity/update" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;">
-                                @csrf
-                                <h3 style="margin: 0; font-size: 16px; color: #800000; font-weight: 800; text-transform: uppercase;">Update Daily Capacity</h3>
-                                <p style="margin: 0; font-size: 12px; color: #64748b; line-height: 1.4; font-weight: 500;">Set the ceiling where your kitchen reaches peak capacity volume allocation.</p>
-
-                                <div class="settings-input-wrapper">
-                                    <label class="settings-field-label">Max Orders Per Day Limit</label>
-                                    <input type="number" name="max_orders_per_day" class="settings-clean-field" value="{{ optional($setting)->max_orders_per_day ?? 5 }}" min="1" required>
-                                </div>
-
-                                <button type="submit" class="settings-action-submit-btn" style="margin-top: 6px;">Save Capacity Settings</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
-            </div> <!-- Closes Left Column Lane -->
-
-            <!-- =========================================================================
-                ▶️ RIGHT COLUMN PANELS CONTAINER: GCASH FINANCIALS, BLACKOUTS & LOGISTICS
-                ========================================================================= -->
-            <div class="settings-column-lane">
-                
-                <!-- CARD A: SECURE GCASH MANAGEMENT PROFILE HUB -->
-                <div class="settings-panel-card">
-                    <h3 class="settings-card-header-line">💳 GCash Mobile Payments</h3>
-                    
-                    <form method="POST" action="/admin/settings/gcash" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 14px; margin: 0; width: 100%;">
-                        @csrf
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Registered Account Name</label>
-                            <input type="text" name="gcash_name" class="settings-clean-field" placeholder="GCash Name" value="{{ $setting->gcash_name ?? '' }}">
-                        </div>
-
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Mobile Wallet Number</label>
-                            <input type="text" name="gcash_number" class="settings-clean-field" placeholder="GCash Number" value="{{ $setting->gcash_number ?? '' }}">
-                        </div>
-
-                        <div class="settings-input-wrapper">
-                            <label class="settings-field-label">Upload Fresh QR Code Image</label>
-                            <input type="file" name="gcash_qr_image" class="settings-clean-field" style="padding: 8px 12px;">
-                        </div>
-
-                        @if(isset($setting) && $setting->gcash_qr_image)
-                            <div style="width: 100%; text-align: center; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px; background: #f8fafc;">
-                                <img src="{{ asset('storage/'.$setting->gcash_qr_image) }}" style="max-width: 130px; height: auto; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                <!-- CARD 1: STORE IDENTITY, ALERTS & POLICIES -->
+                <div class="settings-surface-card">
+                    <div class="settings-card-header">
+                        <div class="settings-card-identity">
+                            <div class="settings-icon-avatar" style="background: #fdf2f2; border: 1px solid #fecaca;">
+                                <!-- Storefront SVG -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                             </div>
-                        @endif
+                            <div class="settings-card-title-box">
+                                <h3 class="settings-card-title">Store Identity & Policies</h3>
+                                <p class="settings-card-desc">Business details, order alert dispatch, and checkout policies</p>
+                            </div>
+                        </div>
+                    </div>
 
-                        <button type="submit" class="settings-action-submit-btn">Save GCash Profiles</button>
+                    <form method="POST" action="/admin/settings/business" class="settings-form-stack">
+                        @csrf
+                        
+                        <div class="settings-input-group">
+                            <label class="settings-label">
+                                <!-- Tag SVG -->
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                Catering Business Name
+                            </label>
+                            <input type="text" name="business_name" class="settings-input-field" placeholder="e.g., ILA ANJU FOODS" value="{{ $setting->business_name ?? '' }}" required>
+                        </div>
+
+                        <div class="settings-input-group">
+                            <label class="settings-label">
+                                <!-- Phone SVG -->
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                Contact Hotline Number
+                            </label>
+                            <input type="text" name="contact_number" class="settings-input-field" placeholder="e.g., 0912 345 6789" value="{{ $setting->contact_number ?? '' }}">
+                        </div>
+
+                        <div class="settings-input-group">
+                            <label class="settings-label">
+                                <!-- Mail SVG -->
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                Notification Dispatch Email
+                                <span class="settings-label-helper">(Free Gmail alert recipient)</span>
+                            </label>
+                            <input type="email" name="notification_email" class="settings-input-field" placeholder="e.g., manager.ilaanju@gmail.com" value="{{ $setting->notification_email ?? '' }}">
+                            <span style="font-size: 11.5px; color: #64748b; font-weight: 500;">Order receipts and instant notification summaries will be routed to this address.</span>
+                        </div>
+
+                        <div class="settings-input-group">
+                            <label class="settings-label">
+                                <!-- Map Pin SVG -->
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                Physical Store Address
+                            </label>
+                            <textarea name="business_address" class="settings-input-field" placeholder="Complete Street, Barangay, Municipality location">{{ $setting->business_address ?? '' }}</textarea>
+                        </div>
+
+                        <div class="settings-input-group">
+                            <label class="settings-label">
+                                <!-- Scroll / File SVG -->
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                Live Checkout Policy Notice
+                                <span class="settings-label-helper">(Visible to customers before checkout)</span>
+                            </label>
+                            <textarea name="checkout_policy_notice" class="settings-input-field" style="min-height: 95px;" placeholder="Specify catering cutoffs, advance deposit policies, or cancellation terms...">{{ $setting->checkout_policy_notice ?? '' }}</textarea>
+                        </div>
+
+                        <button type="submit" class="settings-primary-btn" style="margin-top: 4px;">
+                            <!-- Check SVG -->
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Save Store Information & Policies
+                        </button>
                     </form>
                 </div>
 
-                <!-- CARD B: 🛑 BRAND NEW CALENDAR BLACKOUT DATES MANAGEMENT CONSOLE -->
-                <div class="settings-panel-card">
-                    <div class="settings-card-header-line">
-                        <span>🛑 Calendar Blackouts</span>
-                        <button type="button" class="settings-mini-action-btn" onclick="document.getElementById('addBlackoutModal').style.display='flex'">+ Block Date</button>
-                    </div>
-                    <p class="settings-card-subtitle">Hard-locks specific holiday dates, completely preventing customer bookings with a transparency reason alert notice.</p>
+                <!-- RIGHT COLUMN STACK (GCASH & KITCHEN CAPACITY) -->
+                <div class="settings-column-stack">
+                    
+                    <!-- CARD 2: GCASH MOBILE PAYMENT PROFILE -->
+                    <div class="settings-surface-card">
+                        <div class="settings-card-header">
+                            <div class="settings-card-identity">
+                                <div class="settings-icon-avatar" style="background: #eff6ff; border: 1px solid #bfdbfe;">
+                                    <!-- Credit Card / Wallet SVG -->
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                                </div>
+                                <div class="settings-card-title-box">
+                                    <h3 class="settings-card-title">GCash Payment Gateway</h3>
+                                    <p class="settings-card-desc">Mobile wallet details & customer QR code payment</p>
+                                </div>
+                            </div>
+                        </div>
 
-                    <div class="table-responsive-wrapper" style="border: 1px solid #e2e8f0; border-radius: 8px;">
-                        <table class="settings-premium-data-table">
+                        <form method="POST" action="/admin/settings/gcash" enctype="multipart/form-data" class="settings-form-stack">
+                            @csrf
+                            
+                            <div class="settings-input-group">
+                                <label class="settings-label">Registered GCash Account Name</label>
+                                <input type="text" name="gcash_name" class="settings-input-field" placeholder="e.g., JUAN D." value="{{ $setting->gcash_name ?? '' }}">
+                            </div>
+
+                            <div class="settings-input-group">
+                                <label class="settings-label">GCash Mobile Wallet Number</label>
+                                <input type="text" name="gcash_number" class="settings-input-field" placeholder="e.g., 0917 123 4567" value="{{ $setting->gcash_number ?? '' }}">
+                            </div>
+
+                            <div class="settings-input-group">
+                                <label class="settings-label">
+                                    <!-- Upload Image SVG -->
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                    Upload / Replace QR Code Image
+                                </label>
+                                <input type="file" name="gcash_qr_image" class="settings-input-field" style="padding: 7px 10px; font-size: 12.5px;">
+                            </div>
+
+                            @if(isset($setting) && $setting->gcash_qr_image)
+                                <div class="qr-display-box">
+                                    <img src="{{ asset('storage/'.$setting->gcash_qr_image) }}" alt="GCash QR Code" class="qr-thumbnail-img">
+                                    <div class="qr-status-info">
+                                        <span style="font-size: 11px; font-weight: 700; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 20px; display: inline-block; width: fit-content;">✓ Active QR Code</span>
+                                        <span style="font-size: 12px; font-weight: 600; color: #334155;">Customer Checkout Display</span>
+                                        <span style="font-size: 11px; color: #64748b;">Scan-to-pay is active on customer checkout orders.</span>
+                                    </div>
+                                </div>
+                            @endif
+
+                            <button type="submit" class="settings-primary-btn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                Update GCash Payment Profile
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- CARD 3: KITCHEN DAILY ORDER CAPACITY LIMIT -->
+                    <div class="settings-surface-card">
+                        <div class="settings-card-header">
+                            <div class="settings-card-identity">
+                                <div class="settings-icon-avatar" style="background: #fffbeb; border: 1px solid #fde68a;">
+                                    <!-- Gauge / Sliders SVG -->
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                </div>
+                                <div class="settings-card-title-box">
+                                    <h3 class="settings-card-title">Daily Kitchen Capacity</h3>
+                                    <p class="settings-card-desc">Safety ceiling for maximum orders processed per day</p>
+                                </div>
+                            </div>
+                            <button type="button" class="settings-header-action-btn" onclick="openCapacityModal()">
+                                <!-- Sliders SVG -->
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                                Adjust Limit
+                            </button>
+                        </div>
+
+                        <div class="capacity-stat-widget">
+                            <div>
+                                <span style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Max Booking Cap</span>
+                                <div class="capacity-number-badge">
+                                    {{ optional($setting)->max_orders_per_day ?? 5 }}
+                                    <span>orders / day</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 12px; color: #475569; max-width: 240px; line-height: 1.4;">
+                                Prevents kitchen overload by warning customers when capacity for their requested date is reached.
+                            </div>
+                        </div>
+                    </div>
+
+                </div> <!-- Closes Right Stack -->
+            </div> <!-- Closes Row 1 -->
+
+            <!-- =========================================================================
+                ROW 2: LOGISTICS & SCHEDULE MANAGEMENT (DELIVERY ZONES & BLACKOUTS)
+                ========================================================================= -->
+            <div class="settings-two-col-grid">
+                
+                <!-- CARD 4: DELIVERY ZONES & COURIER FEES -->
+                <div class="settings-surface-card">
+                    <div class="settings-card-header">
+                        <div class="settings-card-identity">
+                            <div class="settings-icon-avatar" style="background: #ecfdf5; border: 1px solid #a7f3d0;">
+                                <!-- Map / Navigation SVG -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                            </div>
+                            <div class="settings-card-title-box">
+                                <h3 class="settings-card-title">Delivery Areas & Logistics</h3>
+                                <p class="settings-card-desc">Supported catering zones & fixed courier delivery rates</p>
+                            </div>
+                        </div>
+                        <button type="button" class="settings-header-action-btn" onclick="openAddAreaModal()">
+                            <!-- Plus SVG -->
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Add Delivery Zone
+                        </button>
+                    </div>
+
+                    <div class="settings-table-container">
+                        <table class="settings-clean-table">
                             <thead>
                                 <tr>
-                                    <th>Blocked Date</th>
-                                    <th>Transparency Alert Message</th>
+                                    <th>Barangay / Zone Name</th>
+                                    <th>Courier Fee</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($deliveryAreas as $area)
+                                    <tr>
+                                        <td style="color: #0f172a; font-weight: 700;">{{ $area->area_name }}</td>
+                                        <td>
+                                            @if($area->delivery_fee == 0)
+                                                <span style="font-size: 11px; font-weight: 700; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 8px; border-radius: 6px;">
+                                                    Free Delivery
+                                                </span>
+                                            @else
+                                                <span style="font-weight: 700; color: #1e293b; font-variant-numeric: tabular-nums;">
+                                                    ₱{{ number_format($area->delivery_fee, 2) }}
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td style="text-align: right;">
+                                            <div style="display: inline-flex; align-items: center; gap: 6px;">
+                                                <button type="button" class="settings-chip-btn settings-chip-edit" onclick="openAreaModal({{ $area->id }})">
+                                                    <!-- Pencil SVG -->
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                                    Edit
+                                                </button>
+                                                
+                                                <form method="POST" action="/admin/delivery-areas/{{ $area->id }}/delete" style="margin: 0; display: inline;" onsubmit="return confirm('Remove {{ $area->area_name }} from delivery areas?');">
+                                                    @csrf
+                                                    <button type="submit" class="settings-chip-btn settings-chip-delete">
+                                                        <!-- Trash SVG -->
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                                        Delete
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="3" style="text-align: center; color: #94a3b8; padding: 28px; font-style: italic;">
+                                            No delivery locations added yet. Click "+ Add Delivery Zone" above.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CARD 5: CALENDAR BLACKOUT DATES & HOLIDAYS -->
+                <div class="settings-surface-card">
+                    <div class="settings-card-header">
+                        <div class="settings-card-identity">
+                            <div class="settings-icon-avatar" style="background: #fef2f2; border: 1px solid #fecaca;">
+                                <!-- Calendar Lockout SVG -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="10" y1="14" x2="14" y2="18"></line><line x1="14" y1="14" x2="10" y2="18"></line></svg>
+                            </div>
+                            <div class="settings-card-title-box">
+                                <h3 class="settings-card-title">Calendar Blackouts</h3>
+                                <p class="settings-card-desc">Hard-lock dates to prevent customers from scheduling orders</p>
+                            </div>
+                        </div>
+                        <button type="button" class="settings-header-action-btn" onclick="document.getElementById('addBlackoutModal').style.display='flex'">
+                            <!-- Plus SVG -->
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Block Date
+                        </button>
+                    </div>
+
+                    <div class="settings-table-container">
+                        <table class="settings-clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Locked Date</th>
+                                    <th>Transparency Reason Notice</th>
                                     <th style="text-align: right;">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($blackoutDates as $bd)
                                     <tr>
-                                        <td style="color: #800000; font-weight: 700;">{{ \Carbon\Carbon::parse($bd->blockout_date)->format('M d, Y') }}</td>
-                                        <td style="font-size: 12px; color: #475569;">{{ $bd->transparency_reason }}</td>
+                                        <td>
+                                            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; color: #800000; background: #fdf2f2; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 6px;">
+                                                {{ \Carbon\Carbon::parse($bd->blockout_date)->format('M d, Y') }}
+                                            </span>
+                                        </td>
+                                        <td style="font-size: 12px; color: #475569; font-weight: 500;">
+                                            {{ $bd->transparency_reason }}
+                                        </td>
                                         <td style="text-align: right;">
                                             <form method="POST" action="/admin/settings/blackout/{{ $bd->id }}/delete" style="margin: 0; display: inline;">
                                                 @csrf
-                                                <button type="submit" style="background: none; border: none; color: #ef4444; font-weight: 700; cursor: pointer; font-size: 12.5px;">Unlock</button>
+                                                <button type="submit" class="settings-chip-btn settings-chip-unlock" title="Unlock date to allow bookings again">
+                                                    <!-- Unlock SVG -->
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+                                                    Unlock
+                                                </button>
                                             </form>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="3" style="text-align: center; color: #94a3b8; padding: 16px; font-size: 12px;">No calendar blockout limitations currently enforced.</td>
+                                        <td colspan="3" style="text-align: center; color: #94a3b8; padding: 28px; font-style: italic;">
+                                            No holiday dates blocked. Click "+ Block Date" above to enforce schedule lockouts.
+                                        </td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -1690,320 +2208,478 @@
                     </div>
                 </div>
 
-                <!-- CARD C: HIGH-END DELIVERY AREAS E-COMMERCE TABLE MATRIX -->
-                <div class="settings-panel-card">
-                    <div class="settings-card-header-line">
-                        <span>🗺️ Delivery Areas & Logistics</span>
-                        <button type="button" class="settings-mini-action-btn" onclick="openAddAreaModal()">+ Add Area</button>
-                    </div>
-                    <p class="settings-card-subtitle">Manages the list of specific locations you cater to, along with their fixed delivery courier fees.</p>
+            </div> <!-- Closes Row 2 -->
 
-                    <div class="table-responsive-wrapper" style="border: 1px solid #e2e8f0; border-radius: 8px;">
-                        <table class="settings-premium-data-table">
-                            <thead>
-                                <tr>
-                                    <th>Barangay / Zone Name</th>
-                                    <th>Courier Fee</th>
-                                    <th style="text-align: right;">Actions Matrix</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($deliveryAreas as $area)
-                                    <tr>
-                                        <td style="font-weight: 700; color: #1e293b;">{{ $area->area_name }}</td>
-                                        <td style="font-weight: 700; color: #16a34a;">
-                                            @if($area->delivery_fee == 0)
-                                                No Fee (Free)
-                                            @else
-                                                ₱{{ number_format($area->delivery_fee, 2) }}
-                                            @endif
-                                        </td>
-                                        <td style="text-align: right; display: flex; justify-content: flex-end; gap: 12px; align-items: center;">
-                                            <button type="button" style="background: none; border: none; color: #2563eb; font-weight: 700; cursor: pointer; font-size: 12.5px; padding: 0;" onclick="openAreaModal({{ $area->id }})">Edit</button>
-                                            
-                                            <form method="POST" action="/admin/delivery-areas/{{ $area->id }}/delete" style="margin: 0; display: inline;">
-                                                @csrf
-                                                <button type="submit" style="background: none; border: none; color: #ef4444; font-weight: 700; cursor: pointer; font-size: 12.5px; padding: 0;">Delete</button>
-                                            </form>
-                                        </td>
-                                    </tr>
-
-                                    <!-- =========================================================================
-                                        🔄 UPGRADED INTEGRATED EDIT DELIVERY AREA POPUP MODAL
-                                        ========================================================================= -->
-                                    <div id="areaModal{{ $area->id }}" class="settings-modal-backdrop-layer" style="display: none;" onclick="closeAreaModal({{ $area->id }})">
-                                        <div class="settings-modal-content-card" onclick="event.stopPropagation();">
-                                            <button type="button" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 16px; font-weight: bold; color: #94a3b8; cursor: pointer;" onclick="closeAreaModal({{ $area->id }})">✕</button>
-
-                                            <form method="POST" action="/admin/delivery-areas/{{ $area->id }}/update" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;">
-                                                @csrf
-                                                <h3 style="margin: 0; font-size: 16px; color: #800000; font-weight: 800; text-transform: uppercase;">Edit Delivery Area</h3>
-                                                
-                                                <div class="settings-input-wrapper">
-                                                    <label class="settings-field-label">Area / Barangay Name</label>
-                                                    <input type="text" name="area_name" class="settings-clean-field" value="{{ $area->area_name }}" required>
-                                                </div>
-
-                                                <div class="settings-input-wrapper">
-                                                    <label class="settings-field-label">Delivery Courier Fee (₱)</label>
-                                                    <input type="number" step="0.01" name="delivery_fee" class="settings-clean-field" value="{{ $area->delivery_fee }}" required>
-                                                </div>
-
-                                                <button type="submit" class="settings-action-submit-btn" style="margin-top: 6px;">Update Area Parameters</button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                @empty
-                                    <tr>
-                                        <td colspan="3" style="text-align: center; color: #94a3b8; padding: 16px; font-size: 12px;">No specific delivery service locations added yet.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-            </div> <!-- Closes Right Column Lane Container -->
-        </div> <!-- Closes .settings-console-grid -->
+        </div> <!-- Closes .settings-console-layout -->
     </div> <!-- Closes #settings Master Section block -->
 
     <!-- =========================================================================
-        ➕ POPUP MODAL CONTROL SYSTEM A: ADD NEW BLACKOUT DATE TRIGGER (ISOLATED)
+        MODAL 1: UPDATE KITCHEN DAILY CAPACITY
         ========================================================================= -->
-    <div id="addBlackoutModal" class="settings-modal-backdrop-layer settings-override-isolated" style="display: none;" onclick="document.getElementById('addBlackoutModal').style.display='none'">
+    <div id="capacitySettingsModal" class="settings-modal-backdrop-layer" onclick="closeCapacityModal()">
         <div class="settings-modal-content-card" onclick="event.stopPropagation();">
-            <button type="button" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 16px; font-weight: bold; color: #94a3b8; cursor: pointer; line-height: 1;" onclick="document.getElementById('addBlackoutModal').style.display='none'">✕</button>
+            <button type="button" class="settings-modal-close-x" onclick="closeCapacityModal()">✕</button>
 
-            <form method="POST" action="/admin/settings/blackout" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;">
+            <form method="POST" action="/admin/settings/capacity/update" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;">
                 @csrf
-                <h3 style="margin: 0; font-size: 16px; color: #800000; font-weight: 800; text-transform: uppercase;">Block Calendar Date</h3>
-                <p style="margin: 0; font-size: 12px; color: #64748b; line-height: 1.4; font-weight: 500;">Hard-locks the calendar date completely on checkout screens to protect your kitchen schedule.</p>
-
-                <div class="settings-input-wrapper">
-                    <label class="settings-field-label">Select Closed Calendar Date</label>
-                    <input type="date" name="blockout_date" class="settings-clean-field" required>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Adjust Daily Kitchen Capacity</h3>
+                        <p style="margin: 0; font-size: 12px; color: #64748b;">Set maximum orders your kitchen can comfortably fulfill in a single day.</p>
+                    </div>
                 </div>
 
-                <div class="settings-input-wrapper">
-                    <label class="settings-field-label">Transparency Reason Alert Message</label>
-                    <input type="text" name="transparency_reason" class="settings-clean-field" placeholder="e.g., 🎉 Closed for Christmas Day" required>
+                <div class="settings-input-group">
+                    <label class="settings-label">Max Orders Per Day Limit</label>
+                    <input type="number" name="max_orders_per_day" class="settings-input-field" value="{{ optional($setting)->max_orders_per_day ?? 5 }}" min="1" required>
                 </div>
 
-                <button type="submit" class="settings-action-submit-btn" style="margin-top: 6px;">Enforce Calendar Lockout</button>
+                <button type="submit" class="settings-primary-btn" style="margin-top: 6px;">
+                    Save Capacity Settings
+                </button>
             </form>
         </div>
     </div>
 
     <!-- =========================================================================
-        ➕ POPUP MODAL CONTROL SYSTEM B: ADD NEW DELIVERY AREA TRIGGER (ISOLATED)
+        MODAL 2: ADD NEW CALENDAR BLACKOUT DATE
         ========================================================================= -->
-    <div id="addAreaModal" class="settings-modal-backdrop-layer settings-override-isolated" style="display: none;" onclick="closeAddAreaModal()">
+    <div id="addBlackoutModal" class="settings-modal-backdrop-layer settings-override-isolated" onclick="document.getElementById('addBlackoutModal').style.display='none'">
         <div class="settings-modal-content-card" onclick="event.stopPropagation();">
-            <button type="button" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 16px; font-weight: bold; color: #94a3b8; cursor: pointer; line-height: 1;" onclick="closeAddAreaModal()">✕</button>
+            <button type="button" class="settings-modal-close-x" onclick="document.getElementById('addBlackoutModal').style.display='none'">✕</button>
+
+            <form method="POST" action="/admin/settings/blackout" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;">
+                @csrf
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; display: flex; align-items: center; justify-content: center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Block Calendar Date</h3>
+                        <p style="margin: 0; font-size: 12px; color: #64748b;">Hard-lock calendar dates on checkout to prevent customer bookings.</p>
+                    </div>
+                </div>
+
+                <div class="settings-input-group">
+                    <label class="settings-label">Select Closed Date</label>
+                    <input type="date" name="blockout_date" class="settings-input-field" required>
+                </div>
+
+                <div class="settings-input-group">
+                    <label class="settings-label">Transparency Notice Message</label>
+                    <input type="text" name="transparency_reason" class="settings-input-field" placeholder="e.g., Closed for Holy Week Observance" required>
+                </div>
+
+                <button type="submit" class="settings-primary-btn" style="margin-top: 6px;">
+                    Enforce Calendar Lockout
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+        MODAL 3: ADD NEW DELIVERY AREA
+        ========================================================================= -->
+    <div id="addAreaModal" class="settings-modal-backdrop-layer settings-override-isolated" onclick="closeAddAreaModal()">
+        <div class="settings-modal-content-card" onclick="event.stopPropagation();">
+            <button type="button" class="settings-modal-close-x" onclick="closeAddAreaModal()">✕</button>
 
             <form method="POST" action="/admin/delivery-areas" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;">
                 @csrf
-                <h3 style="margin: 0; font-size: 16px; color: #800000; font-weight: 800; text-transform: uppercase;">Add New Delivery Area</h3>
-
-                <div class="settings-input-wrapper">
-                    <label class="settings-field-label">Area / Barangay Name</label>
-                    <input type="text" name="area_name" class="settings-clean-field" placeholder="e.g., Barangay Zone V" required>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="width: 34px; height: 34px; border-radius: 8px; background: #ecfdf5; border: 1px solid #a7f3d0; display: flex; align-items: center; justify-content: center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Add New Delivery Area</h3>
+                        <p style="margin: 0; font-size: 12px; color: #64748b;">Specify supported barangay or zone name and its fixed courier rate.</p>
+                    </div>
                 </div>
 
-                <div class="settings-input-wrapper">
-                    <label class="settings-field-label">Delivery Courier Fee (₱)</label>
-                    <input type="number" step="0.01" name="delivery_fee" class="settings-clean-field" placeholder="0.00" required>
+                <div class="settings-input-group">
+                    <label class="settings-label">Barangay / Zone Name</label>
+                    <input type="text" name="area_name" class="settings-input-field" placeholder="e.g., Barangay Zone 5" required>
                 </div>
 
-                <button type="submit" class="settings-action-submit-btn" style="margin-top: 6px;">Save New Delivery Area</button>
+                <div class="settings-input-group">
+                    <label class="settings-label">Delivery Courier Fee (₱)</label>
+                    <input type="number" step="0.01" name="delivery_fee" class="settings-input-field" placeholder="0.00 (Enter 0 for Free Delivery)" required>
+                </div>
+
+                <button type="submit" class="settings-primary-btn" style="margin-top: 6px;">
+                    Save Delivery Area
+                </button>
             </form>
         </div>
-    </div>  
+    </div>
+
+    <!-- =========================================================================
+        MODAL 4: EDIT DELIVERY AREA POPUPS (DYNAMICALLY GENERATED FOR EACH AREA)
+        ========================================================================= -->
+    @foreach($deliveryAreas as $area)
+        <div id="areaModal{{ $area->id }}" class="settings-modal-backdrop-layer" onclick="closeAreaModal({{ $area->id }})">
+            <div class="settings-modal-content-card" onclick="event.stopPropagation();">
+                <button type="button" class="settings-modal-close-x" onclick="closeAreaModal({{ $area->id }})">✕</button>
+
+                <form method="POST" action="/admin/delivery-areas/{{ $area->id }}/update" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;">
+                    @csrf
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 34px; height: 34px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; display: flex; align-items: center; justify-content: center;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Edit Delivery Area</h3>
+                            <p style="margin: 0; font-size: 12px; color: #64748b;">Update zone name or courier fee.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-input-group">
+                        <label class="settings-label">Area / Barangay Name</label>
+                        <input type="text" name="area_name" class="settings-input-field" value="{{ $area->area_name }}" required>
+                    </div>
+
+                    <div class="settings-input-group">
+                        <label class="settings-label">Delivery Courier Fee (₱)</label>
+                        <input type="number" step="0.01" name="delivery_fee" class="settings-input-field" value="{{ $area->delivery_fee }}" required>
+                    </div>
+
+                    <button type="submit" class="settings-primary-btn" style="margin-top: 6px;">
+                        Update Delivery Area
+                    </button>
+                </form>
+            </div>
+        </div>
+    @endforeach  
 
     <!-- ANALYTICS -->
     <!-- =========================================================================
-    📈 NATIVE PURE CSS REAL-TIME BUSINESS REPORTING MATRIX (Batch 1A: Styles)
+    📈 MODERN CLEAN AESTHETIC BUSINESS ANALYTICS & REVENUE INTELLIGENCE
     ========================================================================= -->
     <style>
-        /* Global Analytics Panel Typography & Structural Framework Grid Matrix */
-        .analytics-main-layout { display: flex; flex-direction: column; gap: 20px; width: 100%; text-align: left; box-sizing: border-box; }
-        .analytics-heading-title { margin: 0; font-size: 20px; color: #800000; font-weight: 800; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        /* Modern Analytics Layout System */
+        .analytics-main-layout { display: flex; flex-direction: column; gap: 24px; width: 100%; text-align: left; box-sizing: border-box; }
         
-        /* Premium Interactive Year/Month Selection Filter Control Deck Bar */
-        .analytics-control-bar { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid #e2e8f0; padding: 14px; border-radius: 12px; gap: 12px; flex-wrap: wrap; width: 100%; box-sizing: border-box; }
-        .filter-form-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .analytics-dropdown-select { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; font-weight: 700; color: #1e293b; background: #ffffff; cursor: pointer; outline: none; }
-        .analytics-dropdown-select:focus { border-color: #800000; }
-        .analytics-filter-submit-btn { background: #800000; color: #ffffff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; transition: opacity 0.1s ease; }
-        .analytics-filter-submit-btn:hover { opacity: 0.9; }
-        .analytics-export-excel-btn { background: #ffffff; border: 1px solid #16a34a; color: #16a34a; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; transition: background 0.1s ease; }
-        .analytics-export-excel-btn:hover { background: #f0fdf4; }
+        /* Section Header Banner */
+        .analytics-header-banner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; padding-bottom: 4px; }
+        .analytics-title-group { display: flex; flex-direction: column; gap: 4px; }
+        .analytics-heading-title { margin: 0; font-size: 22px; color: #0f172a; font-weight: 800; letter-spacing: -0.4px; display: flex; align-items: center; gap: 10px; }
+        .analytics-heading-title .title-accent-icon { width: 30px; height: 30px; border-radius: 8px; background: #800000; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(128,0,0,0.25); }
+        .analytics-subheading-caption { margin: 0; font-size: 13px; color: #64748b; font-weight: 500; }
+        .analytics-live-status-pill { display: inline-flex; align-items: center; gap: 7px; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #059669; }
+        .analytics-live-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); animation: pulseLiveDot 2s infinite; }
+        @keyframes pulseLiveDot {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
 
-        /* High-Density Top Horizontal Summary Counters Deck Row */
-        .metrics-counters-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; width: 100%; }
-        .premium-metric-card-shell { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01); transition: transform 0.1s ease; position: relative; box-sizing: border-box; width: 100%; }
-        .premium-metric-card-shell:hover { transform: translateY(-1px); }
+        /* Sleek Date Filter & Action Toolbar */
+        .analytics-control-bar { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid #e2e8f0; padding: 12px 18px; border-radius: 14px; gap: 14px; flex-wrap: wrap; width: 100%; box-sizing: border-box; box-shadow: 0 1px 3px rgba(15,23,42,0.03); }
+        .filter-form-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .filter-input-wrapper { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px 10px; transition: border-color 0.15s ease, background-color 0.15s ease; }
+        .filter-input-wrapper:focus-within { border-color: #800000; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(128,0,0,0.08); }
+        .filter-input-icon { width: 14px; height: 14px; fill: #64748b; flex-shrink: 0; }
+        .analytics-dropdown-select { border: none; background: transparent; font-size: 13px; font-weight: 600; color: #1e293b; padding: 7px 4px; outline: none; cursor: pointer; }
+        .analytics-filter-submit-btn { background: #800000; color: #ffffff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease; box-shadow: 0 2px 6px rgba(128,0,0,0.18); }
+        .analytics-filter-submit-btn:hover { background: #991b1b; transform: translateY(-1px); }
+        .analytics-filter-submit-btn:active { transform: translateY(0); }
+        .analytics-export-excel-btn { background: #ffffff; border: 1.5px solid #10b981; color: #047857; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: all 0.15s ease; }
+        .analytics-export-excel-btn:hover { background: #ecfdf5; border-color: #059669; color: #065f46; transform: translateY(-1px); box-shadow: 0 2px 6px rgba(16,185,129,0.15); }
+        .analytics-export-excel-btn:active { transform: translateY(0); }
+
+        /* KPI Metric Cards Grid */
+        .metrics-counters-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; width: 100%; box-sizing: border-box; }
+        .analytics-kpi-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; box-shadow: 0 1px 3px rgba(15,23,42,0.03), 0 4px 12px rgba(15,23,42,0.02); transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); position: relative; box-sizing: border-box; text-decoration: none; }
+        .analytics-kpi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -4px rgba(15,23,42,0.08), 0 4px 8px -2px rgba(15,23,42,0.03); border-color: #cbd5e1; }
         
-        .metric-vector-avatar-icon { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .metric-value-data-block { display: flex; flex-direction: column; gap: 2px; text-align: left; }
-        .metric-label-caption { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; }
-        .metric-giant-number { font-size: 18px; font-weight: 800; color: #1e293b; line-height: 1.1; }
-
-        /* Split Layout Rows Framework */
-        .analytics-split-charts-container { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; width: 100%; }
-        .premium-data-panel-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01); box-sizing: border-box; width: 100%; display: flex; flex-direction: column; }
-        .panel-inner-title-header { margin: 0 0 16px 0; font-size: 14px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.3px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; }
+        .kpi-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .kpi-title-caption { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #64748b; }
+        .kpi-icon-badge { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.2s ease; }
+        .analytics-kpi-card:hover .kpi-icon-badge { transform: scale(1.08); }
         
-        /* 📊 CSS VERTICAL REVENUE BARS GRAPH CORE SYSTEM */
-        .css-vertical-bars-graph-frame { display: flex; align-items: flex-end; justify-content: space-between; height: 220px; width: 100%; padding-top: 20px; border-bottom: 2px solid #cbd5e1; box-sizing: border-box; position: relative; }
-        .css-single-column-bar-pill { flex: 1; margin: 0 10px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
-        .css-growing-color-core { width: 100%; max-width: 32px; background: linear-gradient(180deg, #a51d24, #800000); border-radius: 6px 6px 0 0; position: relative; min-height: 4px; transition: height 0.5s ease; box-shadow: 0 4px 6px -1px rgba(128,0,0,0.15); }
-        .bar-popup-floating-value { position: absolute; top: -22px; font-size: 11px; font-weight: 800; color: #1e293b; white-space: nowrap; }
-        .bar-bottom-axis-caption { position: absolute; bottom: -24px; font-size: 11px; font-weight: 700; color: #64748b; white-space: nowrap; }
+        .kpi-value-text { font-size: 26px; font-weight: 800; color: #0f172a; line-height: 1.15; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+        .kpi-footer-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #64748b; }
+        .kpi-chip-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; }
+        .kpi-toggle-hint { font-size: 11.5px; font-weight: 700; color: #800000; display: inline-flex; align-items: center; gap: 4px; }
+        .toggle-chevron-icon { width: 12px; height: 12px; transition: transform 0.25s ease; fill: #800000; }
+        .analytics-kpi-card.is-active .toggle-chevron-icon { transform: rotate(180deg); }
+        .analytics-kpi-card.is-active { border-color: #800000; box-shadow: 0 0 0 2px rgba(128,0,0,0.12), 0 8px 20px -4px rgba(15,23,42,0.08); }
 
-        /* 🍩 CSS HORIZONTAL PROGRESS METERS SYSTEM */
-        .css-horizontal-progress-wrapper { display: flex; flex-direction: column; gap: 14px; width: 100%; padding-top: 4px; }
-        .progress-meter-row-item { display: flex; flex-direction: column; gap: 6px; text-align: left; }
-        .progress-meta-label-line { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: #334155; }
-        .progress-outer-track-bar { width: 100%; height: 10px; background: #e2e8f0; border-radius: 20px; overflow: hidden; position: relative; }
-        .progress-inner-fill-core { height: 100%; border-radius: 20px; transition: width 0.5s ease; }
+        /* Monthly Sales Ledger Drawer Panel */
+        #revenueBreakdownSection { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px -2px rgba(15,23,42,0.06); box-sizing: border-box; width: 100%; text-align: left; }
+        .ledger-panel-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; flex-wrap: wrap; gap: 10px; }
+        .ledger-panel-title { color: #800000; margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; letter-spacing: -0.2px; }
+        .ledger-close-btn { background: #f8fafc; border: 1px solid #e2e8f0; color: #64748b; padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 5px; }
+        .ledger-close-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
 
-        /* Tables & Responsive Scrolling Boxes */
-        .table-responsive-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .analytics-premium-table-deck { width: 100%; border-collapse: collapse; margin-top: 4px; text-align: left; }
-        .analytics-premium-table-deck th { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; background: #f8fafc; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; letter-spacing: 0.3px; }
-        .analytics-premium-table-deck td { font-size: 13px; color: #334155; padding: 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; }
-        .analytics-premium-table-deck tr:last-child td { border-bottom: none; }
+        /* Table Design */
+        .ledger-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid #f1f5f9; }
+        .analytics-ledger-table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; min-width: 820px; }
+        .analytics-ledger-table thead tr { background: #f8fafc; color: #475569; font-weight: 700; border-bottom: 1px solid #e2e8f0; }
+        .analytics-ledger-table th { padding: 12px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; }
+        .analytics-ledger-table tbody tr { border-bottom: 1px solid #f1f5f9; transition: background 0.15s ease; }
+        .analytics-ledger-table tbody tr:hover { background: #f8fafc; }
+        .analytics-ledger-table tbody tr:last-child { border-bottom: none; }
+        .analytics-ledger-table td { padding: 12px 14px; vertical-align: middle; color: #334155; }
+        .tracking-chip { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11.5px; font-weight: 700; color: #800000; background: #fef2f2; border: 1px solid #fecaca; padding: 3px 8px; border-radius: 6px; }
+        .fulfillment-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px; }
 
-        /* 📱 ADVANCED MOBILE RESPONSIVENESS AND DISPLAY STACKING RULES */
+        /* Card Surfaces */
+        .analytics-card-surface { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; box-shadow: 0 1px 3px rgba(15,23,42,0.03), 0 4px 12px rgba(15,23,42,0.02); box-sizing: border-box; width: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .card-surface-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; gap: 10px; flex-wrap: wrap; }
+        .card-surface-title-group { display: flex; flex-direction: column; gap: 2px; }
+        .card-surface-title { margin: 0; font-size: 15.5px; font-weight: 800; color: #0f172a; letter-spacing: -0.2px; display: flex; align-items: center; gap: 8px; }
+        .card-surface-subtitle { margin: 0; font-size: 12px; font-weight: 500; color: #64748b; }
+        .card-header-badge { font-size: 11px; font-weight: 700; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 4px 10px; border-radius: 20px; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+
+        /* 📈 SVG Modern Smooth Line Chart System */
+        .line-chart-stage-box { width: 100%; position: relative; padding: 10px 0 4px 0; overflow: visible; }
+        .line-chart-svg-canvas { width: 100%; height: auto; display: block; overflow: visible; }
+        
+        .chart-point-marker { cursor: pointer; outline: none; }
+        .chart-point-marker .marker-guideline { opacity: 0; transition: opacity 0.2s ease; }
+        .chart-point-marker .marker-outer-dot { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .chart-point-marker .marker-tooltip { opacity: 0.92; transition: all 0.2s ease; pointer-events: none; }
+        .chart-point-marker:hover .marker-guideline,
+        .chart-point-marker:focus .marker-guideline { opacity: 0.6; }
+        .chart-point-marker:hover .marker-outer-dot,
+        .chart-point-marker:focus .marker-outer-dot { r: 8px; fill: #800000; stroke: #ffffff; filter: drop-shadow(0 2px 6px rgba(128,0,0,0.4)); }
+        .chart-point-marker:hover .marker-tooltip,
+        .chart-point-marker:focus .marker-tooltip { opacity: 1; transform: translateY(-4px); }
+
+        /* 3-Column Operational Breakdown Row */
+        .analytics-three-col-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 20px; width: 100%; box-sizing: border-box; align-items: stretch; }
+
+        /* Segmented Ratio & Distribution */
+        .distribution-visual-container { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+        .ratio-segmented-track { width: 100%; height: 10px; background: #f1f5f9; border-radius: 20px; overflow: hidden; display: flex; box-shadow: inset 0 1px 2px rgba(0,0,0,0.05); }
+        .ratio-segment-fill { height: 100%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .ratio-subcards-deck { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+        .ratio-mini-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 10px; display: flex; flex-direction: column; gap: 3px; text-align: left; }
+        .ratio-card-header-line { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; color: #475569; }
+        .ratio-dot-indicator { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+        .ratio-huge-pct { font-size: 19px; font-weight: 800; color: #0f172a; line-height: 1.2; letter-spacing: -0.4px; }
+        .ratio-sub-count { font-size: 11px; font-weight: 600; color: #64748b; }
+
+        /* Leaderboard Items */
+        .leaderboard-list-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        .leaderboard-row-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 10px; transition: all 0.15s ease; gap: 12px; }
+        .leaderboard-row-item:hover { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+        .leaderboard-rank-badge { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; flex-shrink: 0; }
+        .rank-gold { background: linear-gradient(135deg, #fef08a, #facc15); color: #854d0e; box-shadow: 0 2px 4px rgba(250,204,21,0.25); }
+        .rank-silver { background: linear-gradient(135deg, #f1f5f9, #cbd5e1); color: #334155; }
+        .rank-bronze { background: linear-gradient(135deg, #fed7aa, #fb923c); color: #9a3412; }
+        .rank-default { background: #f1f5f9; color: #64748b; }
+        .leaderboard-info-block { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .leaderboard-dish-title { font-size: 13px; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .leaderboard-dish-track { width: 100%; max-width: 180px; height: 5px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+        .leaderboard-dish-fill { height: 100%; background: #800000; border-radius: 10px; }
+        .leaderboard-qty-pill { font-size: 11.5px; font-weight: 800; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+
+        /* Responsiveness */
+        @media screen and (max-width: 1100px) {
+            .analytics-three-col-grid { grid-template-columns: 1fr !important; gap: 18px !important; }
+        }
         @media screen and (max-width: 768px) {
-            .analytics-control-bar { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
-            .filter-form-group { width: 100% !important; justify-content: space-between !important; }
-            .analytics-dropdown-select { flex: 1 !important; }
-            .analytics-export-excel-btn { justify-content: center !important; width: 100% !important; }
-            .metrics-counters-deck { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
-            .premium-metric-card-shell { padding: 12px 10px !important; gap: 8px !important; border-radius: 10px !important; }
-            .metric-giant-number { font-size: 13.5px !important; }
-            .analytics-split-charts-container { grid-template-columns: 1fr !important; gap: 16px !important; }
-            .css-single-column-bar-pill { margin: 0 4px !important; }
-            .css-growing-color-core { max-width: 20px !important; }
-            .bar-popup-floating-value { font-size: 9.5px !important; top: -20px !important; }
-            .bar-bottom-axis-caption { font-size: 9.5px !important; bottom: -22px !important; }
+            .analytics-header-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .analytics-control-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+            .filter-form-group { width: 100%; justify-content: space-between; }
+            .filter-input-wrapper { flex: 1; }
+            .analytics-export-excel-btn { justify-content: center; width: 100%; }
+            .metrics-counters-deck { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .analytics-kpi-card { padding: 14px 16px; min-height: 120px; }
+            .kpi-value-text { font-size: 20px; }
+        }
+        @media screen and (max-width: 480px) {
+            .metrics-counters-deck { grid-template-columns: 1fr; }
+            .ratio-subcards-deck { grid-template-columns: 1fr; }
         }
     </style>
 
     <div id="analytics" class="dashboard-section" style="display:none;">
         <div class="analytics-main-layout">
             
-            <h2 class="analytics-heading-title">Business Analytics & Revenue Dashboard</h2>
+            <!-- SECTION HEADER BANNER -->
+            <div class="analytics-header-banner">
+                <div class="analytics-title-group">
+                    <h2 class="analytics-heading-title">
+                        <span class="title-accent-icon">
+                            <!-- Chart Bar / Line SVG -->
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        </span>
+                        Business Analytics & Revenue Intelligence
+                    </h2>
+                    <p class="analytics-subheading-caption">Real-time performance metrics, fulfillment dynamics, and sales breakdown</p>
+                </div>
+                <div class="analytics-live-status-pill">
+                    <span class="analytics-live-pulse-dot"></span>
+                    <span>Live Tracking</span>
+                </div>
+            </div>
 
-            <!-- TOP RUNTIME INTERACTIVE DATE FILTER DECK BAR (Batch 1B: Filter Actions) -->
+            <!-- INTERACTIVE PERIOD FILTER TOOLBAR -->
             <div class="analytics-control-bar">
                 <form method="GET" action="{{ url()->current() }}" class="filter-form-group">
-                    <!-- Ensure active master single-page tab stays locked in parameters -->
                     <input type="hidden" name="tab" value="analytics">
 
-                    <select name="filter_month" class="analytics-dropdown-select">
-                        <option value="all" {{ $filterMonth == 'all' ? 'selected' : '' }}>All Months</option>
-                        @for($m = 1; $m <= 12; $m++)
-                            <option value="{{ $m }}" {{ $filterMonth == $m ? 'selected' : '' }}>
-                                {{ date('F', mktime(0, 0, 0, $m, 1)) }}
-                            </option>
-                        @endfor
-                    </select>
+                    <!-- Month Selector with Calendar Icon -->
+                    <div class="filter-input-wrapper">
+                        <svg class="filter-input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z"/></svg>
+                        <select name="filter_month" class="analytics-dropdown-select" title="Select Month">
+                            <option value="all" {{ $filterMonth == 'all' ? 'selected' : '' }}>All Months</option>
+                            @for($m = 1; $m <= 12; $m++)
+                                <option value="{{ $m }}" {{ $filterMonth == $m ? 'selected' : '' }}>
+                                    {{ date('F', mktime(0, 0, 0, $m, 1)) }}
+                                </option>
+                            @endfor
+                        </select>
+                    </div>
 
-                    <select name="filter_year" class="analytics-dropdown-select">
-                        @for($y = date('Y'); $y >= date('Y') - 3; $y--)
-                            <option value="{{ $y }}" {{ $filterYear == $y ? 'selected' : '' }}>{{ $y }}</option>
-                        @endfor
-                    </select>
+                    <!-- Year Selector -->
+                    <div class="filter-input-wrapper">
+                        <select name="filter_year" class="analytics-dropdown-select" title="Select Year">
+                            @for($y = date('Y'); $y >= date('Y') - 3; $y--)
+                                <option value="{{ $y }}" {{ $filterYear == $y ? 'selected' : '' }}>Year {{ $y }}</option>
+                            @endfor
+                        </select>
+                    </div>
 
-                    <button type="submit" class="analytics-filter-submit-btn">Apply Filter</button>
+                    <button type="submit" class="analytics-filter-submit-btn">
+                        <svg style="width: 13px; height: 13px; fill: currentColor;" viewBox="0 0 512 512"><path d="M3.9 54.9C10.5 36.5 28 24 47.7 24H464.3c19.7 0 37.2 12.5 43.8 30.9s1.3 39-13.4 52.4L336 261.7V432c0 17-9.3 32.6-24.3 40.7s-33.2 7.3-46.9-2.1l-64-44C190.7 419.6 184 406.2 184 392V261.7L4.3 107.3C-10.4 93.9-15.1 73.3 3.9 54.9z"/></svg>
+                        Apply Filter
+                    </button>
                 </form>
 
-                <!-- EXCEL SPREADSHEET BOOKKEEPING DOCUMENT DOWNLOAD BUTTON -->
+                <!-- EXPORT SPREADSHEET ACTION BUTTON -->
                 <a href="?tab=analytics&filter_month={{ $filterMonth }}&filter_year={{ $filterYear }}&download_csv=true" class="analytics-export-excel-btn">
-                    <svg xmlns="http://w3.org" viewBox="0 0 512 512" style="width: 14px; height: 14px; fill: #16a34a;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-17.7 0-32 14.3-32 32v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V384c0-17.7-14.3-32-32-32s-32 14.3-32 32v64c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V384c0-17.7-14.3-32-32-32z"/></svg>
-                    Export Spreadsheet Report
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 14px; height: 14px; fill: #047857;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-17.7 0-32 14.3-32 32v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V384c0-17.7-14.3-32-32-32s-32 14.3-32 32v64c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V384c0-17.7-14.3-32-32-32z"/></svg>
+                    Export Spreadsheet (.CSV)
                 </a>
             </div>
 
-            <!-- TOP HORIZONTAL COMPACT SUMMARY METRICS COUNTERS DECK ROW (Batch 2: Cards Grid) -->
-            <div class="metrics-counters-deck" style="margin-top: 20px;">
+            <!-- LEVEL 1: TOP KPI METRIC SUMMARY CARDS -->
+            <div class="metrics-counters-deck">
                 
-                <!-- CARD A: GROSS FOOD SALES (Subtracted Delivery Fees - Upgraded with Toggle Action Hook) -->
-                <div class="premium-metric-card-shell" id="btnGrossSalesCard" style="cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-sizing: border-box;" onmouseover="this.style.transform='scale(1.015)'; this.style.boxShadow='0 4px 12px rgba(128,0,0,0.1)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
-                    <div class="metric-vector-avatar-icon" style="background: #f0fdf4; border: 1px solid #bbf7d0;">
-                        <svg xmlns="http://w3.org" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: #16a34a;"><path d="M512 80c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H480c17.7 0 32 14.3 32 32zM0 176c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V176zm0 144c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V320zm0 144c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V464z"/></svg>
+                <!-- CARD 1: GROSS SALES (FOOD) - Interactive Ledger Toggle -->
+                <div class="analytics-kpi-card" id="btnGrossSalesCard" style="cursor: pointer;" title="Click to view detailed monthly ledger">
+                    <div>
+                        <div class="kpi-top-row">
+                            <span class="kpi-title-caption">Gross Food Sales</span>
+                            <div class="kpi-icon-badge" style="background: #ecfdf5; border: 1px solid #a7f3d0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: #059669;"><path d="M512 80c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H480c17.7 0 32 14.3 32 32zM0 176c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V176zm0 144c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32v48c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V320zm0 144c0-17.7 14.3-32 32-32H480c17.7 0 32 14.3 32 32c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V464z"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value-text">₱{{ number_format($analyticsGrossSales, 2) }}</div>
                     </div>
-                    <div class="metric-value-data-block">
-                        <span class="metric-label-caption">Gross Sales (Food)</span>
-                        <strong class="metric-giant-number">₱{{ number_format($analyticsGrossSales, 2) }}</strong>
-                    </div>
-                </div>
-
-                <!-- CARD B: COMPLETED ORDERS VOLUME TALLY -->
-                <div class="premium-metric-card-shell">
-                    <div class="metric-vector-avatar-icon" style="background: #eff6ff; border: 1px solid #bfdbfe;">
-                        <svg xmlns="http://w3.org" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: #2563eb;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
-                    </div>
-                    <div class="metric-value-data-block">
-                        <span class="metric-label-caption">Total Completed</span>
-                        <strong class="metric-giant-number">{{ $analyticsTicketCount }} Orders</strong>
+                    <div class="kpi-footer-meta">
+                        <span class="kpi-chip-pill" style="background: #f1f5f9; color: #475569;">Net of rider fees</span>
+                        <span class="kpi-toggle-hint">
+                            View Ledger
+                            <svg class="toggle-chevron-icon" viewBox="0 0 320 512"><path d="M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z"/></svg>
+                        </span>
                     </div>
                 </div>
 
-                <!-- CARD C: 🗺️ TOP DELIVERY AREA LOCATION HOTSPOT (Brand New Setup) -->
-                <div class="premium-metric-card-shell">
-                    <div class="metric-vector-avatar-icon" style="background: #fff7ed; border: 1px solid #ffedd5;">
-                        <svg xmlns="http://w3.org" viewBox="0 0 384 512" style="width: 16px; height: 16px; fill: #ea580c;"><path d="M172.26 501.67C26.97 291.03 0 269.41 0 192 0 85.96 85.96 0 192 0s192 85.96 192 192c0 77.41-26.97 99.03-172.26 310.42-13.31 19.3-42.17 19.3-55.48 0zM192 272c44.18 0 80-35.82 80-80s-35.82-80-80-80-80 35.82-80 80 35.82 80 80 80z"/></svg>
+                <!-- CARD 2: TOTAL COMPLETED ORDERS -->
+                <div class="analytics-kpi-card">
+                    <div>
+                        <div class="kpi-top-row">
+                            <span class="kpi-title-caption">Total Completed</span>
+                            <div class="kpi-icon-badge" style="background: #eff6ff; border: 1px solid #bfdbfe;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 18px; height: 18px; fill: #2563eb;"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value-text">{{ number_format($analyticsTicketCount) }} <span style="font-size: 16px; font-weight: 600; color: #64748b;">Orders</span></div>
                     </div>
-                    <div class="metric-value-data-block">
-                        <span class="metric-label-caption">Top Delivery Area</span>
-                        <strong class="metric-giant-number" style="font-size: 14.5px;">
-                            {{ $analyticsTopAreaLabel }} 
-                            @if($analyticsTopAreaRuns > 0)
-                                <span style="color: #64748b; font-weight: 600; font-size: 11.5px;">({{ $analyticsTopAreaRuns }})</span>
-                            @endif
-                        </strong>
+                    <div class="kpi-footer-meta">
+                        <span class="kpi-chip-pill" style="background: #eff6ff; color: #1d4ed8;">
+                            <!-- Check SVG -->
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Finalized orders
+                        </span>
+                        <span style="font-size: 11.5px; color: #94a3b8;">Filter period</span>
                     </div>
                 </div>
 
-                <!-- CARD D: 👥 NEW CUSTOMERS ACCOUNT TALLY GAINED GROWTH -->
-                <div class="premium-metric-card-shell">
-                    <div class="metric-vector-avatar-icon" style="background: #faf5ff; border: 1px solid #f3e8ff;">
-                        <svg xmlns="http://w3.org" viewBox="0 0 640 512" style="width: 18px; height: 18px; fill: #9333ea;"><path d="M144 160c-44.2 0-80-35.8-80-80s35.8-80 80-80s80 35.8 80 80s-35.8 80-80 80zm368 144c-35.3 0-64-28.7-64-64s28.7-64 64-64s64 28.7 64 64s-28.7 64-64 64zm-368 48c-61.9 0-112-50.1-112-112s50.1-112 112-112s112 50.1 112 112s-50.1 112-112 112zm224-48c0-44.2 35.8-80 80-80s80 35.8 80 80s-35.8 80-80 80s-80-35.8-80-80zm144 48c-44.2 0-80-35.8-80-80s35.8-80 80-80s80 35.8 80 80s-35.8 80-80 80z"/></svg>
+                <!-- CARD 3: TOP DELIVERY AREA HOTSPOT -->
+                <div class="analytics-kpi-card">
+                    <div>
+                        <div class="kpi-top-row">
+                            <span class="kpi-title-caption">Top Delivery Area</span>
+                            <div class="kpi-icon-badge" style="background: #fffbeb; border: 1px solid #fde68a;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" style="width: 16px; height: 16px; fill: #d97706;"><path d="M172.26 501.67C26.97 291.03 0 269.41 0 192 0 85.96 85.96 0 192 0s192 85.96 192 192c0 77.41-26.97 99.03-172.26 310.42-13.31 19.3-42.17 19.3-55.48 0zM192 272c44.18 0 80-35.82 80-80s-35.82-80-80-80-80 35.82-80 80 35.82 80 80 80z"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value-text" style="font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ $analyticsTopAreaLabel }}">
+                            {{ $analyticsTopAreaLabel }}
+                        </div>
                     </div>
-                    <div class="metric-value-data-block">
-                        <span class="metric-label-caption">New Customers</span>
-                        <strong class="metric-giant-number">+{{ $analyticsNewCustomersCount }}</strong>
+                    <div class="kpi-footer-meta">
+                        <span class="kpi-chip-pill" style="background: #fef3c7; color: #92400e;">
+                            <!-- Pin SVG -->
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            {{ $analyticsTopAreaRuns }} drop-offs
+                        </span>
+                        <span style="font-size: 11.5px; color: #94a3b8;">Top hotspot</span>
+                    </div>
+                </div>
+
+                <!-- CARD 4: NEW CUSTOMERS ACQUIRED -->
+                <div class="analytics-kpi-card">
+                    <div>
+                        <div class="kpi-top-row">
+                            <span class="kpi-title-caption">New Customers</span>
+                            <div class="kpi-icon-badge" style="background: #faf5ff; border: 1px solid #e9d5ff;">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" style="width: 18px; height: 18px; fill: #7c3aed;"><path d="M144 160c-44.2 0-80-35.8-80-80s35.8-80 80-80s80 35.8 80 80s-35.8 80-80 80zm368 144c-35.3 0-64-28.7-64-64s28.7-64 64-64s64 28.7 64 64s-28.7 64-64 64zm-368 48c-61.9 0-112-50.1-112-112s50.1-112 112-112s112 50.1 112 112s-50.1 112-112 112zm224-48c0-44.2 35.8-80 80-80s80 35.8 80 80s-35.8 80-80 80s-80-35.8-80-80zm144 48c-44.2 0-80-35.8-80-80s35.8-80 80-80s80 35.8 80 80s-35.8 80-80 80z"/></svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value-text">+{{ number_format($analyticsNewCustomersCount) }}</div>
+                    </div>
+                    <div class="kpi-footer-meta">
+                        <span class="kpi-chip-pill" style="background: #f3e8ff; color: #6b21a8;">
+                            <!-- User SVG -->
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            First-time buyers
+                        </span>
+                        <span style="font-size: 11.5px; color: #94a3b8;">Growth</span>
                     </div>
                 </div>
 
             </div> <!-- Closes .metrics-counters-deck -->
 
-            <!-- 📊 REVENUE SALES BREAKDOWN DATA TAB LEDGER PANEL -->
-            <div id="revenueBreakdownSection" style="display: none; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); margin-top: 24px; box-sizing: border-box; width: 100%; text-align: left;">
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 14px;">
-                    <h3 style="color: #800000; margin: 0; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
-                        <svg style="width: 16px; height: 16px; fill: #800000;" viewBox="0 0 576 512"><path d="M64 64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H64zm64 320H64V324H128v60zm0-96H64V228H128v60zm0-96H64V132H128v60zm288 192H192V324H416v60zm0-96H192V228H416v60zm0-96H192V132H416v60z"/></svg>
-                        List of Monthly Sales
-                    </h3>
-                    <span style="font-size: 11.5px; color: #64748b; font-weight: 600; background: #f1f5f9; padding: 4px 10px; border-radius: 20px;">Live Sales Stream</span>
+            <!-- LEVEL 2: COLLAPSIBLE DETAILED MONTHLY SALES LEDGER DRAWER -->
+            <div id="revenueBreakdownSection" style="display: none;">
+                <div class="ledger-panel-header">
+                    <div>
+                        <h3 class="ledger-panel-title">
+                            <svg style="width: 16px; height: 16px; fill: #800000;" viewBox="0 0 576 512"><path d="M64 64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H64zm64 320H64V324H128v60zm0-96H64V228H128v60zm0-96H64V132H128v60zm288 192H192V324H416v60zm0-96H192V228H416v60zm0-96H192V132H416v60z"/></svg>
+                            Detailed Monthly Sales Ledger
+                        </h3>
+                        <span style="font-size: 12px; color: #64748b; font-weight: 500;">Individual completed order records filtered for this period</span>
+                    </div>
+                    <button type="button" class="ledger-close-btn" id="btnCloseRevenueBreakdown" title="Close ledger panel">
+                        <!-- Close X SVG -->
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        Hide Ledger
+                    </button>
                 </div>
 
-                <!-- Responsive Scroll Table Layer Wrapper -->
-                <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; min-width: 800px;">
+                <div class="ledger-table-wrap">
+                    <table class="analytics-ledger-table">
                         <thead>
-                            <tr style="background: #f8fafc; color: #475569; font-weight: bold; border-bottom: 2px solid #cbd5e1;">
-                                <th style="padding: 10px;">Tracking ID</th>
-                                <th style="padding: 10px;">Customer Name</th>
-                                <th style="padding: 10px;">Ordered Menu Dishes</th>
-                                <th style="padding: 10px; text-align: center;">Style</th>
-                                <th style="padding: 10px; text-align: right;">Food Sales</th>
-                                <th style="padding: 10px; text-align: right;">Rider Fee</th>
-                                <th style="padding: 10px; text-align: right;">Grand Total</th>
+                            <tr>
+                                <th>Tracking ID</th>
+                                <th>Customer Name</th>
+                                <th>Ordered Menu Dishes</th>
+                                <th style="text-align: center;">Fulfillment</th>
+                                <th style="text-align: right;">Food Sales</th>
+                                <th style="text-align: right;">Rider Fee</th>
+                                <th style="text-align: right;">Grand Total</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -2011,26 +2687,42 @@
                             @forelse($orders ?? [] as $salesOrder)
                                 @if($salesOrder->payment_status === 'verified' || $salesOrder->order_status === 'completed')
                                     @php $ledgerTotalCount++; @endphp
-                                    <tr style="border-bottom: 1px solid #f1f5f9; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#f8fafc'" onmouseout="this.style.backgroundColor='transparent'">
-                                        <td style="padding: 10px; font-family: monospace; font-weight: bold; color: #800000;">#{{ $salesOrder->tracking_number }}</td>
-                                        <td style="padding: 10px; color: #1e293b; font-weight: 600;">
+                                    <tr>
+                                        <td>
+                                            <span class="tracking-chip">#{{ $salesOrder->tracking_number }}</span>
+                                        </td>
+                                        <td style="font-weight: 600; color: #0f172a;">
                                             {{ str_starts_with($salesOrder->tracking_number, 'CALL-') ? $salesOrder->recipient_name : ($salesOrder->customer->name ?? $salesOrder->recipient_name) }}
                                         </td>
-                                        <td style="padding: 10px; color: #475569; max-width: 250px; line-height: 1.4;">
+                                        <td style="max-width: 260px; line-height: 1.4; color: #475569;">
                                             @foreach($salesOrder->items as $salesItem)
-                                                <div style="margin-bottom: 2px;">• {{ $salesItem->item_name }} <span style="font-weight: bold; color: #1e293b;">(x{{ $salesItem->quantity }})</span></div>
+                                                <div style="margin-bottom: 2px;">• {{ $salesItem->item_name }} <strong style="color: #0f172a;">(x{{ $salesItem->quantity }})</strong></div>
                                             @endforeach
                                         </td>
-                                        <td style="padding: 10px; text-align: center;">
-                                            <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: bold; background: {{ $salesOrder->delivery_type === 'pickup' ? '#eff6ff' : '#f0fdf4' }}; color: {{ $salesOrder->delivery_type === 'pickup' ? '#1d4ed8' : '#15803d' }};">
-                                                {{ $salesOrder->delivery_type === 'pickup' ? 'Pickup' : 'Delivery' }}
-                                            </span>
+                                        <td style="text-align: center;">
+                                            @if($salesOrder->delivery_type === 'pickup')
+                                                <span class="fulfillment-pill" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
+                                                    <!-- Store SVG -->
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                                                    Store Pickup
+                                                </span>
+                                            @else
+                                                <span class="fulfillment-pill" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">
+                                                    <!-- Bike SVG -->
+                                                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>
+                                                    Home Delivery
+                                                </span>
+                                            @endif
                                         </td>
-
-                                        <!-- 💰 ACCOUNTING SPLIT COLUMNS (FOOD SALES VS RIDER DELIVERIES) -->
-                                        <td style="padding: 10px; text-align: right; font-weight: 600; color: #0f172a;">₱{{ number_format($salesOrder->total_amount - ($salesOrder->delivery_fee ?? 0), 2) }}</td>
-                                        <td style="padding: 10px; text-align: right; color: #64748b;">₱{{ number_format($salesOrder->delivery_fee ?? 0, 2) }}</td>
-                                        <td style="padding: 10px; text-align: right; font-weight: 700; color: #800000;">₱{{ number_format($salesOrder->total_amount, 2) }}</td>
+                                        <td style="text-align: right; font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums;">
+                                            ₱{{ number_format($salesOrder->total_amount - ($salesOrder->delivery_fee ?? 0), 2) }}
+                                        </td>
+                                        <td style="text-align: right; color: #64748b; font-variant-numeric: tabular-nums;">
+                                            ₱{{ number_format($salesOrder->delivery_fee ?? 0, 2) }}
+                                        </td>
+                                        <td style="text-align: right; font-weight: 800; color: #800000; font-variant-numeric: tabular-nums;">
+                                            ₱{{ number_format($salesOrder->total_amount, 2) }}
+                                        </td>
                                     </tr>
                                 @endif
                             @empty
@@ -2038,7 +2730,9 @@
                             
                             @if($ledgerTotalCount === 0)
                                 <tr>
-                                    <td colspan="7" style="padding: 25px; color: #94a3b8; text-align: center; font-style: italic;">No completed revenue entries found for this month filter parameter.</td>
+                                    <td colspan="7" style="padding: 32px; color: #94a3b8; text-align: center; font-style: italic;">
+                                        No completed revenue entries found for this period filter.
+                                    </td>
                                 </tr>
                             @endif
                         </tbody>
@@ -2046,134 +2740,339 @@
                 </div>
             </div>
 
-            <!-- SPLIT GRID MIDDLE ROW: MONTHLY TRENDS VS FULFILLMENT PROPORTIONS (Batch 3: Charts & Closings) -->
-            <div class="analytics-split-charts-container" style="margin-top: 24px;">
+            <!-- LEVEL 3: HERO 6-MONTH SALES TREND (SMOOTH SVG LINE CHART) -->
+            <div class="analytics-card-surface">
+                @php
+                    $maxRevenue = max($sixMonthsRevenueData) > 0 ? max($sixMonthsRevenueData) : 1;
+                    $totalSixMonths = array_sum($sixMonthsRevenueData);
+                    $avgSixMonths = count($sixMonthsRevenueData) > 0 ? $totalSixMonths / count($sixMonthsRevenueData) : 0;
+                    $peakVal = max($sixMonthsRevenueData);
+                    $peakIndex = array_search($peakVal, $sixMonthsRevenueData);
+                    $peakMonthLabel = $sixMonthsLabels[$peakIndex] ?? 'N/A';
+                    
+                    // ViewBox dimensions: 760 x 240
+                    $svgW = 760;
+                    $svgH = 240;
+                    $padLeft = 70;
+                    $padRight = 45;
+                    $padTop = 45;
+                    $padBottom = 45;
+                    $plotW = $svgW - $padLeft - $padRight;
+                    $plotH = $svgH - $padTop - $padBottom;
+                    $count = count($sixMonthsRevenueData);
+                    $stepX = $count > 1 ? $plotW / ($count - 1) : $plotW;
+
+                    $points = [];
+                    foreach($sixMonthsRevenueData as $i => $val) {
+                        $x = $padLeft + ($i * $stepX);
+                        $ratio = $maxRevenue > 0 ? ($val / $maxRevenue) : 0;
+                        $y = ($padTop + $plotH) - ($ratio * $plotH);
+                        $points[] = [
+                            'x' => round($x, 1),
+                            'y' => round($y, 1),
+                            'val' => $val,
+                            'label' => $sixMonthsLabels[$i] ?? ''
+                        ];
+                    }
+
+                    // Build smooth cubic Bezier curve path
+                    $linePath = "M " . $points[0]['x'] . " " . $points[0]['y'];
+                    for ($i = 0; $i < count($points) - 1; $i++) {
+                        $p0 = $points[$i];
+                        $p1 = $points[$i + 1];
+                        $cp1x = round($p0['x'] + ($p1['x'] - $p0['x']) / 2, 1);
+                        $cp1y = $p0['y'];
+                        $cp2x = round($p0['x'] + ($p1['x'] - $p0['x']) / 2, 1);
+                        $cp2y = $p1['y'];
+                        $linePath .= " C {$cp1x} {$cp1y}, {$cp2x} {$cp2y}, {$p1['x']} {$p1['y']}";
+                    }
+
+                    $baselineY = $padTop + $plotH;
+                    $areaPath = $linePath . " L " . $points[count($points) - 1]['x'] . " {$baselineY} L " . $points[0]['x'] . " {$baselineY} Z";
+                @endphp
+
+                <div>
+                    <div class="card-surface-header">
+                        <div class="card-surface-title-group">
+                            <h4 class="card-surface-title">
+                                <!-- Trending Line SVG -->
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#800000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                6-Month Sales Trend (Food Sales Only)
+                            </h4>
+                            <p class="card-surface-subtitle">Net revenue historical trajectory over rolling 6-month continuous wave</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span class="card-header-badge">
+                                <strong>Peak:</strong> ₱{{ number_format($peakVal, 0) }} ({{ $peakMonthLabel }})
+                            </span>
+                            <span class="card-header-badge">
+                                <strong>Avg:</strong> ₱{{ number_format($avgSixMonths, 0) }} / mo
+                            </span>
+                            <span class="card-header-badge" style="background: #fdf2f2; border-color: #fecaca; color: #800000;">
+                                <strong>6-Mo Total:</strong> ₱{{ number_format($totalSixMonths, 0) }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Pure SVG Interactive Smooth Line Chart -->
+                    <div class="line-chart-stage-box">
+                        <svg viewBox="0 0 760 240" class="line-chart-svg-canvas" preserveAspectRatio="xMidYMid meet">
+                            <defs>
+                                <!-- Area Gradient Fill -->
+                                <linearGradient id="salesAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#800000" stop-opacity="0.25" />
+                                    <stop offset="80%" stop-color="#800000" stop-opacity="0.03" />
+                                    <stop offset="100%" stop-color="#800000" stop-opacity="0.00" />
+                                </linearGradient>
+                                <!-- Stroke Color Gradient -->
+                                <linearGradient id="salesStrokeGradient" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#b91c1c" />
+                                    <stop offset="50%" stop-color="#800000" />
+                                    <stop offset="100%" stop-color="#6b0000" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Horizontal Gridlines & Benchmark Axis -->
+                            <!-- 100% Benchmark -->
+                            <line x1="{{ $padLeft }}" y1="{{ $padTop }}" x2="{{ $svgW - $padRight }}" y2="{{ $padTop }}" stroke="#e2e8f0" stroke-dasharray="4,4" stroke-width="1" />
+                            <text x="{{ $padLeft - 12 }}" y="{{ $padTop + 3 }}" text-anchor="end" font-size="10" font-weight="600" fill="#94a3b8">₱{{ number_format($maxRevenue, 0) }}</text>
+
+                            <!-- 50% Benchmark -->
+                            <line x1="{{ $padLeft }}" y1="{{ $padTop + ($plotH / 2) }}" x2="{{ $svgW - $padRight }}" y2="{{ $padTop + ($plotH / 2) }}" stroke="#f1f5f9" stroke-dasharray="4,4" stroke-width="1" />
+                            <text x="{{ $padLeft - 12 }}" y="{{ $padTop + ($plotH / 2) + 3 }}" text-anchor="end" font-size="10" font-weight="600" fill="#94a3b8">₱{{ number_format($maxRevenue / 2, 0) }}</text>
+
+                            <!-- 0% Baseline -->
+                            <line x1="{{ $padLeft }}" y1="{{ $baselineY }}" x2="{{ $svgW - $padRight }}" y2="{{ $baselineY }}" stroke="#cbd5e1" stroke-width="1.5" />
+                            <text x="{{ $padLeft - 12 }}" y="{{ $baselineY + 3 }}" text-anchor="end" font-size="10" font-weight="600" fill="#94a3b8">₱0</text>
+
+                            <!-- Filled Area Below Line -->
+                            <path d="{{ $areaPath }}" fill="url(#salesAreaGradient)" />
+
+                            <!-- Main Curved Stroke Line -->
+                            <path d="{{ $linePath }}" fill="none" stroke="url(#salesStrokeGradient)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                            <!-- Interactive Point Nodes & Tooltips -->
+                            @foreach($points as $pt)
+                                <g class="chart-point-marker">
+                                    <!-- Vertical Guideline to Axis (Reveals on Hover) -->
+                                    <line x1="{{ $pt['x'] }}" y1="{{ $padTop }}" x2="{{ $pt['x'] }}" y2="{{ $baselineY }}" stroke="#800000" stroke-width="1.5" stroke-dasharray="3,3" class="marker-guideline" />
+
+                                    <!-- Invisible Extended Hit Target for Seamless Touch/Hover -->
+                                    <circle cx="{{ $pt['x'] }}" cy="{{ $pt['y'] }}" r="20" fill="transparent" />
+
+                                    <!-- Outer Circular Dot -->
+                                    <circle cx="{{ $pt['x'] }}" cy="{{ $pt['y'] }}" r="5.5" fill="#ffffff" stroke="#800000" stroke-width="3" class="marker-outer-dot" />
+
+                                    <!-- Floating Tooltip Pill Badge -->
+                                    <g class="marker-tooltip">
+                                        <rect x="{{ $pt['x'] - 38 }}" y="{{ $pt['y'] - 32 }}" width="76" height="22" rx="6" fill="#0f172a" />
+                                        <polygon points="{{ $pt['x'] - 4 }},{{ $pt['y'] - 10 }} {{ $pt['x'] + 4 }},{{ $pt['y'] - 10 }} {{ $pt['x'] }},{{ $pt['y'] - 6 }}" fill="#0f172a" />
+                                        <text x="{{ $pt['x'] }}" y="{{ $pt['y'] - 17 }}" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">₱{{ number_format($pt['val'], 0) }}</text>
+                                    </g>
+
+                                    <!-- Month Axis Label -->
+                                    <text x="{{ $pt['x'] }}" y="{{ $baselineY + 22 }}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">{{ $pt['label'] }}</text>
+                                </g>
+                            @endforeach
+                        </svg>
+                    </div>
+                </div>
+
+                <div style="font-size: 11.5px; color: #94a3b8; font-weight: 500; padding-top: 10px; border-top: 1px solid #f8fafc; text-align: center;">
+                    Hover or tap any month node to inspect exact historical sales figures
+                </div>
+            </div>
+
+            <!-- LEVEL 4: OPERATIONAL INSIGHTS (3-COLUMN DECK: MENU DISHES, FULFILLMENT & BOOKINGS) -->
+            <div class="analytics-three-col-grid">
                 
-                <!-- 📊 PURE CSS VERTICAL REVENUE BARS GRAPH MONITOR -->
-                <div class="premium-data-panel-card">
-                    <h4 class="panel-inner-title-header">📈 6-Month Sales Trend (Food Sales Only)</h4>
-                    
-                    @php
-                        // Dynamically calculate the highest value in your monthly array to scale the bars perfectly
-                        $maxMonthValue = max($sixMonthsRevenueData) > 0 ? max($sixMonthsRevenueData) : 1;
-                    @endphp
-                    
-                    <div class="css-vertical-bars-graph-frame" style="margin-bottom: 24px;">
-                        @foreach($sixMonthsRevenueData as $index => $amt)
-                            @php
-                                // Convert amount into a precise mathematical percentage height
-                                $heightPercentage = ($amt / $maxMonthValue) * 100;
-                            @endphp
-                            <div class="css-single-column-bar-pill">
-                                <span class="bar-popup-floating-value">₱{{ number_format($amt, 0) }}</span>
-                                <div class="css-growing-color-core" style="height: {{ max($heightPercentage, 5) }}%;"></div>
-                                <span class="bar-bottom-axis-caption">{{ $sixMonthsLabels[$index] }}</span>
+                <!-- CARD A: TOP BEST-SELLING DISHES LEADERBOARD -->
+                <div class="analytics-card-surface">
+                    <div>
+                        <div class="card-surface-header">
+                            <div class="card-surface-title-group">
+                                <h4 class="card-surface-title">
+                                    <!-- Trophy / Medal SVG -->
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#800000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg>
+                                    Top Best-Selling Menu Items
+                                </h4>
+                                <p class="card-surface-subtitle">Highest volume ordered dishes</p>
                             </div>
-                        @endforeach
+                            <span class="card-header-badge">Top 5</span>
+                        </div>
+
+                        @php
+                            $maxDishQty = $topSellingItems->count() > 0 ? $topSellingItems->max('total_qty') : 1;
+                            if ($maxDishQty <= 0) $maxDishQty = 1;
+                        @endphp
+
+                        <div class="leaderboard-list-stack">
+                            @forelse($topSellingItems as $index => $item)
+                                @php
+                                    $rankClass = match($index) {
+                                        0 => 'rank-gold',
+                                        1 => 'rank-silver',
+                                        2 => 'rank-bronze',
+                                        default => 'rank-default'
+                                    };
+                                    $dishPct = ($item->total_qty / $maxDishQty) * 100;
+                                @endphp
+                                <div class="leaderboard-row-item">
+                                    <div class="leaderboard-rank-badge {{ $rankClass }}">
+                                        {{ $index + 1 }}
+                                    </div>
+                                    <div class="leaderboard-info-block">
+                                        <span class="leaderboard-dish-title" title="{{ $item->item_name }}">{{ $item->item_name }}</span>
+                                        <div class="leaderboard-dish-track">
+                                            <div class="leaderboard-dish-fill" style="width: {{ $dishPct }}%;"></div>
+                                        </div>
+                                    </div>
+                                    <span class="leaderboard-qty-pill">
+                                        {{ $item->total_qty }} trays
+                                    </span>
+                                </div>
+                            @empty
+                                <div style="text-align: center; color: #94a3b8; padding: 32px 16px; font-style: italic;">
+                                    No completed orders logged for this period filter.
+                                </div>
+                            @endforelse
+                        </div>
+                    </div>
+
+                    <div style="font-size: 11px; color: #94a3b8; font-weight: 500; padding-top: 10px; border-top: 1px solid #f8fafc; text-align: center;">
+                        Rankings from finalized kitchen orders
                     </div>
                 </div>
 
-                <!-- 🍩 PURE CSS HORIZONTAL PROGRESS METERS FOR FULFILLMENT STYLE RATIOS -->
-                <div class="premium-data-panel-card">
-                    <h4 class="panel-inner-title-header">🛵 Fulfillment Style</h4>
-                    
-                    @php
-                        $totalFulfillment = ($analyticsDeliveryCount + $analyticsPickupCount) > 0 ? ($analyticsDeliveryCount + $analyticsPickupCount) : 1;
-                        $deliveryPct = ($analyticsDeliveryCount / $totalFulfillment) * 100;
-                        $pickupPct = ($analyticsPickupCount / $totalFulfillment) * 100;
-                    @endphp
-
-                    <div class="css-horizontal-progress-wrapper">
-                        <div class="progress-meter-row-item">
-                            <div class="progress-meta-label-line">
-                                <span>Home Delivery</span>
-                                <span style="color: #2563eb;">{{ round($deliveryPct) }}% ({{ $analyticsDeliveryCount }})</span>
+                <!-- CARD B: FULFILLMENT CHANNELS -->
+                <div class="analytics-card-surface">
+                    <div>
+                        <div class="card-surface-header">
+                            <div class="card-surface-title-group">
+                                <h4 class="card-surface-title">
+                                    <!-- Delivery Scooter SVG -->
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>
+                                    Fulfillment Channels
+                                </h4>
+                                <p class="card-surface-subtitle">Delivery vs. Pickup distribution</p>
                             </div>
-                            <div class="progress-outer-track-bar">
-                                <div class="progress-inner-fill-core" style="width: {{ $deliveryPct }}%; background: #2563eb;"></div>
-                            </div>
+                            <span class="card-header-badge">{{ $analyticsDeliveryCount + $analyticsPickupCount }} Total</span>
                         </div>
+                        
+                        @php
+                            $totalFulfillment = ($analyticsDeliveryCount + $analyticsPickupCount) > 0 ? ($analyticsDeliveryCount + $analyticsPickupCount) : 1;
+                            $deliveryPct = ($analyticsDeliveryCount / $totalFulfillment) * 100;
+                            $pickupPct = ($analyticsPickupCount / $totalFulfillment) * 100;
+                        @endphp
 
-                        <div class="progress-meter-row-item">
-                            <div class="progress-meta-label-line">
-                                <span>Store Pickup</span>
-                                <span style="color: #16a34a;">{{ round($pickupPct) }}% ({{ $analyticsPickupCount }})</span>
+                        <div class="distribution-visual-container">
+                            <!-- Dual-Color Segmented Track -->
+                            <div class="ratio-segmented-track" title="Delivery: {{ round($deliveryPct) }}% | Pickup: {{ round($pickupPct) }}%">
+                                <div class="ratio-segment-fill" style="width: {{ $deliveryPct }}%; background: linear-gradient(90deg, #3b82f6, #1d4ed8);"></div>
+                                <div class="ratio-segment-fill" style="width: {{ $pickupPct }}%; background: linear-gradient(90deg, #10b981, #059669);"></div>
                             </div>
-                            <div class="progress-outer-track-bar">
-                                <div class="progress-inner-fill-core" style="width: {{ $pickupPct }}%; background: #16a34a;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-            </div> <!-- Closes split grid middle row container -->
+                            <!-- Dedicated Metric Stat Breakdown Cards -->
+                            <div class="ratio-subcards-deck">
+                                <div class="ratio-mini-card" style="border-left: 3px solid #2563eb;">
+                                    <div class="ratio-card-header-line">
+                                        <span style="display: flex; align-items: center; gap: 4px;">
+                                            <!-- Bike SVG -->
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle></svg>
+                                            Delivery
+                                        </span>
+                                        <span class="ratio-dot-indicator" style="background: #2563eb;"></span>
+                                    </div>
+                                    <div class="ratio-huge-pct" style="color: #1d4ed8;">{{ round($deliveryPct) }}%</div>
+                                    <span class="ratio-sub-count">{{ $analyticsDeliveryCount }} orders</span>
+                                </div>
 
-            <!-- SPLIT GRID BOTTOM ROW: LEADERBOARD & BOOKING TYPES METER -->
-            <div class="analytics-split-charts-container" style="margin-top: 24px;">
-                
-                <!-- TOP 5 COOKED DISHES LEADERBOARD TABLE -->
-                <div class="premium-data-panel-card">
-                    <h4 class="panel-inner-title-header">👑 Top Best-Selling Menu Items</h4>
-                    <div class="table-responsive-wrapper">
-                        <table class="analytics-premium-table-deck">
-                            <thead>
-                                <tr>
-                                    <th>Rank</th>
-                                    <th>Menu Item Dish Name</th>
-                                    <th style="text-align: right;">Total Trays Cooked</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($topSellingItems as $index => $item)
-                                    <tr>
-                                        <td style="color: #800000; font-weight: 800; width: 60px;">#{{ $index + 1 }}</td>
-                                        <td>{{ $item->item_name }}</td>
-                                        <td style="text-align: right; color: #16a34a; font-weight: 700;">{{ $item->total_qty }}x</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="3" style="text-align: center; color: #94a3b8; padding: 20px;">No finalized logs.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- PURE CSS HORIZONTAL PROGRESS METERS FOR BOOKING TYPES RATIOS -->
-                <div class="premium-data-panel-card">
-                    <h4 class="panel-inner-title-header">📅 Booking Types</h4>
-                    
-                    @php
-                        $totalBookings = ($analyticsReserveCount + $analyticsRegularCount) > 0 ? ($analyticsReserveCount + $analyticsRegularCount) : 1;
-                        $reservePct = ($analyticsReserveCount / $totalBookings) * 100;
-                        $regularPct = ($analyticsRegularCount / $totalBookings) * 100;
-                    @endphp
-
-                    <div class="css-horizontal-progress-wrapper">
-                        <div class="progress-meter-row-item">
-                            <div class="progress-meta-label-line">
-                                <span>Advanced Reservation</span>
-                                <span style="color: #9333ea;">{{ round($reservePct) }}% ({{ $analyticsReserveCount }})</span>
-                            </div>
-                            <div class="progress-outer-track-bar">
-                                <div class="progress-inner-fill-core" style="width: {{ $reservePct }}%; background: #9333ea;"></div>
-                            </div>
-                        </div>
-
-                        <div class="progress-meter-row-item">
-                            <div class="progress-meta-label-line">
-                                <span>Instant Order</span>
-                                <span style="color: #ea580c;">{{ round($regularPct) }}% ({{ $analyticsRegularCount }})</span>
-                            </div>
-                            <div class="progress-outer-track-bar">
-                                <div class="progress-inner-fill-core" style="width: {{ $regularPct }}%; background: #ea580c;"></div>
+                                <div class="ratio-mini-card" style="border-left: 3px solid #059669;">
+                                    <div class="ratio-card-header-line">
+                                        <span style="display: flex; align-items: center; gap: 4px;">
+                                            <!-- Store SVG -->
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path></svg>
+                                            Pickup
+                                        </span>
+                                        <span class="ratio-dot-indicator" style="background: #059669;"></span>
+                                    </div>
+                                    <div class="ratio-huge-pct" style="color: #047857;">{{ round($pickupPct) }}%</div>
+                                    <span class="ratio-sub-count">{{ $analyticsPickupCount }} pickups</span>
+                                </div>
                             </div>
                         </div>
                     </div>
+
+                    <div style="font-size: 11px; color: #94a3b8; font-weight: 500; padding-top: 10px; border-top: 1px solid #f8fafc; text-align: center;">
+                        Calculated from completed deliveries & pickups
+                    </div>
                 </div>
 
-            </div> <!-- Closes split grid bottom row container -->
+                <!-- CARD C: BOOKING CHANNELS -->
+                <div class="analytics-card-surface">
+                    <div>
+                        <div class="card-surface-header">
+                            <div class="card-surface-title-group">
+                                <h4 class="card-surface-title">
+                                    <!-- Calendar Event SVG -->
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                    Booking Types
+                                </h4>
+                                <p class="card-surface-subtitle">Advance vs. Instant orders</p>
+                            </div>
+                            <span class="card-header-badge">{{ $analyticsReserveCount + $analyticsRegularCount }} Total</span>
+                        </div>
+                        
+                        @php
+                            $totalBookings = ($analyticsReserveCount + $analyticsRegularCount) > 0 ? ($analyticsReserveCount + $analyticsRegularCount) : 1;
+                            $reservePct = ($analyticsReserveCount / $totalBookings) * 100;
+                            $regularPct = ($analyticsRegularCount / $totalBookings) * 100;
+                        @endphp
+
+                        <div class="distribution-visual-container">
+                            <!-- Dual-Color Segmented Track -->
+                            <div class="ratio-segmented-track" title="Advance: {{ round($reservePct) }}% | Instant: {{ round($regularPct) }}%">
+                                <div class="ratio-segment-fill" style="width: {{ $reservePct }}%; background: linear-gradient(90deg, #a855f7, #7e22ce);"></div>
+                                <div class="ratio-segment-fill" style="width: {{ $regularPct }}%; background: linear-gradient(90deg, #f97316, #c2410c);"></div>
+                            </div>
+
+                            <!-- Dedicated Metric Stat Breakdown Cards -->
+                            <div class="ratio-subcards-deck">
+                                <div class="ratio-mini-card" style="border-left: 3px solid #7e22ce;">
+                                    <div class="ratio-card-header-line">
+                                        <span style="display: flex; align-items: center; gap: 4px;">
+                                            <!-- Calendar SVG -->
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                            Reservation
+                                        </span>
+                                        <span class="ratio-dot-indicator" style="background: #7e22ce;"></span>
+                                    </div>
+                                    <div class="ratio-huge-pct" style="color: #6b21a8;">{{ round($reservePct) }}%</div>
+                                    <span class="ratio-sub-count">{{ $analyticsReserveCount }} bookings</span>
+                                </div>
+
+                                <div class="ratio-mini-card" style="border-left: 3px solid #c2410c;">
+                                    <div class="ratio-card-header-line">
+                                        <span style="display: flex; align-items: center; gap: 4px;">
+                                            <!-- Lightning SVG -->
+                                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                            Instant
+                                        </span>
+                                        <span class="ratio-dot-indicator" style="background: #c2410c;"></span>
+                                    </div>
+                                    <div class="ratio-huge-pct" style="color: #9a3412;">{{ round($regularPct) }}%</div>
+                                    <span class="ratio-sub-count">{{ $analyticsRegularCount }} orders</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 11px; color: #94a3b8; font-weight: 500; padding-top: 10px; border-top: 1px solid #f8fafc; text-align: center;">
+                        Reservations booked with scheduled calendar dates
+                    </div>
+                </div>
+
+            </div> <!-- Closes Level 4 (Three Col Grid) -->
 
         </div> <!-- Closes .analytics-main-layout -->
     </div> <!-- Closes #analytics master section container -->
@@ -2265,20 +3164,30 @@
     document.addEventListener('DOMContentLoaded', function() {
         const grossSalesCardButton = document.getElementById('btnGrossSalesCard');
         const revenueTableSection = document.getElementById('revenueBreakdownSection');
+        const closeLedgerButton = document.getElementById('btnCloseRevenueBreakdown');
+
+        function toggleRevenueLedger(open) {
+            const shouldOpen = open !== undefined ? open : (revenueTableSection.style.display === 'none' || revenueTableSection.style.display === '');
+            if (shouldOpen) {
+                revenueTableSection.style.display = 'block';
+                if (grossSalesCardButton) grossSalesCardButton.classList.add('is-active');
+                revenueTableSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                revenueTableSection.style.display = 'none';
+                if (grossSalesCardButton) grossSalesCardButton.classList.remove('is-active');
+            }
+        }
 
         if (grossSalesCardButton && revenueTableSection) {
             grossSalesCardButton.addEventListener('click', function() {
-                // Check if the table section is currently closed
-                if (revenueTableSection.style.display === 'none' || revenueTableSection.style.display === '') {
-                    // Reveal the table ledger panel smoothly
-                    revenueTableSection.style.display = 'block';
-                    
-                    // Automatically scroll down to focus on the raw sales list
-                    revenueTableSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                } else {
-                    // Collapse the table section shut
-                    revenueTableSection.style.display = 'none';
-                }
+                toggleRevenueLedger();
+            });
+        }
+
+        if (closeLedgerButton) {
+            closeLedgerButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleRevenueLedger(false);
             });
         }
     });
@@ -2318,63 +3227,50 @@
         }
     }
 
-    function filterMenu(category)
+    function applyMenuFilters()
     {
-        document
-            .querySelectorAll('.menu-filter')
-            .forEach(btn=>{
-                btn.classList.remove('active');
-            });
+        const menu = document.getElementById('menu');
+        const searchTerm = menu.querySelector('#menuSearch').value.trim().toLowerCase();
+        const category = window.activeMenuCategory || 'all';
+        const cards = Array.from(menu.querySelectorAll('.premium-menu-card'));
+        let visibleCount = 0;
 
-        event.target.classList.add('active');
+        cards.forEach(card => {
+            const title = card.querySelector('.menu-item-h3-title').textContent.trim().toLowerCase();
+            const matchesCategory = category === 'all' || card.dataset.category === category;
+            const matchesSearch = title.includes(searchTerm);
+            const isVisible = matchesCategory && matchesSearch;
 
-        // FIXED: Grabs your new card layout class elements safely
-        const cards =
-            document.querySelectorAll('.premium-menu-card');
-
-        cards.forEach(card=>{
-
-            if(category==='all')
-            {
-                // FIXED: Renders the card as a grid-ready flex layout row
-                card.style.display='flex';
-                return;
-            }
-
-            // FIXED: Matches the exact category token slug string
-            card.style.display =
-                card.dataset.category===category
-                ? 'flex'
-                : 'none';
+            card.style.display = isVisible ? 'flex' : 'none';
+            if (isVisible) visibleCount++;
         });
+
+        const emptyState = menu.querySelector('#menuFilterEmpty');
+        emptyState.style.display = cards.length > 0 && visibleCount === 0 ? 'block' : 'none';
+
+        const selectedButton = menu.querySelector('.menu-filter.active');
+        const selectedCategory = selectedButton ? selectedButton.querySelector('span').textContent.trim() : 'All categories';
+        const summary = menu.querySelector('#menuFilterSummary');
+        summary.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'item' : 'items'}${category !== 'all' ? ` in ${selectedCategory}` : ''}`;
+    }
+
+    function filterMenu(category, selectedButton)
+    {
+        const menu = document.getElementById('menu');
+        window.activeMenuCategory = category;
+
+        menu.querySelectorAll('.menu-filter').forEach(button => {
+            const isSelected = button === selectedButton;
+            button.classList.toggle('active', isSelected);
+            button.setAttribute('aria-pressed', String(isSelected));
+        });
+
+        applyMenuFilters();
     }
 
     function searchMenu()
-    {   
-        let input =
-            document
-            .getElementById('menuSearch')
-            .value
-            .toLowerCase();
-
-        // FIXED: Grabs your new card layout class elements safely
-        document
-            .querySelectorAll('.premium-menu-card')
-            .forEach(card=>{
-
-                let title =
-                    card
-                    .querySelector('h3')
-                    .innerText
-                    .toLowerCase();
-
-                // FIXED: Renders the matching cards using our grid-ready flex styling rules
-                card.style.display =
-                    title.includes(input)
-                    ? 'flex'
-                    : 'none';
-
-            });
+    {
+        applyMenuFilters();
     }
 
     function openAddModal()

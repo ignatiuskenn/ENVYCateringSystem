@@ -232,7 +232,7 @@ class AdminDashboardController extends Controller
             return $this->exportAnalyticsCSV($filteredOrders, $filterMonth, $filterYear);
         }
 
-        return view('admin.dashboard', compact(
+        return view(view()->exists('admin.admindashboard') ? 'admin.admindashboard' : 'admin.dashboard', compact(
             'newOrdersToday', 'kitchenOrders', 'revenueToday', 'reservations', 'drivers', 'orders',
             'allOrdersCount', 'newOrdersCount', 'preparingOrdersCount', 'readyOrdersCount', 'deliveryOrdersCount', 'completedOrdersCount',
             'menuItems', 'categories', 'setting', 'deliveryAreas', 'daysInMonth', 'firstDayOfWeek', 'calendarOrders', 'year', 'month',

@@ -46,22 +46,31 @@
 
     <!-- HEADER -->
 
-    <div class="customer-header">
+        <div class="customer-header">
 
-        <div class="brand-area">
+        <div class="customer-header-inner">
 
-            <img
-                src="{{ asset('images/ilaanju.jpg') }}"
-                alt="Logo">
+            <div class="brand-area">
 
-            <h2>ILA ANJU FOODS</h2>
+                <span class="brand-logo-ring">
+                    <img
+                        src="{{ asset('images/ilaanju.jpg') }}"
+                        alt="Ila Anju Foods logo">
+                </span>
+
+                <span class="brand-copy">
+                    <h2>ILA ANJU FOODS</h2>
+                    <span class="brand-tagline">Catering &amp; Food House</span>
+                </span>
+
+            </div>
+
+            <!-- 👤 STANDALONE NAVIGATION TERMINAL: DYNAMIC INITIAL AVATAR BUBBLE -->
+            <button type="button" class="profile-btn profile-avatar" onclick="showCustomerTab('profile', this)" aria-label="Open profile">
+                <span aria-hidden="true">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+            </button>
 
         </div>
-
-        <!-- 👤 STANDALONE NAVIGATION TERMINAL: DYNAMIC INITIAL AVATAR BUBBLE -->
-        <button type="button" class="profile-btn" onclick="showCustomerTab('profile', this)" style="cursor: pointer; display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; background: #FFBF00; color: #800000; font-weight: bold; font-size: 18px; padding: 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); box-sizing: border-box; transition: transform 0.1s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-        </button>
 
     </div>
 
@@ -215,22 +224,42 @@
 
     <div id="menuScreen">
 
-        <div class="category-tabs">
-            <button class="category-btn active" onclick="filterCustomerMenu('all',this)">
+        <section class="storefront-intro" aria-labelledby="storefrontTitle">
+            <div class="storefront-intro-copy">
+                <span class="storefront-eyebrow">Fresh from our kitchen</span>
+                <h1 id="storefrontTitle">Good food, made for sharing.</h1>
+                <p>Browse our menu and find something everyone will love.</p>
+            </div>
+            <div class="storefront-item-count" aria-label="{{ $menuItems->count() }} menu items available">
+                <strong>{{ $menuItems->count() }}</strong>
+                <span>{{ \Illuminate\Support\Str::plural('dish', $menuItems->count()) }} to explore</span>
+            </div>
+        </section>
+
+        <div class="customer-menu-tools">
+            <div class="customer-search">
+                <svg class="customer-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                </svg>
+                <input type="search" id="menuSearch" placeholder="Search dishes..." oninput="searchCustomerMenu()" aria-label="Search menu">
+            </div>
+            <div class="customer-menu-result-count" id="customerMenuResultCount" aria-live="polite">
+                Showing {{ $menuItems->count() }} {{ \Illuminate\Support\Str::plural('dish', $menuItems->count()) }}
+            </div>
+        </div>
+
+        <div class="category-tabs" role="group" aria-label="Filter menu by category">
+            <button class="category-btn active" data-category="all" onclick="filterCustomerMenu('all',this)">
                 All
             </button>
             @foreach($categories as $category)
-                <button class="category-btn" onclick="filterCustomerMenu('{{ $category->slug }}',this)">
+                <button class="category-btn" data-category="{{ $category->slug }}" onclick="filterCustomerMenu('{{ $category->slug }}',this)">
                     {{ $category->name }}
                 </button>
             @endforeach
         </div>
 
-        <div class="customer-search">
-            <input type="text" id="menuSearch" placeholder="Search menu..." onkeyup="searchCustomerMenu()">
-        </div>
-
-        <!-- CLEANED DUAL-COLUMN GRID WRAPPER -->
         <div class="customer-menu-list">
             @foreach($menuItems as $item)
                 <div
@@ -272,8 +301,11 @@
                             @if($item->status)
                                 <form method="POST" action="/cart/add/{{ $item->id }}" style="margin: 0; padding: 0;">
                                     @csrf
-                                    <button type="submit" class="add-cart-btn" onclick="event.stopPropagation();">
-                                        + Add
+                                    <button type="submit" class="add-cart-btn" aria-label="Add {{ $item->name }} to cart" onclick="event.stopPropagation();">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 5v14M5 12h14"></path>
+                                        </svg>
+                                        <span>Add</span>
                                     </button>
                                 </form>
                             @else
@@ -287,6 +319,16 @@
                 </div>
             @endforeach
         </div>
+        <div class="customer-menu-empty" id="customerMenuEmpty" style="display: none;">
+            <span class="customer-empty-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+                </svg>
+            </span>
+            <h2>No dishes found</h2>
+            <p>Try another search or choose a different category.</p>
+        </div>
 
     </div>
 
@@ -298,7 +340,7 @@
             @csrf
 
             <!-- 🌐 DYNAMIC LIVE GLOBAL POLICY TERMS NOTICE CONSOLE -->
-            <div class="checkout-important-notice-box" style="background: #fff7ed; border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; margin-bottom: 20px; text-align: left; box-sizing: border-box; width: 100%;">
+            <div class="checkout-important-notice-box" style="background: #fff7ed; border: 1px solid #ffedd5; border-radius: 12px; padding: 16px; text-align: left; box-sizing: border-box; width: 100%;">
                 <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #c2410c; font-weight: 700; display: flex; align-items: center; gap: 6px;">
                     <svg xmlns="http://w3.org" viewBox="0 0 512 512" style="width: 16px; height: 16px; fill: #c2410c; flex-shrink: 0;">
                         <path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480L40 480c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .3-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24l0 112c0 13.3 10.7 24 24 24s24-10.7 24-24l0-112c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/>
@@ -327,8 +369,11 @@
             </div>
 
             <!-- Event Details Card Block Container (Upgraded with Capacity Warnings) -->
+            <div class="checkout-main">
             <div class="checkout-card" style="text-align: left;">
-                <h3 style="color: #800000; margin-bottom: 12px;">Event Details</h3>
+                <h3>Event Details</h3>
+                
+                <div class="checkout-field-grid two-col">
                 
                 <div class="form-group" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; position: relative; width: 100%;">
                     <label style="font-size: 13px; font-weight: 700; color: #374151;">Select Event Date</label>
@@ -349,27 +394,29 @@
                     <label style="font-size: 13px; font-weight: 700; color: #374151;">Select Pickup/Delivery Time</label>
                     <input type="time" name="pickup_time" style="padding: 11px; border: 1px solid #cccccc; border-radius: 8px; font-size: 14px; width: 100%; box-sizing: border-box;" required>
                 </div>
+                </div>
             </div>
 
             <!-- Order Type Card Block Container -->
             <div class="checkout-card" style="text-align: left;">
-                <h3 style="color: #800000; margin-bottom: 12px;">Order Type</h3>
-                <div style="display: flex; gap: 16px; margin-top: 6px;">
-                    <label style="font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #374151; font-weight: 600;">
+                <h3>Order Type</h3>
+                <div class="order-type-grid">
+                    <label class="order-type-option" style="font-size: 14px; cursor: pointer; color: #374151; font-weight: 600;">
                         <!-- Added onclick action -->
-                        <input type="radio" name="order_type" value="pickup" checked onclick="handleOrderTypeChange('pickup')"> Store Pickup (Rizal St., Brgy. Zone V Sogod So. Leyte. Across Metrobank)
+                        <input type="radio" name="order_type" value="pickup" checked onclick="handleOrderTypeChange('pickup')"> <span>Store Pickup (Rizal St., Brgy. Zone V Sogod So. Leyte. Across Metrobank)</span>
                     </label>
-                    <label style="font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: #374151; font-weight: 600;">
+                    <label class="order-type-option" style="font-size: 14px; cursor: pointer; color: #374151; font-weight: 600;">
                         <!-- Added onclick action -->
-                        <input type="radio" name="order_type" value="delivery" onclick="handleOrderTypeChange('delivery')"> Delivery
+                        <input type="radio" name="order_type" value="delivery" onclick="handleOrderTypeChange('delivery')"> <span>Delivery</span>
                     </label>
                 </div>
             </div>
 
             <!-- Recipient Information Card Block Container (SMART AUTOFILL READY) -->
             <div class="checkout-card" style="text-align: left;">
-                <h3 style="color: #800000; margin-bottom: 12px;">Your Information</h3>
+                <h3>Your Information</h3>
                 
+                <div class="checkout-field-grid two-col">
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label for="recipient_name" style="font-size: 13px; font-weight: 700; color: #374151; display: block; margin-bottom: 4px;">Full Name</label>
                     <input type="text" id="recipient_name" name="recipient_name" value="{{ auth()->user()->name }}" placeholder="e.g., Juan Dela Cruz" style="padding: 10px; border: 1px solid #cccccc; border-radius: 8px; font-size: 14px; width: 100%; box-sizing: border-box;" required>
@@ -378,6 +425,7 @@
                 <div class="form-group" style="margin-bottom: 12px;">
                     <label for="recipient_contact" style="font-size: 13px; font-weight: 700; color: #374151; display: block; margin-bottom: 4px;">Contact Number</label>
                     <input type="text" id="recipient_contact" name="recipient_contact" value="{{ auth()->user()->phone ?? '' }}" placeholder="e.g., 09171234567" style="padding: 10px; border: 1px solid #cccccc; border-radius: 8px; font-size: 14px; width: 100%; box-sizing: border-box;" required>
+                </div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 12px;">
@@ -392,7 +440,7 @@
             </div>
 
             <div class="checkout-card" style="text-align: left;">
-                <h3 style="color: #800000; margin-bottom: 12px;">Delivery Area</h3>
+                <h3>Delivery Area</h3>
                 <select id="deliveryArea" name="delivery_area_id" onchange="updateDeliveryFee()" style="padding: 11px; border: 1px solid #cccccc; border-radius: 8px; font-size: 14px; width: 100%; background: #ffffff;" required>
                     <option value="">Select Area</option>
                     @foreach($deliveryAreas as $area)
@@ -402,10 +450,12 @@
                     @endforeach
                 </select>
             </div>
+            </div>
 
+            <aside class="checkout-side">
             <!-- Order Financial Summary Card Container -->
-            <div class="checkout-card" style="text-align: left;">
-                <h3 style="color: #800000; margin-bottom: 12px;">Order Summary</h3>
+            <div class="checkout-card checkout-summary-card" style="text-align: left;">
+                <h3>Order Summary</h3>
                 <div class="summary-row" style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; color: #4b5563;">
                     <span>Food Total</span>
                     <strong>₱{{ number_format($cartTotal,2) }}</strong>
@@ -424,7 +474,7 @@
                 💳 MODERNIZED PREMIUM GCASH GATEWAY CONTAINER (INLINE STYLED FOR SAFETY)
                 ========================================================================= -->
             <div class="checkout-card" style="text-align: left; background: #ffffff; padding: 18px; border-radius: 14px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01); border: 1px solid #e2e8f0; box-sizing: border-box; width: 100%;">
-                <h3 style="color: #800000; margin-top: 0; margin-bottom: 14px; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">GCash Payment</h3>
+                <h3>GCash Payment</h3>
                 
                 @if($setting && $setting->gcash_qr_image)
                     <img src="{{ asset('storage/'.$setting->gcash_qr_image) }}" class="checkout-qr" style="max-width: 180px; display: block; margin: 0 auto 14px auto; border-radius: 10px; border: 1px solid #e2e8f0; padding: 4px; background: #ffffff;">
@@ -462,9 +512,11 @@
                 </div>
             </div>
 
-            <button type="submit" class="place-order-btn" style="width: 100%; background: #800000; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s ease; box-shadow: 0 4px 12px rgba(128,0,25,0.15); margin-top: 10px;">
+            <button type="submit" class="place-order-btn" style="width: 100%; background: #800000; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s ease; box-shadow: 0 4px 12px rgba(128,0,25,0.15);">
                 Place Order
             </button>
+            <p class="checkout-secure-note">Double-check your event date, contact details, and GCash receipt before placing your order.</p>
+            </aside>
         </form>
     </div>
 
@@ -472,7 +524,7 @@
 
     <!-- View Customer Tracker Screen (Batch 1: Collections & Rejection Blocks) -->
     <div id="trackerScreen" style="display:none;">
-        <div class="tracker-container" style="max-width: 480px; margin: 0 auto; padding: 15px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+        <div class="tracker-container" style="max-width: 1200px; margin: 0 auto; padding: 15px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
             
             @php
                 // LIVE SYSTEM STANDARD: Set the cutoff point threshold to exactly 24 hours ago
@@ -561,13 +613,13 @@
                                 <p style="margin: 0 0 6px 0; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 6px;
                                         color: {{ ($isRefundDone && !$isRejectedByAdmin) ? '#16a34a' : '#dc2626' }};">
                                     @if($isRejectedByAdmin && $isRefundDone)
-                                        ❌ Date Full
+                                        <svg class="tracker-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Date Full
                                     @elseif($isRejectedByAdmin)
-                                        ❌ Rejected
+                                        <svg class="tracker-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Rejected
                                     @elseif($isRefundDone)
-                                        ✅ Refund Completed
+                                        <svg class="tracker-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Refund Completed
                                     @else
-                                        ❌ Cancelled
+                                        <svg class="tracker-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg> Cancelled
                                     @endif
                                 </p>
                                 
@@ -589,7 +641,7 @@
                                         <button type="button" class="view-refund-slip-btn" 
                                                 style="width: 100%; border: none; background: #800000; color: #ffffff; font-weight: 700; font-size: 12px; padding: 10px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;"
                                                 onclick="openReceipt('{{ asset('storage/'.$order->refund_receipt_image) }}')">
-                                            📄 View Refund Slip
+                                            <svg class="tracker-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> View Refund Slip
                                         </button>
                                     </div>
                                 @endif
@@ -606,25 +658,25 @@
                                         4-STEP TIMELINE LAYOUT FOR STORE PICKUPS
                                         ========================================== -->
                                     <div class="tracker-step {{ in_array($order->order_status, ['new','preparing','ready','completed']) ? 'active' : '' }}">
-                                        <div class="tracker-circle">⏳</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                                         <span>Verifying Payment</span>
                                     </div>
                                     <div class="tracker-line {{ in_array($order->order_status, ['preparing','ready','completed']) ? 'active' : '' }}"></div>
                                     
                                     <div class="tracker-step {{ in_array($order->order_status, ['preparing','ready','completed']) ? 'active' : '' }}">
-                                        <div class="tracker-circle">👨‍🍳</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
                                         <span>Kitchen Prep</span>
                                     </div>
                                     <div class="tracker-line {{ in_array($order->order_status, ['ready','completed']) ? 'active' : '' }}"></div>
                                     
                                     <div class="tracker-step {{ in_array($order->order_status, ['ready','completed']) ? 'active' : '' }}">
-                                        <div class="tracker-circle">✅</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
                                         <span>Ready for Pickup</span>
                                     </div>
                                     <div class="tracker-line {{ $order->order_status == 'completed' ? 'active' : '' }}"></div>
                                     
                                     <div class="tracker-step {{ $order->order_status == 'completed' ? 'active' : '' }}">
-                                        <div class="tracker-circle">🎉</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
                                         <span>Enjoy Your Food!</span>
                                     </div>
                                 @else
@@ -632,31 +684,31 @@
                                         5-STEP TIMELINE LAYOUT FOR HOME DELIVERIES
                                         ========================================== -->
                                     <div class="tracker-step {{ in_array($order->order_status, ['new','preparing','ready','delivery','completed']) ? 'active' : '' }}">
-                                        <div class="tracker-circle">⏳</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                                         <span>Verifying Payment</span>
                                     </div>
                                     <div class="tracker-line {{ in_array($order->order_status, ['preparing','ready','delivery','completed']) ? 'active' : '' }}"></div>
                                     
                                     <div class="tracker-step {{ in_array($order->order_status, ['preparing','ready','delivery','completed']) ? 'active' : '' }}">
-                                        <div class="tracker-circle">👨‍🍳</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
                                         <span>Kitchen Prep</span>
                                     </div>
                                     <div class="tracker-line {{ in_array($order->order_status, ['ready','delivery','completed']) ? 'active' : '' }}"></div>
                                     
                                     <div class="tracker-step {{ in_array($order->order_status, ['ready','delivery','completed']) ? 'active' : '' }}">
-                                        <div class="tracker-circle">✅</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
                                         <span>Ready</span>
                                     </div>
                                     <div class="tracker-line {{ in_array($order->order_status, ['delivery','completed']) ? 'active' : '' }}"></div>
                                     
                                     <div class="tracker-step {{ in_array($order->order_status, ['delivery','completed']) ? 'active' : '' }}">
-                                        <div class="tracker-circle">🛵</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
                                         <span>Out For Delivery</span>
                                     </div>
                                     <div class="tracker-line {{ $order->order_status == 'completed' ? 'active' : '' }}"></div>
                                     
                                     <div class="tracker-step {{ $order->order_status == 'completed' ? 'active' : '' }}">
-                                        <div class="tracker-circle">🎉</div>
+                                        <div class="tracker-circle"><svg class="tracker-step-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
                                         <span>Enjoy Your Food!</span>
                                     </div>
                                 @endif
@@ -684,7 +736,7 @@
                             @elseif($isLockedOut)
                                 <div class="tracker-lockout-notice-box" style="margin-top: 18px; width: 100%; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px; box-sizing: border-box;">
                                     <p style="margin: 0; font-size: 12.5px; color: #78350f; font-weight: 500; line-height: 1.5;">
-                                        <strong style="color: #b45309; font-size: 13.5px; display: block; margin-bottom: 4px;">🔒 Locked</strong>
+                                        <strong style="color: #b45309; font-size: 13.5px; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;"><svg class="tracker-inline-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Locked</strong>
                                         Cannot cancel within 5 days of the event. Please call or text <strong>0912-345-6789</strong> to talk to us.
                                     </p>
                                 </div>
@@ -704,7 +756,7 @@
                 <div class="tracker-history-section" style="margin-top: 10px; margin-bottom: 80px;">
                     <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 15px; font-weight: 700; color: #555555; text-align: left; text-transform: uppercase; letter-spacing: 0.5px;">Order History</h3>
                     
-                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="tracker-history-list">
                         @foreach($historicalOrders as $order)
                             <div class="history-item-row" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); text-align: left;">
                                 <div>
@@ -742,14 +794,14 @@
                                     
                                     @elseif($order->order_status === 'cancelled')
                                         <!-- Displays Cancelled status with a soft red fill layout and a functioning receipt icon trigger -->
-                                        <span style="font-size: 10px; background: #fee2e2; color: #b91c1c; padding: 3px 8px; border-radius: 20px; font-weight: 700; text-transform: uppercase; {{ $order->payment_status === 'refunded' ? 'cursor: pointer;' : '' }}" 
+                                        <span style="font-size: 10px; background: #fee2e2; color: #b91c1c; padding: 3px 8px; border-radius: 20px; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; {{ $order->payment_status === 'refunded' ? 'cursor: pointer;' : '' }}" 
                                               @if($order->payment_status === 'refunded') onclick="openReceipt('{{ asset('storage/'.$order->refund_receipt_image) }}')" @endif>
-                                            Cancelled {{ $order->payment_status === 'refunded' ? '📄' : '' }}
+                                            Cancelled @if($order->payment_status === 'refunded')<svg class="history-badge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>@endif
                                         </span>
                                     
                                     @elseif($order->payment_status === 'refunded')
                                         <!-- Keeps Date Full badge layout purely for explicit admin-rejected slot configurations -->
-                                        <span style="font-size: 10px; background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 20px; font-weight: 700; text-transform: uppercase; cursor: pointer;" onclick="openReceipt('{{ asset('storage/'.$order->refund_receipt_image) }}')">Date Full 📄</span>
+                                        <span style="font-size: 10px; background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 20px; font-weight: 700; text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;" onclick="openReceipt('{{ asset('storage/'.$order->refund_receipt_image) }}')">Date Full <svg class="history-badge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                                     
                                     @else
                                         <span style="font-size: 10px; background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 20px; font-weight: 700; text-transform: uppercase;">Rejected</span>
@@ -777,24 +829,27 @@
     <div class="cart-floating-bar">
 
         <div class="cart-info">
-
-            🛒
-
-            {{ $cartItems->sum('quantity') }}
-
-            Items
-
-            |
-
-            ₱{{ number_format($cartTotal,2) }}
-
+            <span class="cart-floating-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M3 3h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 7H6"></path>
+                    <circle cx="10" cy="20" r="1"></circle>
+                    <circle cx="18" cy="20" r="1"></circle>
+                </svg>
+            </span>
+            <span class="cart-floating-copy">
+                <strong>{{ $cartItems->sum('quantity') }} {{ \Illuminate\Support\Str::plural('item', $cartItems->sum('quantity')) }}</strong>
+                <span>₱{{ number_format($cartTotal,2) }}</span>
+            </span>
         </div>
 
         <button
             class="review-order-btn"
             onclick="openCartModal()">
 
-            Review Your Order
+            View cart
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+            </svg>
 
         </button>
 
@@ -804,28 +859,40 @@
 
     <div
         id="cartModal"
-        class="cart-modal">
+        class="cart-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cartModalTitle"
+        onclick="if(event.target === this) closeCartModal();">
 
         <div class="cart-modal-content">
 
             <div class="cart-modal-header">
+                <div>
+                    <span class="cart-modal-eyebrow">Your selection</span>
 
-                <h3>
+                <h3 id="cartModalTitle">
 
-                    Review Your Order
+                    Your cart
 
                 </h3>
+                    <p>{{ $cartItems->sum('quantity') }} {{ \Illuminate\Support\Str::plural('item', $cartItems->sum('quantity')) }} in your cart</p>
+                </div>
 
                 <button
+                    type="button"
                     class="close-modal-btn"
+                    aria-label="Close cart"
                     onclick="closeCartModal()">
-
-                    ✕
-
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m18 6-12 12M6 6l12 12"></path>
+                    </svg>
                 </button>
 
             </div>
 
+            @if($cartItems->isNotEmpty())
+            <div class="cart-modal-items">
             @foreach($cartItems as $item)
 
             <div class="cart-item">
@@ -875,7 +942,8 @@
 
                             <button
                                 type="submit"
-                                class="qty-btn">
+                                class="qty-btn"
+                                aria-label="Decrease quantity of {{ $item->menuItem->name }}">
 
                                 −
 
@@ -897,7 +965,8 @@
 
                             <button
                                 type="submit"
-                                class="qty-btn">
+                                class="qty-btn"
+                                aria-label="Increase quantity of {{ $item->menuItem->name }}">
 
                                 +
 
@@ -913,14 +982,16 @@
 
                             <button
                                 type="submit"
-                                class="remove-btn">
+                                class="remove-btn"
+                                aria-label="Remove {{ $item->menuItem->name }} from cart">
 
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 448 512"
-                                    class="trash-icon">
+                                    viewBox="0 0 24 24"
+                                    class="trash-icon"
+                                    aria-hidden="true">
 
-                                    <path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/>
+                                    <path d="M3 6h18M8 6V4h8v2m3 0-.9 14H5.9L5 6m5 4v6m4-6v6"/>
 
                                 </svg>
 
@@ -935,25 +1006,42 @@
             </div>
 
             @endforeach
-
-            <div class="cart-modal-total">
-
-                Total:
-
-                ₱{{ number_format($cartTotal,2) }}
-
             </div>
 
+            <div class="cart-modal-footer">
+                <div class="cart-modal-total">
+                    <span>Subtotal</span>
+                    <strong>₱{{ number_format($cartTotal,2) }}</strong>
+                </div>
+                <p class="cart-modal-note">Delivery fees, if applicable, are calculated at checkout.</p>
+
             <button
+                type="button"
                 class="proceed-checkout-btn"
                 onclick="
                     closeCartModal();
                     showCustomerTab('checkout');
                 ">
-
-                Proceed To Checkout
-
+                Continue to checkout
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                </svg>
             </button>
+            </div>
+            @else
+                <div class="cart-empty-state">
+                    <span class="cart-empty-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M3 3h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 7H6"></path>
+                            <circle cx="10" cy="20" r="1"></circle>
+                            <circle cx="18" cy="20" r="1"></circle>
+                        </svg>
+                    </span>
+                    <h4>Your cart is empty</h4>
+                    <p>Add a dish from the menu and it will show up here.</p>
+                    <button type="button" class="proceed-checkout-btn" onclick="closeCartModal()">Explore the menu</button>
+                </div>
+            @endif
 
         </div>
 
@@ -1140,59 +1228,58 @@
             const menuBtn = document.querySelector('.customer-bottom-nav .nav-btn');
             showCustomerTab('menu', menuBtn);
         }
+
+        applyCustomerMenuFilters();
     });
 
     function filterCustomerMenu(category,btn)
     {
         document
-            .querySelectorAll('.customer-menu-card')
-            .forEach(card => {
-
-                if(
-                    category==='all' ||
-                    card.dataset.category===category
-                ){
-                    card.style.display='block';
-                }
-                else{
-                    card.style.display='none';
-                }
-
-            });
-
-        document
             .querySelectorAll('.category-btn')
             .forEach(item =>
                 item.classList.remove('active'));
 
-        btn.classList.add('active');
+        if (btn) {
+            btn.classList.add('active');
+        } else {
+            const categoryButton = document.querySelector(`.category-btn[data-category="${category}"]`);
+            if (categoryButton) categoryButton.classList.add('active');
+        }
+
+        applyCustomerMenuFilters();
     }
 
     function searchCustomerMenu()
     {
-        let value =
-            document
-            .getElementById('menuSearch')
-            .value
-            .toLowerCase();
+        applyCustomerMenuFilters();
+    }
 
-        document
-            .querySelectorAll('.customer-menu-card')
-            .forEach(card => {
+    function applyCustomerMenuFilters()
+    {
+        const searchInput = document.getElementById('menuSearch');
+        const activeCategory = document.querySelector('.category-btn.active')?.dataset.category || 'all';
+        const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        const cards = document.querySelectorAll('.customer-menu-card');
+        let visibleCount = 0;
 
-                let name =
-                    card.dataset.name;
+        cards.forEach(card => {
+            const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+            const matchesSearch = (card.dataset.name || '').includes(searchTerm);
+            const isVisible = matchesCategory && matchesSearch;
 
-                if(name.includes(value))
-                {
-                    card.style.display='block';
-                }
-                else
-                {
-                    card.style.display='none';
-                }
+            card.style.display = isVisible ? '' : 'none';
+            if (isVisible) visibleCount++;
+        });
 
-            });
+        const resultCount = document.getElementById('customerMenuResultCount');
+        if (resultCount) {
+            resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'dish' : 'dishes'}`;
+        }
+
+        const emptyState = document.getElementById('customerMenuEmpty');
+        if (emptyState) {
+            emptyState.style.display = visibleCount === 0 ? 'flex' : 'none';
+        }
     }
 
     window.onload = function(){
@@ -1226,17 +1313,21 @@
     
     function openCartModal()
     {
-        document
-            .getElementById('cartModal')
-            .style.display='flex';
+        document.getElementById('cartModal').style.display = 'flex';
+        document.body.classList.add('cart-modal-open');
     }
 
     function closeCartModal()
     {
-        document
-            .getElementById('cartModal')
-            .style.display='none';
+        document.getElementById('cartModal').style.display = 'none';
+        document.body.classList.remove('cart-modal-open');
     }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && document.getElementById('cartModal').style.display === 'flex') {
+            closeCartModal();
+        }
+    });
 
     function updateDeliveryFee()
     {
