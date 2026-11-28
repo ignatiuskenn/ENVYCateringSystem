@@ -2251,3 +2251,132 @@ body.cart-modal-open {
         transition: none;
     }
 }
+
+.flash-alert-banner {
+    width: min(100%, 1240px);
+    margin: 12px auto 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-sizing: border-box;
+}
+
+.flash-alert-success {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.flash-alert-error {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.flash-alert-status {
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.flash-alert-errors {
+    background: #fef2f2;
+    border: 1.5px solid #fca5a5;
+    color: #991b1b;
+}
+
+.flash-alert-errors-list {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    font-weight: 600;
+}
+
+.password-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.password-field-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.password-field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-field-input {
+    width: 100%;
+    padding: 10px 40px 10px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    box-sizing: border-box;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.password-toggle-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: #64748b;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.password-toggle-btn .open-icon {
+    display: none;
+}
+
+.auth-field-error {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #dc2626;
+}
+
+.checkout-empty-state {
+    max-width: 460px;
+    margin: 32px auto;
+    padding: 36px 24px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkout-empty-state h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #1e293b;
+}
+
+.checkout-empty-state p {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    color: #64748b;
+}

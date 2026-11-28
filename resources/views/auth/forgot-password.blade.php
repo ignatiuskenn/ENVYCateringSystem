@@ -1,25 +1,25 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
+    <p class="auth-help-text">
+        {{ __('Forgot your password? Enter your email address and we will send you a password reset link.') }}
+    </p>
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <x-flash-alerts />
 
-    <form method="POST" action="{{ route('password.email') }}">
+    <form method="POST" action="{{ route('password.email') }}" class="auth-form-stack" data-prevent-double-submit>
         @csrf
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        <div class="auth-field">
+            <label for="email">{{ __('Email') }}</label>
+            <input id="email" class="auth-input" type="email" name="email" value="{{ old('email') }}" required autofocus>
+            <x-input-error :messages="$errors->get('email')" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
+        <button type="submit" class="btn-maroon" style="width: 100%; border-radius: 8px;">
+            {{ __('Email Password Reset Link') }}
+        </button>
+
+        <div style="text-align: center; font-size: 13px;">
+            <a href="{{ route('login') }}" style="color: #800000; font-weight: 600; text-decoration: none;">Back to Login</a>
         </div>
     </form>
 </x-guest-layout>
