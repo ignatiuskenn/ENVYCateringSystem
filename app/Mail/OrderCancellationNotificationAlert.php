@@ -20,7 +20,7 @@ class OrderCancellationNotificationAlert extends Mailable
 
     public function build(): static
     {
-        return $this->subject('🚨 Ila Anju ALERT: Order Cancellation Received (' . $this->order->tracking_number . ')')
+        return $this->subject('🚨 Ila Anju ALERT: Order Cancellation Received ('.$this->order->tracking_number.')')
             ->view('emails.admin-order-cancelled');
     }
 }

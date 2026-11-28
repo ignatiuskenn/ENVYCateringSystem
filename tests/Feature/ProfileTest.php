@@ -2,98 +2,89 @@
 
 namespace Tests\Feature;
 
+use App\Enums\DriverStatus;
+use App\Models\Driver;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_profile_page_is_displayed(): void
+    public function test_customer_profile_identity_updates_and_resets_verification_when_email_changes(): void
     {
-        $user = User::factory()->create();
+        $customer = User::factory()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->get('/profile');
+        $response = $this->actingAs($customer)->post('/customer/profile/update-identity', [
+            'name' => 'Updated Customer',
+            'email' => 'updated.customer@example.com',
+            'phone' => '09170001122',
+            'address' => 'Brgy. Zone I, Sogod',
+            'landmark' => 'Near Public Market',
+        ]);
 
-        $response->assertOk();
+        $response->assertSessionHasNoErrors()->assertRedirect('/customer?tab=profile');
+
+        $customer->refresh();
+        $this->assertSame('Updated Customer', $customer->name);
+        $this->assertSame('updated.customer@example.com', $customer->email);
+        $this->assertSame('09170001122', $customer->phone);
+        $this->assertNull($customer->email_verified_at);
     }
 
-    public function test_profile_information_can_be_updated(): void
+    public function test_customer_password_can_be_updated_and_rejects_wrong_current_password(): void
     {
-        $user = User::factory()->create();
+        $customer = User::factory()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Test User',
-                'email' => 'test@example.com',
-            ]);
+        $this->actingAs($customer)->post('/customer/profile/update-password', [
+            'current_password' => 'wrong-password',
+            'new_password' => 'new-secure-password',
+            'new_password_confirmation' => 'new-secure-password',
+        ])->assertRedirect('/customer?tab=profile')->assertSessionHas('error');
 
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/profile');
+        $this->actingAs($customer)->post('/customer/profile/update-password', [
+            'current_password' => 'password',
+            'new_password' => 'new-secure-password',
+            'new_password_confirmation' => 'new-secure-password',
+        ])->assertRedirect('/customer?tab=profile')->assertSessionHas('success');
 
-        $user->refresh();
-
-        $this->assertSame('Test User', $user->name);
-        $this->assertSame('test@example.com', $user->email);
-        $this->assertNull($user->email_verified_at);
+        $this->assertTrue(Hash::check('new-secure-password', $customer->refresh()->password));
     }
 
-    public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
+    public function test_driver_profile_update_persists_phone_number_column(): void
     {
-        $user = User::factory()->create();
+        $driverUser = User::factory()->driver()->create();
+        $driver = Driver::create([
+            'user_id' => $driverUser->id,
+            'phone_number' => '09171110000',
+            'plate_number' => 'ABC-1234',
+            'daily_deliveries' => 0,
+            'total_deliveries' => 0,
+            'status' => DriverStatus::Available->value,
+        ]);
 
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Test User',
-                'email' => $user->email,
-            ]);
+        $response = $this->actingAs($driverUser)->post('/driver/profile/update-identity', [
+            'name' => 'Driver Updated',
+            'email' => $driverUser->email,
+            'phone' => '09189998877',
+        ]);
 
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/profile');
-
-        $this->assertNotNull($user->refresh()->email_verified_at);
+        $response->assertSessionHasNoErrors()->assertRedirect('/driver?tab=profile');
+        $this->assertSame('09189998877', $driver->refresh()->phone_number);
     }
 
-    public function test_user_can_delete_their_account(): void
+    public function test_admin_profile_identity_can_be_updated_without_phone(): void
     {
-        $user = User::factory()->create();
+        $admin = User::factory()->admin()->create();
 
-        $response = $this
-            ->actingAs($user)
-            ->delete('/profile', [
-                'password' => 'password',
-            ]);
+        $response = $this->actingAs($admin)->post('/admin/profile/update-identity', [
+            'name' => 'Kitchen Admin',
+            'email' => $admin->email,
+        ]);
 
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect('/');
-
-        $this->assertGuest();
-        $this->assertNull($user->fresh());
-    }
-
-    public function test_correct_password_must_be_provided_to_delete_account(): void
-    {
-        $user = User::factory()->create();
-
-        $response = $this
-            ->actingAs($user)
-            ->from('/profile')
-            ->delete('/profile', [
-                'password' => 'wrong-password',
-            ]);
-
-        $response
-            ->assertSessionHasErrorsIn('userDeletion', 'password')
-            ->assertRedirect('/profile');
-
-        $this->assertNotNull($user->fresh());
+        $response->assertSessionHasNoErrors()->assertRedirect('/admin?tab=profile');
+        $this->assertSame('Kitchen Admin', $admin->refresh()->name);
     }
 }

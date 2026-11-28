@@ -46,7 +46,7 @@ class OrderWorkflowService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function reject(Order $order, array $validated, ?UploadedFile $refundImage = null): string
     {
@@ -337,7 +337,7 @@ class OrderWorkflowService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function processCustomerRefund(Order $order, array $validated, UploadedFile $refundImage): void
     {

@@ -20,7 +20,7 @@ class NewOrderNotificationAlert extends Mailable
 
     public function build(): static
     {
-        return $this->subject('🔔 Ila Anju Alert: New Order Received (' . $this->order->tracking_number . ')')
+        return $this->subject('🔔 Ila Anju Alert: New Order Received ('.$this->order->tracking_number.')')
             ->view('emails.admin-new-order');
     }
 }

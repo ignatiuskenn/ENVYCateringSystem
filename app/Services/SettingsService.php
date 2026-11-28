@@ -22,7 +22,7 @@ class SettingsService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function updateBusiness(array $validated): Setting
     {
@@ -40,7 +40,7 @@ class SettingsService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function updateGcash(array $validated, ?UploadedFile $qrImage = null): Setting
     {
@@ -76,7 +76,7 @@ class SettingsService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function addDeliveryArea(array $validated): DeliveryArea
     {
@@ -87,7 +87,7 @@ class SettingsService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function updateDeliveryArea(DeliveryArea $area, array $validated): void
     {
@@ -103,7 +103,7 @@ class SettingsService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function addBlackoutDate(array $validated): BlackoutDate
     {

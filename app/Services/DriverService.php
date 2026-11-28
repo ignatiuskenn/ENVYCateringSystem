@@ -14,7 +14,7 @@ use Illuminate\Validation\ValidationException;
 class DriverService
 {
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function registerDriver(array $validated): Driver
     {
@@ -39,7 +39,7 @@ class DriverService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function updateDriver(Driver $driver, array $validated): void
     {

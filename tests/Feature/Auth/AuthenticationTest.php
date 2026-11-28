@@ -17,7 +17,7 @@ class AuthenticationTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_customers_redirect_to_customer_portal_on_login(): void
     {
         $user = User::factory()->create();
 
@@ -27,7 +27,25 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect('/customer');
+    }
+
+    public function test_admins_and_drivers_redirect_to_their_portals_on_login(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $driver = User::factory()->driver()->create();
+
+        $this->post('/login', [
+            'email' => $admin->email,
+            'password' => 'password',
+        ])->assertRedirect('/admin');
+
+        $this->post('/logout');
+
+        $this->post('/login', [
+            'email' => $driver->email,
+            'password' => 'password',
+        ])->assertRedirect('/driver');
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void

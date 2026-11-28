@@ -22,7 +22,7 @@ class MenuService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function createMenuItem(array $validated, UploadedFile $image): MenuItem
     {
@@ -40,7 +40,7 @@ class MenuService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function updateMenuItem(MenuItem $menuItem, array $validated, ?UploadedFile $image = null): MenuItem
     {

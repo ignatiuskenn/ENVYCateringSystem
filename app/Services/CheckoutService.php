@@ -30,7 +30,7 @@ class CheckoutService
     ) {}
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function placeCustomerOrder(User $customer, array $validated, UploadedFile $receiptImage): Order
     {
@@ -165,7 +165,7 @@ class CheckoutService
     }
 
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function createManualOrder(array $validated): Order
     {
@@ -256,7 +256,7 @@ class CheckoutService
         $datePart = now()->format('Ymd');
 
         do {
-            $candidate = $prefix . $datePart . random_int(1000, 9999);
+            $candidate = $prefix.$datePart.random_int(1000, 9999);
         } while (Order::where('tracking_number', $candidate)->exists());
 
         return $candidate;

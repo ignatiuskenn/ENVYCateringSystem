@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class AdminAnalyticsService
 {
     /**
-     * @param array<string, mixed> $filters
+     * @param  array<string, mixed>  $filters
      * @return array<string, mixed>
      */
     public function buildDashboardData(array $filters = []): array
@@ -132,14 +132,14 @@ class AdminAnalyticsService
             ->when($filterMonth !== 'all', fn (Builder $q) => $q->whereMonth('pickup_date', (int) $filterMonth));
 
         $analyticsSummary = $completedPeriodQuery()
-            ->selectRaw("
+            ->selectRaw('
                 COALESCE(SUM(total_amount - COALESCE(delivery_fee, 0)), 0) as gross_sales,
                 COUNT(*) as ticket_count,
                 SUM(CASE WHEN delivery_type = ? THEN 1 ELSE 0 END) as delivery_count,
                 SUM(CASE WHEN delivery_type = ? THEN 1 ELSE 0 END) as pickup_count,
                 SUM(CASE WHEN order_type = ? THEN 1 ELSE 0 END) as reserve_count,
                 SUM(CASE WHEN order_type = ? THEN 1 ELSE 0 END) as regular_count
-            ", [
+            ', [
                 DeliveryType::Delivery->value,
                 DeliveryType::Pickup->value,
                 OrderType::Reservation->value,
@@ -313,7 +313,7 @@ class AdminAnalyticsService
     }
 
     /**
-     * @param list<float> $series
+     * @param  list<float>  $series
      * @return array<string, mixed>
      */
     private function buildChartMetrics(array $series): array

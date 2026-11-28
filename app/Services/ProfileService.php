@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 class ProfileService
 {
     /**
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function updateIdentity(User $user, array $validated): void
     {
