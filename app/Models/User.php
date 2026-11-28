@@ -2,22 +2,21 @@
 
 namespace App\Models;
 
-// 🚀 UNCOMMENTED THIS CORE LINE TO ACTIVATE THE CODE CONTRACT
-use Illuminate\Contracts\Auth\MustVerifyEmail; 
+use App\Enums\UserRole;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-// 🚀 ADDED 'implements MustVerifyEmail' TO LOCK DOWN THE VERIFICATION SHIELD
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
-     *
      * @var list<string>
      */
     protected $fillable = [
@@ -25,14 +24,12 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'phone',
         'address',
+        'landmark',
         'password',
         'role',
-        'landmark'
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
      * @var list<string>
      */
     protected $hidden = [
@@ -41,8 +38,6 @@ class User extends Authenticatable implements MustVerifyEmail
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -53,21 +48,38 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
-    public function driver()
+    public function driver(): HasOne
     {
         return $this->hasOne(Driver::class);
     }
 
-    public function orders()
+    public function orders(): HasMany
     {
-        return $this->hasMany(
-            Order::class,
-            'customer_id'
-        );
+        return $this->hasMany(Order::class, 'customer_id');
     }
 
-    public function cart()
+    public function cart(): HasOne
     {
         return $this->hasOne(Cart::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === UserRole::Admin->value;
+    }
+
+    public function isCustomer(): bool
+    {
+        return $this->role === UserRole::Customer->value;
+    }
+
+    public function isDriver(): bool
+    {
+        return $this->role === UserRole::Driver->value;
+    }
+
+    public function homePath(): string
+    {
+        return UserRole::tryFrom((string) $this->role)?->homePath() ?? UserRole::Customer->homePath();
     }
 }

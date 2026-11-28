@@ -12,12 +12,24 @@ class Setting extends Model
         'gcash_number',
         'gcash_qr_image',
         'contact_number',
-        
-        // NEW STABLE FIELD MAPPING pipeline TO VIEW DECK ROWS
-        'notification_email', 
-        
+        'notification_email',
         'business_address',
         'checkout_policy_notice',
-        'max_orders_per_day'
+        'max_orders_per_day',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'max_orders_per_day' => 'integer',
+        ];
+    }
+
+    public function dailyCapacity(): int
+    {
+        return $this->max_orders_per_day ?? (int) config('ilaanju.default_max_orders_per_day', 5);
+    }
 }
