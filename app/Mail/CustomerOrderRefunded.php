@@ -11,16 +11,16 @@ class CustomerOrderRefunded extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $order;
+    public Order $order;
 
     public function __construct(Order $order)
     {
         $this->order = $order;
     }
 
-    public function build()
+    public function build(): static
     {
         return $this->subject('Your Refund Has Been Processed - Ila Anju Foods')
-                    ->view('emails.customer-refunded');
+            ->view('emails.customer-refunded');
     }
 }

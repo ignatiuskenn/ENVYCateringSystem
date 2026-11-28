@@ -11,16 +11,16 @@ class CustomerOrderCompleted extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $order;
+    public Order $order;
 
     public function __construct(Order $order)
     {
         $this->order = $order;
     }
 
-    public function build()
+    public function build(): static
     {
         return $this->subject('Thank You for Dining with Ila Anju Foods!')
-                    ->view('emails.customer-completed');
+            ->view('emails.customer-completed');
     }
 }

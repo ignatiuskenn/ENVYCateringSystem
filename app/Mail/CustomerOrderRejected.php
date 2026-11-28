@@ -11,16 +11,16 @@ class CustomerOrderRejected extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $order;
+    public Order $order;
 
     public function __construct(Order $order)
     {
         $this->order = $order;
     }
 
-    public function build()
+    public function build(): static
     {
         return $this->subject('An Update Regarding Your Order - Ila Anju Foods')
-                    ->view('emails.customer-rejected');
+            ->view('emails.customer-rejected');
     }
 }

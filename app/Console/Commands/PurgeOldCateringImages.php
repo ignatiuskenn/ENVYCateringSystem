@@ -2,95 +2,91 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
-use App\Models\Payment;
+use App\Enums\OrderStatus;
+use App\Enums\PaymentRecordStatus;
 use App\Models\Order;
+use App\Models\Payment;
+use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
-use Carbon\Carbon;
 
 class PurgeOldCateringImages extends Command
 {
-    /**
-     * The console command endpoint token name used to trigger the task.
-     */
     protected $signature = 'storage:purge-old-catering-images';
 
-    /**
-     * The descriptive summary visible within the terminal console helper menus.
-     */
-    protected $description = 'Safely purges historical customer receipts, rider delivery proofs, and admin refund images older than 30 days to free up storage.';
+    protected $description = 'Purge historical customer receipts, rider delivery proofs, and refund images past retention.';
 
-    /**
-     * Execute the console command safely with explicit timestamp-free execution rules.
-     */
-    public function handle()
+    public function handle(): int
     {
-        // Define our explicit 30-day dynamic timeline window barrier boundary
-        $cutoffDate = \Carbon\Carbon::now()->subDays(30);
+        $retentionDays = (int) config('ilaanju.image_purge_days', 30);
+        $sentinel = (string) config('ilaanju.purged_image_sentinel', 'purged_to_save_space.jpg');
+        $cutoffDate = now()->subDays($retentionDays);
         $purgedFilesCount = 0;
 
-        $this->info('🚀 Initializing Ila Anju 30-Day Safe Storage Purge Engine...');
-
-        // =========================================================================
-        // 💳 DIRECTORY 1: SAFELY CLEAN SECTOR 'receipts/' (CUSTOMER GCASH SLIPS)
-        // =========================================================================
-        $oldPayments = \App\Models\Payment::where('created_at', '<', $cutoffDate)
-            ->whereIn('status', ['verified', 'rejected', 'refunded'])
+        Payment::where('created_at', '<', $cutoffDate)
+            ->whereIn('status', [
+                PaymentRecordStatus::Verified->value,
+                PaymentRecordStatus::Rejected->value,
+                PaymentRecordStatus::Refunded->value,
+            ])
             ->whereNotNull('receipt_image')
-            ->where('receipt_image', '!=', 'purged_to_save_space.jpg')
-            ->get();
+            ->where('receipt_image', '!=', '')
+            ->where('receipt_image', '!=', $sentinel)
+            ->chunkById(100, function ($payments) use (&$purgedFilesCount, $sentinel): void {
+                foreach ($payments as $payment) {
+                    $filePath = $payment->receipt_image;
 
-        foreach ($oldPayments as $payment) {
-            $filePath = $payment->receipt_image;
-            
-            if (str_contains($filePath, 'receipts/') && \Storage::disk('public')->exists($filePath)) {
-                \Storage::disk('public')->delete($filePath);
-                $purgedFilesCount++;
-            }
-            
-            // 🔒 DISABLE TIMESTAMPS: Protects the payment row updated_at column from changing
-            $payment->timestamps = false;
-            $payment->update([
-                'receipt_image' => 'purged_to_save_space.jpg'
-            ]);
-        }
+                    if (str_contains($filePath, 'receipts/') && Storage::disk('public')->exists($filePath)) {
+                        Storage::disk('public')->delete($filePath);
+                        $purgedFilesCount++;
+                    }
 
-        // =========================================================================
-        // 🛵 DIRECTORY 2 & 3: SAFELY CLEAN SECTOR 'delivery_proofs/' & 'refunds/'
-        // =========================================================================
-        $oldOrders = \App\Models\Order::where('updated_at', '<', $cutoffDate)
-            ->whereIn('order_status', ['completed', 'cancelled', 'rejected'])
-            ->where(function($query) {
-                $query->whereNotNull('delivery_receipt_image')
-                      ->orWhereNotNull('refund_receipt_image');
+                    $payment->timestamps = false;
+                    $payment->update(['receipt_image' => $sentinel]);
+                }
+            });
+
+        Order::where('updated_at', '<', $cutoffDate)
+            ->whereIn('order_status', OrderStatus::terminalValues())
+            ->where(function ($query) use ($sentinel): void {
+                $query->where(function ($sub) use ($sentinel): void {
+                    $sub->whereNotNull('delivery_receipt_image')
+                        ->where('delivery_receipt_image', '!=', $sentinel);
+                })->orWhere(function ($sub) use ($sentinel): void {
+                    $sub->whereNotNull('refund_receipt_image')
+                        ->where('refund_receipt_image', '!=', $sentinel);
+                });
             })
-            ->get();
+            ->chunkById(100, function ($orders) use (&$purgedFilesCount, $sentinel): void {
+                foreach ($orders as $order) {
+                    $dirty = false;
 
-        foreach ($oldOrders as $order) {
-            // Check & wipe rider proof-of-delivery photos inside 'delivery_proofs/' folder
-            if ($order->delivery_receipt_image && str_contains($order->delivery_receipt_image, 'delivery_proofs/')) {
-                if (\Storage::disk('public')->exists($order->delivery_receipt_image)) {
-                    \Storage::disk('public')->delete($order->delivery_receipt_image);
-                    $purgedFilesCount++;
+                    if ($order->delivery_receipt_image && str_contains($order->delivery_receipt_image, 'delivery_proofs/')) {
+                        if (Storage::disk('public')->exists($order->delivery_receipt_image)) {
+                            Storage::disk('public')->delete($order->delivery_receipt_image);
+                            $purgedFilesCount++;
+                        }
+                        $order->delivery_receipt_image = $sentinel;
+                        $dirty = true;
+                    }
+
+                    if ($order->refund_receipt_image && str_contains($order->refund_receipt_image, 'refunds/')) {
+                        if (Storage::disk('public')->exists($order->refund_receipt_image)) {
+                            Storage::disk('public')->delete($order->refund_receipt_image);
+                            $purgedFilesCount++;
+                        }
+                        $order->refund_receipt_image = $sentinel;
+                        $dirty = true;
+                    }
+
+                    if ($dirty) {
+                        $order->timestamps = false;
+                        $order->save();
+                    }
                 }
-                $order->delivery_receipt_image = 'purged_to_save_space.jpg';
-            }
+            });
 
-            // Check & wipe admin refund receipts inside 'refunds/' folder
-            if ($order->refund_receipt_image && str_contains($order->refund_receipt_image, 'refunds/')) {
-                if (\Storage::disk('public')->exists($order->refund_receipt_image)) {
-                    \Storage::disk('public')->delete($order->refund_receipt_image);
-                    $purgedFilesCount++;
-                }
-                $order->refund_receipt_image = 'purged_to_save_space.jpg';
-            }
+        $this->info("Storage purge complete. Removed {$purgedFilesCount} asset files.");
 
-            // 🔒 DISABLE TIMESTAMPS: Freeze the order row updated_at column in place permanently!
-            $order->timestamps = false;
-            $order->save();
-        }
-
-        $this->info("✨ Success! Storage purge complete. Safely removed {$purgedFilesCount} old asset images.");
-        return \Illuminate\Console\Command::SUCCESS;
+        return self::SUCCESS;
     }
 }

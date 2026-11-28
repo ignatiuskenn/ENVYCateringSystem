@@ -2,27 +2,15 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class CustomerMiddleware
+class CustomerMiddleware extends EnsureUserHasRole
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next, string $role = UserRole::Customer->value): Response
     {
-        if (!auth()->check()) {
-            return redirect('/login');
-        }
-
-        if (auth()->user()->role !== 'customer') {
-            abort(403);
-        }
-
-        return $next($request);
+        return parent::handle($request, $next, UserRole::Customer->value);
     }
 }

@@ -3,122 +3,51 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreCategoryRequest;
+use App\Http\Requests\Admin\StoreMenuItemRequest;
+use App\Http\Requests\Admin\UpdateMenuItemRequest;
 use App\Models\MenuItem;
-use Illuminate\Http\Request;
+use App\Services\MenuService;
+use Illuminate\Http\RedirectResponse;
 
 class MenuController extends Controller
 {
-    public function store(Request $request)
+    public function __construct(
+        private readonly MenuService $menuService
+    ) {}
+
+    public function storeCategory(StoreCategoryRequest $request): RedirectResponse
     {
-        $request->validate([
+        $this->menuService->createCategory((string) $request->validated('name'));
 
-            'category_id' => 'required',
+        return redirect('/admin?tab=menu')->with('success', 'New menu category created successfully.');
+    }
 
-            'name' => 'required',
+    public function store(StoreMenuItemRequest $request): RedirectResponse
+    {
+        $this->menuService->createMenuItem($request->validated(), $request->file('image'));
 
-            'description' => 'required',
+        return redirect('/admin?tab=menu')->with('success', 'Menu item added successfully.');
+    }
 
-            'capacity' => 'required',
-
-            'price' => 'required',
-
-            'image' => 'required|image'
-
-        ]);
-
-        $image = $request
-            ->file('image')
-            ->store(
-                'menu-items',
-                'public'
-            );
-
-        MenuItem::create([
-
-            'category_id' =>
-                $request->category_id,
-
-            'name' =>
-                $request->name,
-
-            'description' =>
-                $request->description,
-
-            'capacity' =>
-                $request->capacity,
-
-            'price' =>
-                $request->price,
-
-            'image_path' =>
-                $image,
-
-            'status' => true
-
-        ]);
+    public function toggle(MenuItem $menuItem): RedirectResponse
+    {
+        $this->menuService->toggleAvailability($menuItem);
 
         return redirect('/admin?tab=menu');
     }
 
-    public function toggle(MenuItem $menuItem)
+    public function update(UpdateMenuItemRequest $request, MenuItem $menuItem): RedirectResponse
     {
-        $menuItem->update([
+        $this->menuService->updateMenuItem($menuItem, $request->validated(), $request->file('image'));
 
-            'status' =>
-                !$menuItem->status
-
-        ]);
-
-        return redirect('/admin?tab=menu');
+        return redirect('/admin?tab=menu')->with('success', 'Menu item updated successfully.');
     }
 
-    public function update(
-        Request $request,
-        MenuItem $menuItem
-    )
+    public function destroy(MenuItem $menuItem): RedirectResponse
     {
-        $request->validate([
+        $this->menuService->deleteMenuItem($menuItem);
 
-            'category_id' => 'required',
-            'name' => 'required',
-            'description' => 'required',
-            'capacity' => 'required',
-            'price' => 'required'
-
-        ]);
-
-        $data = [
-
-            'category_id' => $request->category_id,
-            'name' => $request->name,
-            'description' => $request->description,
-            'capacity' => $request->capacity,
-            'price' => $request->price,
-
-        ];
-
-        if($request->hasFile('image'))
-        {
-            $data['image_path'] =
-                $request
-                    ->file('image')
-                    ->store(
-                        'menu-items',
-                        'public'
-                    );
-        }
-
-        $menuItem->update($data);
-
-        return redirect('/admin?tab=menu');
-    }
-
-    public function destroy(
-        MenuItem $menuItem
-    )
-    {
-        $menuItem->delete();
-
-        return redirect('/admin?tab=menu');
+        return redirect('/admin?tab=menu')->with('success', 'Menu item removed successfully.');
     }
 }

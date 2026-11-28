@@ -2,27 +2,15 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class AdminMiddleware
+class AdminMiddleware extends EnsureUserHasRole
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle($request, Closure $next)
+    public function handle(Request $request, Closure $next, string $role = UserRole::Admin->value): Response
     {
-        if (!auth()->check()) {
-            return redirect('/login');
-        }
-
-        if (auth()->user()->role !== 'admin') {
-            abort(403);
-        }
-
-        return $next($request);
+        return parent::handle($request, $next, UserRole::Admin->value);
     }
 }

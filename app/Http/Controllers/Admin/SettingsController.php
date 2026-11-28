@@ -3,115 +3,74 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Setting;
+use App\Http\Requests\Admin\SaveDeliveryAreaRequest;
+use App\Http\Requests\Admin\StoreBlackoutDateRequest;
+use App\Http\Requests\Admin\UpdateBusinessSettingsRequest;
+use App\Http\Requests\Admin\UpdateCapacityRequest;
+use App\Http\Requests\Admin\UpdateGcashSettingsRequest;
 use App\Models\DeliveryArea;
-use Illuminate\Http\Request;
+use App\Services\SettingsService;
+use Illuminate\Http\RedirectResponse;
 
 class SettingsController extends Controller
 {
-    /**
-     * 🏢 UPGRADED: Save business profiles, emails, and live checkout notices.
-     */
-    public function updateBusiness(Request $request)
+    public function __construct(
+        private readonly SettingsService $settings
+    ) {}
+
+    public function updateBusiness(UpdateBusinessSettingsRequest $request): RedirectResponse
     {
-        $request->validate([
-            'business_name'          => 'required|string|max:255',
-            'contact_number'         => 'nullable|string|max:50',
-            'notification_email'     => 'nullable|email|max:255',
-            'business_address'       => 'nullable|string',
-            'checkout_policy_notice' => 'nullable|string',
-        ]);
+        $this->settings->updateBusiness($request->validated());
 
-        $setting = Setting::first() ?: new Setting();
-
-        $setting->business_name          = trim($request->business_name);
-        $setting->contact_number         = trim($request->contact_number);
-        $setting->notification_email     = trim($request->notification_email);
-        $setting->business_address       = trim($request->business_address);
-        $setting->checkout_policy_notice = trim($request->checkout_policy_notice);
-        
-        $setting->save();
-
-        return redirect('/admin?tab=settings')->with('success', '⚙️ Business profile and policies updated successfully!');
+        return redirect('/admin?tab=settings')->with('success', 'Business profile and policies updated successfully.');
     }
 
-    /**
-     * 💳 Save GCash information, credentials, and image qr uploads.
-     */
-    public function updateGcash(Request $request)
+    public function updateGcash(UpdateGcashSettingsRequest $request): RedirectResponse
     {
-        $setting = Setting::first() ?: new Setting();
+        $this->settings->updateGcash($request->validated(), $request->file('gcash_qr_image'));
 
-        $setting->gcash_name   = $request->gcash_name;
-        $setting->gcash_number = $request->gcash_number;
-
-        if($request->hasFile('gcash_qr_image')) {
-            $setting->gcash_qr_image = $request->file('gcash_qr_image')->store('gcash', 'public');
-        }
-
-        $setting->save();
-
-        return redirect('/admin?tab=settings')->with('success', '💳 GCash configurations updated successfully!');
+        return redirect('/admin?tab=settings')->with('success', 'GCash payment configuration updated successfully.');
     }
 
-    /**
-     * 📊 Update daily kitchen order threshold limits.
-     */
-    public function updateCapacity(Request $request)
+    public function updateCapacity(UpdateCapacityRequest $request): RedirectResponse
     {
-        $request->validate([
-            'max_orders_per_day' => 'required|integer|min:1'
-        ]);
+        $this->settings->updateCapacity((int) $request->validated('max_orders_per_day'));
 
-        $setting = Setting::first() ?: new Setting();
-        $setting->max_orders_per_day = $request->max_orders_per_day;
-        $setting->save();
-
-        return redirect('/admin?tab=settings')->with('success', 'Daily kitchen capacity cap updated successfully!');
+        return redirect('/admin?tab=settings')->with('success', 'Daily kitchen capacity limit updated.');
     }
 
-    /**
-     * 🗺️ Logistics: Create brand-new delivery areas.
-     */
-    public function addArea(Request $request)
+    public function addArea(SaveDeliveryAreaRequest $request): RedirectResponse
     {
-        $request->validate([
-            'area_name'    => 'required|string|max:255',
-            'delivery_fee' => 'required|numeric|min:0'
-        ]);
+        $this->settings->addDeliveryArea($request->validated());
 
-        DeliveryArea::create([
-            'area_name'    => trim($request->area_name),
-            'delivery_fee' => $request->delivery_fee
-        ]);
-
-        return redirect('/admin?tab=settings')->with('success', '🗺️ New delivery area saved successfully!');
+        return redirect('/admin?tab=settings')->with('success', 'Delivery area added successfully.');
     }
 
-    /**
-     * 🗺️ Logistics: Update existing delivery areas parameters.
-     */
-    public function updateArea(Request $request, DeliveryArea $deliveryArea)
+    public function updateArea(SaveDeliveryAreaRequest $request, DeliveryArea $deliveryArea): RedirectResponse
     {
-        $request->validate([
-            'area_name'    => 'required|string|max:255',
-            'delivery_fee' => 'required|numeric|min:0'
-        ]);
+        $this->settings->updateDeliveryArea($deliveryArea, $request->validated());
 
-        $deliveryArea->update([
-            'area_name'    => trim($request->area_name),
-            'delivery_fee' => $request->delivery_fee
-        ]);
-
-        return redirect('/admin?tab=settings')->with('success', '🗺️ Delivery area parameters updated successfully!');
+        return redirect('/admin?tab=settings')->with('success', 'Delivery area updated successfully.');
     }
 
-    /**
-     * 🗺️ Logistics: Delete delivery areas records.
-     */
-    public function deleteArea(DeliveryArea $deliveryArea)
+    public function deleteArea(DeliveryArea $deliveryArea): RedirectResponse
     {
-        $deliveryArea->delete();
-        return redirect('/admin?tab=settings')->with('success', '🗑️ Delivery area removed successfully!');
+        $this->settings->deleteDeliveryArea($deliveryArea);
+
+        return redirect('/admin?tab=settings')->with('success', 'Delivery area removed.');
+    }
+
+    public function storeBlackoutDate(StoreBlackoutDateRequest $request): RedirectResponse
+    {
+        $this->settings->addBlackoutDate($request->validated());
+
+        return redirect('/admin?tab=settings')->with('success', 'Calendar blackout date locked successfully.');
+    }
+
+    public function deleteBlackoutDate(int $id): RedirectResponse
+    {
+        $this->settings->deleteBlackoutDate($id);
+
+        return redirect('/admin?tab=settings')->with('success', 'Calendar blackout date unlocked.');
     }
 }
