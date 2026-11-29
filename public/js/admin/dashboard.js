@@ -63,10 +63,14 @@
 
         document.querySelectorAll('.bottom-nav button').forEach((btn) => {
             btn.classList.remove('active');
+            btn.removeAttribute('aria-current');
         });
         const activeBtn = document.querySelector(`.bottom-nav button[data-section="${sectionId}"]`)
             || document.querySelector(`.bottom-nav button[onclick*="${sectionId}"]`);
-        if (activeBtn) activeBtn.classList.add('active');
+        if (activeBtn) {
+            activeBtn.classList.add('active');
+            activeBtn.setAttribute('aria-current', 'page');
+        }
 
         const nextUrl = new URL(window.location.href);
         nextUrl.searchParams.set('tab', sectionId);
@@ -106,13 +110,18 @@
 
         document.querySelectorAll('.order-tabs button').forEach((btn) => {
             btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
         });
 
         if (btnElement) {
             btnElement.classList.add('active');
+            btnElement.setAttribute('aria-pressed', 'true');
         } else {
             const fallbackBtn = document.querySelector(`.order-tabs button[onclick*="'${status}'"]`);
-            if (fallbackBtn) fallbackBtn.classList.add('active');
+            if (fallbackBtn) {
+                fallbackBtn.classList.add('active');
+                fallbackBtn.setAttribute('aria-pressed', 'true');
+            }
         }
     }
 
@@ -223,6 +232,22 @@
         if (modal) modal.style.display = 'none';
     }
 
+    function openFlexModal(modalOrId) {
+        const modal = typeof modalOrId === 'string' ? document.getElementById(modalOrId) : modalOrId;
+        if (modal) {
+            modal.style.removeProperty('display');
+            modal.style.display = 'flex';
+        }
+    }
+
+    function closeFlexModal(modalOrId) {
+        const modal = typeof modalOrId === 'string' ? document.getElementById(modalOrId) : modalOrId;
+        if (modal) {
+            modal.style.removeProperty('display');
+            modal.style.display = 'none';
+        }
+    }
+
     function openEditAreaModal(area) {
         const modal = document.getElementById('editAreaModal');
         const form = document.getElementById('editAreaForm');
@@ -234,42 +259,35 @@
         if (nameInput) nameInput.value = area.area_name ?? '';
         if (feeInput) feeInput.value = area.delivery_fee ?? 0;
 
-        modal.style.setProperty('display', 'flex', 'important');
+        openFlexModal(modal);
     }
 
     function closeEditAreaModal() {
-        const modal = document.getElementById('editAreaModal');
-        if (modal) modal.style.display = 'none';
+        closeFlexModal('editAreaModal');
     }
 
     function openAddAreaModal() {
-        const modal = document.getElementById('addAreaModal');
-        if (modal) modal.style.setProperty('display', 'flex', 'important');
+        openFlexModal('addAreaModal');
     }
 
     function closeAddAreaModal() {
-        const modal = document.getElementById('addAreaModal');
-        if (modal) modal.style.display = 'none';
+        closeFlexModal('addAreaModal');
     }
 
     function openCapacityModal() {
-        const modal = document.getElementById('capacitySettingsModal');
-        if (modal) modal.style.setProperty('display', 'flex', 'important');
+        openFlexModal('capacitySettingsModal');
     }
 
     function closeCapacityModal() {
-        const modal = document.getElementById('capacitySettingsModal');
-        if (modal) modal.style.setProperty('display', 'none', 'important');
+        closeFlexModal('capacitySettingsModal');
     }
 
     function openBlackoutModal() {
-        const modal = document.getElementById('addBlackoutModal');
-        if (modal) modal.style.setProperty('display', 'flex', 'important');
+        openFlexModal('addBlackoutModal');
     }
 
     function closeBlackoutModal() {
-        const modal = document.getElementById('addBlackoutModal');
-        if (modal) modal.style.display = 'none';
+        closeFlexModal('addBlackoutModal');
     }
 
     function openEditDriverModal(driver) {
@@ -297,12 +315,16 @@
         const passwordField = document.getElementById('registrationDriverPassword');
         const slashIcon = document.getElementById('eyeWithSlashIcon');
         const openIcon = document.getElementById('eyeOpenIcon');
+        const toggleBtn = document.getElementById('passwordToggleBtn');
         if (!passwordField || !slashIcon || !openIcon) return;
 
         const isHidden = passwordField.type === 'password';
         passwordField.type = isHidden ? 'text' : 'password';
         slashIcon.style.display = isHidden ? 'none' : 'block';
         openIcon.style.display = isHidden ? 'block' : 'none';
+        if (toggleBtn) {
+            toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+        }
     }
 
     function toggleAdminPasswordVisibility(inputId, buttonElement) {
@@ -703,10 +725,12 @@
             if (shouldOpen) {
                 revenueSection.style.display = 'block';
                 grossSalesCard.classList.add('is-active');
+                grossSalesCard.setAttribute('aria-expanded', 'true');
                 revenueSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } else {
                 revenueSection.style.display = 'none';
                 grossSalesCard.classList.remove('is-active');
+                grossSalesCard.setAttribute('aria-expanded', 'false');
             }
         }
 
@@ -725,23 +749,31 @@
 
         dayBoxes.forEach((box) => {
             const tooltip = box.querySelector('.calendar-tooltip-panel');
-            if (!tooltip) return;
 
-            box.addEventListener('mouseenter', () => {
-                box.style.zIndex = '99999';
-                tooltip.style.display = 'block';
-            });
+            if (tooltip) {
+                box.addEventListener('mouseenter', () => {
+                    box.style.zIndex = '99999';
+                    tooltip.style.display = 'block';
+                });
 
-            box.addEventListener('mouseleave', () => {
-                box.style.zIndex = 'auto';
-                tooltip.style.display = 'none';
+                box.addEventListener('mouseleave', () => {
+                    box.style.zIndex = 'auto';
+                    tooltip.style.display = 'none';
+                });
+            }
+
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    box.click();
+                }
             });
 
             box.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const dateValue = box.getAttribute('data-date');
 
-                if (lastClickedBox === box && dateValue) {
+                if ((lastClickedBox === box || !tooltip) && dateValue) {
                     const searchInput = document.getElementById('adminOrderSearchInput')
                         || document.querySelector('input[name="search"]');
                     if (searchInput) {
@@ -762,8 +794,10 @@
                     if (parentBox) parentBox.style.zIndex = 'auto';
                 });
 
-                box.style.zIndex = '99999';
-                tooltip.style.display = 'block';
+                if (tooltip) {
+                    box.style.zIndex = '99999';
+                    tooltip.style.display = 'block';
+                }
                 lastClickedBox = box;
             });
         });

@@ -91,14 +91,14 @@
                     <form method="POST" action="/driver/orders/{{ $job->id }}/complete" id="mobileFulfillmentForm_{{ $job->id }}" data-prevent-double-submit>
                         @csrf
                         <input type="hidden" name="compressed_photo" id="compressedPhotoDataValue_{{ $job->id }}">
-                        <input type="file" accept="image/*" capture="environment" id="deviceCameraShutterInput_{{ $job->id }}" class="hidden-file-input" onchange="processAndCompressRiderPhoto(this, {{ $job->id }})">
+                        <input type="file" accept="image/*" capture="environment" id="deviceCameraShutterInput_{{ $job->id }}" class="sr-only" aria-label="Capture delivery proof photo" onchange="processAndCompressRiderPhoto(this, {{ $job->id }})">
 
                         <button type="button" class="camera-trigger-btn" id="shutterTriggerBtn_{{ $job->id }}" onclick="document.getElementById('deviceCameraShutterInput_{{ $job->id }}').click()">
                             Take Delivery Proof Photo
                         </button>
 
                         <div id="proofPhotoPreviewCard_{{ $job->id }}" class="proof-preview-card" style="display: none;">
-                            <img id="previewImageImageFrame_{{ $job->id }}" src="" alt="Delivery proof preview">
+                            <img id="previewImageImageFrame_{{ $job->id }}" src="" alt="Delivery proof preview" width="400" height="240">
                             <div id="compressionStatsLabel_{{ $job->id }}" class="compression-stats-label">Image ready for upload</div>
                         </div>
 
@@ -110,9 +110,9 @@
             </div>
         </div>
     @empty
-        <div class="waiting-jobs-card">
-            <strong>Waiting for Orders</strong>
-            <p>Stand by. The admin will assign your next delivery order shortly.</p>
+        <div class="waiting-jobs-card" role="status">
+            <strong>No Active Dispatch Assigned</strong>
+            <p>You are caught up. New delivery jobs assigned by the kitchen admin will appear here automatically.</p>
         </div>
     @endforelse
 

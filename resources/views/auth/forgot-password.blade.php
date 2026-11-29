@@ -10,16 +10,16 @@
 
         <div class="auth-field">
             <label for="email">{{ __('Email') }}</label>
-            <input id="email" class="auth-input" type="email" name="email" value="{{ old('email') }}" required autofocus>
+            <input id="email" class="auth-input" type="email" name="email" value="{{ old('email') }}" placeholder="you@example.com" required autofocus autocomplete="username">
             <x-input-error :messages="$errors->get('email')" />
         </div>
 
-        <button type="submit" class="btn-maroon" style="width: 100%; border-radius: 8px;">
+        <button type="submit" class="btn-maroon auth-submit-btn">
             {{ __('Email Password Reset Link') }}
         </button>
 
-        <div style="text-align: center; font-size: 13px;">
-            <a href="{{ route('login') }}" style="color: #800000; font-weight: 600; text-decoration: none;">Back to Login</a>
+        <div class="auth-link">
+            <a href="{{ route('login') }}">Back to Sign In</a>
         </div>
     </form>
 </x-guest-layout>

@@ -5,17 +5,17 @@
 
     <x-flash-alerts />
 
-    <div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
-        <form method="POST" action="{{ route('verification.send') }}" style="margin: 0; width: 100%;" data-prevent-double-submit>
+    <div class="auth-form-stack">
+        <form method="POST" action="{{ route('verification.send') }}" data-prevent-double-submit>
             @csrf
-            <button type="submit" class="btn-maroon" style="width: 100%; border-radius: 8px; font-size: 13.5px;">
+            <button type="submit" class="btn-maroon auth-submit-btn">
                 {{ __('Resend Verification Email') }}
             </button>
         </form>
 
-        <form method="POST" action="{{ route('logout') }}" style="margin: 0; width: 100%;">
+        <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" style="width: 100%; border: 1.5px solid #fca5a5; background: #fff5f5; color: #b91c1c; font-weight: 800; padding: 12px; border-radius: 8px; cursor: pointer; font-size: 13.5px;">
+            <button type="submit" class="auth-danger-outline-btn">
                 {{ __('Log Out of Session') }}
             </button>
         </form>

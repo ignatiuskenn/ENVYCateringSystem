@@ -26,7 +26,7 @@
             </tr>
             <tr style="border-top: 1px solid #fee2e2;">
                 <td style="padding: 12px 0 0 0; color: #64748b; font-weight: 600;">Refund Status:</td>
-                <td style="padding: 12px 0 0 0; color: #dc2626; font-weight: 800; font-size: 14px;">Refund Pending &mdash; Awaiting Admin Ledger Review</td>
+                <td style="padding: 12px 0 0 0; color: #dc2626; font-weight: 800; font-size: 14px;">Refund Pending: Awaiting Admin Ledger Review</td>
             </tr>
         </table>
 

@@ -1,5 +1,5 @@
-<div class="bottom-nav">
-    <button type="button" data-section="orders" onclick="showSection('orders')" class="active">
+<nav class="bottom-nav" aria-label="Admin workspace navigation">
+    <button type="button" data-section="orders" onclick="showSection('orders')" class="active" aria-current="page">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
             <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
@@ -43,4 +43,4 @@
         </svg>
         <span>Analytics</span>
     </button>
-</div>
+</nav>

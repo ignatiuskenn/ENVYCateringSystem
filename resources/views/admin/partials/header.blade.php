@@ -1,6 +1,6 @@
-<div class="admin-header">
+<header class="admin-header">
     <div class="admin-brand">
-        <img src="{{ asset('images/ilaanju.jpg') }}" alt="ILA ANJU">
+        <img src="{{ asset('images/ilaanju.jpg') }}" alt="Ila Anju Foods" width="50" height="50">
         <div>
             <h1>ILA ANJU FOODS</h1>
             <p>Administration Panel</p>
@@ -12,6 +12,6 @@
         class="profile-avatar"
         aria-label="Open admin profile"
         onclick="showSection('profile')">
-        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+        <span aria-hidden="true">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
     </button>
-</div>
+</header>

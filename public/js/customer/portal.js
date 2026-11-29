@@ -30,12 +30,21 @@
         const targetEl = document.getElementById(target.id);
         if (targetEl) targetEl.style.display = target.display;
 
-        document.querySelectorAll('.nav-btn').forEach((item) => item.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach((item) => {
+            item.classList.remove('active');
+            item.removeAttribute('aria-current');
+        });
         if (btn) {
             btn.classList.add('active');
+            if (btn.classList.contains('nav-btn')) {
+                btn.setAttribute('aria-current', 'page');
+            }
         } else {
             const navBtn = document.querySelector(`.customer-bottom-nav .nav-btn[data-tab="${targetTab}"]`);
-            if (navBtn) navBtn.classList.add('active');
+            if (navBtn) {
+                navBtn.classList.add('active');
+                navBtn.setAttribute('aria-current', 'page');
+            }
         }
 
         const nextUrl = new URL(window.location.href);
@@ -71,12 +80,14 @@
     }
 
     function filterCustomerMenu(category, btn) {
-        document.querySelectorAll('.category-btn').forEach((item) => item.classList.remove('active'));
-        if (btn) {
-            btn.classList.add('active');
-        } else {
-            const fallback = document.querySelector(`.category-btn[data-category="${category}"]`);
-            if (fallback) fallback.classList.add('active');
+        document.querySelectorAll('.category-btn').forEach((item) => {
+            item.classList.remove('active');
+            item.setAttribute('aria-pressed', 'false');
+        });
+        const targetBtn = btn || document.querySelector(`.category-btn[data-category="${category}"]`);
+        if (targetBtn) {
+            targetBtn.classList.add('active');
+            targetBtn.setAttribute('aria-pressed', 'true');
         }
         applyCustomerMenuFilters();
     }
@@ -184,7 +195,8 @@
         if (modalBtn && detailImg && modalBadge) {
             modalBtn.disabled = !isAvailable;
             modalBtn.textContent = isAvailable ? 'Add To Cart' : 'Not Available';
-            modalBtn.style.background = isAvailable ? '#FFBF00' : '#cccccc';
+            modalBtn.style.background = isAvailable ? '#FFBF00' : '#E5E7EB';
+            modalBtn.style.color = isAvailable ? '#1C1917' : '#5C544E';
             modalBtn.style.cursor = isAvailable ? 'pointer' : 'not-allowed';
             detailImg.style.filter = isAvailable ? 'none' : 'blur(3px)';
             detailImg.style.transform = isAvailable ? 'scale(1)' : 'scale(1.05)';
@@ -242,10 +254,10 @@
             uploadBoxText.textContent = 'Tap to Upload Receipt Slip';
 
             if (uploadBoxSub) {
-                uploadBoxSub.style.color = '#94a3b8';
+                uploadBoxSub.style.color = '#5C544E';
                 uploadBoxSub.textContent = 'JPG, PNG, or Screenshot images accepted';
             }
-            if (uploadBoxIcon) uploadBoxIcon.style.fill = '#64748b';
+            if (uploadBoxIcon) uploadBoxIcon.style.fill = '#5C544E';
         }
     }
 
@@ -344,7 +356,7 @@
         }
 
         noticeBox.style.display = 'none';
-        dateFieldInput.style.borderColor = '#cccccc';
+        dateFieldInput.style.borderColor = '#7D7168';
         dateFieldInput.style.background = '#ffffff';
     }
 

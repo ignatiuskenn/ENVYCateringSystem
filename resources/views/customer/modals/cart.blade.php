@@ -33,6 +33,9 @@
                             class="cart-item-image"
                             src="{{ $item->menuItem?->image_path ? asset('storage/' . $item->menuItem->image_path) : asset('images/placeholder.svg') }}"
                             alt="{{ $item->menuItem?->name ?? 'Menu item' }}"
+                            width="82"
+                            height="82"
+                            loading="lazy"
                             onerror="this.onerror=null;this.src='{{ asset('images/placeholder.svg') }}';"
                         >
 

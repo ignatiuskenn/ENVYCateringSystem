@@ -15,7 +15,7 @@
         <x-password-field id="password" name="password" label="{{ __('New Password') }}" autocomplete="new-password" required />
         <x-password-field id="password_confirmation" name="password_confirmation" label="{{ __('Confirm Password') }}" autocomplete="new-password" required />
 
-        <button type="submit" class="btn-maroon" style="width: 100%; border-radius: 8px;">
+        <button type="submit" class="btn-maroon auth-submit-btn">
             {{ __('Reset Password') }}
         </button>
     </form>

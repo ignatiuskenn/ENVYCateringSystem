@@ -3,196 +3,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ILA ANJU FOODS - Catering &amp; Lechon Belly Services</title>
+    <title>Ila Anju Foods - Catering &amp; Lechon Belly in Southern Leyte</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
 </head>
-<body>
+<body id="top">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<div class="luxury-hero-viewport">
-    <div class="motion-bg-container">
-        <div class="motion-bg-asset"></div>
-        <div class="luxury-dimming-overlay"></div>
-    </div>
-
-    <nav class="luxury-nav-strip" id="globalLuxuryNav">
-        <div class="brand-cluster">
-            <img src="{{ asset('images/ilaanju.jpg') }}" alt="Ila Anju Foods Logo" class="brand-logo-disc">
-            <span class="brand-luxury-title">Ila Anju Foods</span>
-        </div>
-        <div class="auth-actions-group">
-            <a href="{{ route('login') }}" class="luxury-link-item">Login</a>
-            <a href="{{ route('register') }}" class="maroon-gold-btn">Register</a>
-        </div>
-    </nav>
-
-    <div class="hero-typography-core">
-        <h1 class="hero-main-title">Premium Catering &amp;<br>Lechon Belly Services</h1>
-        <p class="hero-sub-caption">Serving celebrations, parties, and family milestones with traditional flavors across Southern Leyte.</p>
-        <a href="{{ route('register') }}" class="luxury-cta-btn">
-            <span>Begin Your Order</span>
-            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+<header class="site-header" id="siteHeader">
+    <div class="site-header-inner">
+        <a href="#top" class="brand-cluster">
+            <img src="{{ asset('images/ilaanju.jpg') }}" alt="Ila Anju Foods logo" width="46" height="46" class="brand-logo-disc">
+            <span class="brand-text-group">
+                <span class="brand-title">Ila Anju Foods</span>
+                <span class="brand-subtitle">Sogod, Southern Leyte</span>
+            </span>
         </a>
-    </div>
-</div>
 
-<section class="landing-section">
-    <span class="section-mini-tag">Our Best Sellers</span>
-    <h2 class="section-headline-title">Explore Popular Food Trays</h2>
+        <button
+            type="button"
+            class="mobile-menu-toggle"
+            id="landingMenuToggle"
+            aria-expanded="false"
+            aria-controls="landingPrimaryNav"
+        >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+        </button>
 
-    <div class="menu-showcase-grid">
-        <article class="showcase-card">
-            <div class="showcase-media">
-                <img src="{{ asset('images/lechonbelly.jpg') }}" alt="Crispy Lechon Belly">
+        <nav class="site-nav" id="landingPrimaryNav" aria-label="Primary">
+            <a href="#signature-trays" class="nav-text-link">Menu Trays</a>
+            <a href="#booking-flow" class="nav-text-link">How Ordering Works</a>
+            <a href="#visit-us" class="nav-text-link">Kitchen &amp; Hours</a>
+
+            <div class="nav-auth-group">
+                @auth
+                    <a href="{{ auth()->user()->homePath() }}" class="btn-primary-brand">Go to My Portal</a>
+                @else
+                    <a href="{{ route('login') }}" class="btn-secondary-outline">Sign In</a>
+                    <a href="{{ route('register') }}" class="btn-primary-brand">Create Account</a>
+                @endauth
             </div>
-            <div class="showcase-body">
-                <h4>Crispy Lechon Belly</h4>
-                <p>Slow-roasted juicy pork infused with aromatic local herbs under crispy, golden skin.</p>
-                <div class="showcase-footer">
-                    <span class="showcase-badge">Premium Feast</span>
-                    <a href="{{ route('register') }}" class="maroon-gold-btn showcase-btn">Order Now</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+    <section class="hero-band">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <p class="hero-kicker">Sogod Kitchen &amp; Catering Reservations</p>
+                <h1 class="hero-title">Freshly Roasted Lechon Belly &amp; Party Food Trays</h1>
+                <p class="hero-lead">
+                    Reserve slow-roasted lechon belly, pancit bilao, and family party trays cooked fresh to schedule in Brgy. Zone V, Sogod for store pickup or local delivery across Southern Leyte.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{{ auth()->check() ? auth()->user()->homePath() : route('register') }}" class="btn-hero-primary">
+                        Order Food Trays
+                    </a>
+                    <a href="{{ route('login') }}" class="btn-hero-secondary">
+                        Customer Sign In
+                    </a>
+                </div>
+
+                <dl class="hero-facts">
+                    <div class="hero-fact-item">
+                        <dt>Pickup Location</dt>
+                        <dd>Brgy. Zone V, Sogod</dd>
+                    </div>
+                    <div class="hero-fact-item">
+                        <dt>Booking Policy</dt>
+                        <dd>Live Kitchen Slots &amp; GCash Reservation</dd>
+                    </div>
+                    <div class="hero-fact-item">
+                        <dt>Delivery Fee</dt>
+                        <dd>Paid Cash to Local Rider</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="hero-media">
+                <figure class="hero-frame">
+                    <img
+                        src="{{ asset('images/lechon.webp') }}"
+                        alt="Crispy golden roasted lechon belly prepared by Ila Anju Foods"
+                        width="960"
+                        height="720"
+                        fetchpriority="high"
+                        class="hero-feature-img"
+                    >
+                    <figcaption class="hero-caption">
+                        Cooked per scheduled slot so trays leave our kitchen hot for your gathering.
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="trays-band" id="signature-trays" aria-labelledby="traysHeading">
+        <div class="section-container">
+            <div class="section-header-split">
+                <div>
+                    <p class="section-kicker">House Specialties</p>
+                    <h2 class="section-title" id="traysHeading">Popular Catering Trays</h2>
+                </div>
+                <p class="section-lead">
+                    View full serving sizes and live item availability once signed in to the customer menu.
+                </p>
+            </div>
+
+            <div class="trays-showcase">
+                <article class="tray-card tray-card-featured">
+                    <div class="tray-media">
+                        <img
+                            src="{{ asset('images/lechonbelly.jpg') }}"
+                            alt="Slow-roasted Crispy Lechon Belly with golden crackling skin"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div class="tray-body">
+                        <span class="tray-tag">Signature Roast</span>
+                        <h3>Crispy Lechon Belly</h3>
+                        <p>
+                            Slow-roasted pork belly seasoned with aromatic herbs and lemongrass until tender inside with crisp, golden crackling skin.
+                        </p>
+                        <div class="tray-footer">
+                            <span class="tray-meta">Centerpiece feast roast</span>
+                            <a href="{{ auth()->check() ? auth()->user()->homePath() : route('register') }}" class="btn-secondary-brand">
+                                Reserve This Tray
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="trays-secondary-stack">
+                    <article class="tray-card tray-card-compact">
+                        <div class="tray-media">
+                            <img
+                                src="{{ asset('images/pancitbilao.webp') }}"
+                                alt="Special Pancit Bilao tray garnished for gatherings"
+                                width="640"
+                                height="480"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="tray-body">
+                            <span class="tray-tag">Noodle Bilao</span>
+                            <h3>Special Pancit Bilao</h3>
+                            <p>Stir-fried party noodles loaded with crisp vegetables, savory meats, and classic toppings.</p>
+                            <div class="tray-footer">
+                                <a href="{{ auth()->check() ? auth()->user()->homePath() : route('register') }}" class="btn-link-brand">
+                                    Order Special Pancit
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="tray-card tray-card-compact">
+                        <div class="tray-media">
+                            <img
+                                src="{{ asset('images/bilao.png') }}"
+                                alt="Assorted Signature Party Bilao catering platter"
+                                width="640"
+                                height="480"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="tray-body">
+                            <span class="tray-tag">Group Platter</span>
+                            <h3>Signature Party Bilao</h3>
+                            <p>Ready-to-serve Filipino feast combinations portioned for birthdays, reunions, and office celebrations.</p>
+                            <div class="tray-footer">
+                                <a href="{{ auth()->check() ? auth()->user()->homePath() : route('register') }}" class="btn-link-brand">
+                                    Book Party Bilao
+                                </a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </article>
+        </div>
+    </section>
 
-        <article class="showcase-card">
-            <div class="showcase-media">
-                <img src="{{ asset('images/pancitbilao.webp') }}" alt="Special Pancit Bilao">
+    <section class="workflow-band" id="booking-flow" aria-labelledby="workflowHeading">
+        <div class="section-container">
+            <div class="section-header-centered">
+                <p class="section-kicker">Direct Kitchen Queue</p>
+                <h2 class="section-title" id="workflowHeading">How Reservation &amp; Delivery Work</h2>
+                <p class="section-lead">
+                    Every booking checks kitchen capacity for your event date before entering preparation.
+                </p>
             </div>
-            <div class="showcase-body">
-                <h4>Special Pancit Bilao</h4>
-                <p>Traditional stir-fried noodles loaded with fresh vegetables, savory meats, and seafood.</p>
-                <div class="showcase-footer">
-                    <span class="showcase-badge">Crowd Favorite</span>
-                    <a href="{{ route('register') }}" class="maroon-gold-btn showcase-btn">Order Now</a>
+
+            <ol class="workflow-timeline">
+                <li class="workflow-step">
+                    <span class="workflow-step-num" aria-hidden="true">01</span>
+                    <h3>Choose Dishes &amp; Event Slot</h3>
+                    <p>
+                        Sign in to check live dish availability, browse tray serving sizes, and pick an open date at least {{ (int) config('ilaanju.rush_window_days', 2) + 1 }} days ahead.
+                    </p>
+                </li>
+                <li class="workflow-step">
+                    <span class="workflow-step-num" aria-hidden="true">02</span>
+                    <h3>Pay Food Total via GCash</h3>
+                    <p>
+                        Send the food amount via GCash and upload your receipt slip. For delivery orders, the rider fee is settled separately in cash upon arrival.
+                    </p>
+                </li>
+                <li class="workflow-step">
+                    <span class="workflow-step-num" aria-hidden="true">03</span>
+                    <h3>Track Kitchen Prep to Handover</h3>
+                    <p>
+                        Follow live progress from payment verification and kitchen prep to pickup readiness at Zone V or photo-confirmed rider drop-off.
+                    </p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="hub-band" id="visit-us" aria-labelledby="hubHeading">
+        <div class="section-container hub-grid">
+            <div class="hub-details-card">
+                <p class="section-kicker">Kitchen Hub &amp; Schedule</p>
+                <h2 class="section-title" id="hubHeading">Visit or Call Our Sogod Kitchen</h2>
+                <p class="hub-description">
+                    Prefer to pick up hot trays directly or confirm a short-notice rush booking within {{ config('ilaanju.rush_window_days', 2) }} days? Reach our kitchen team directly.
+                </p>
+
+                <dl class="hub-info-list">
+                    <div>
+                        <dt>Pickup Address</dt>
+                        <dd>{{ config('ilaanju.default_pickup_address') }}</dd>
+                    </div>
+                    <div>
+                        <dt>Cooking Hours</dt>
+                        <dd>Monday to Saturday, 8:00 AM to 5:00 PM (Sunday for advance reservations)</dd>
+                    </div>
+                    <div>
+                        <dt>Kitchen Hotline</dt>
+                        <dd>
+                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', (string) config('ilaanju.default_contact_number')) }}" class="hub-phone-link">
+                                {{ config('ilaanju.default_contact_number') }}
+                            </a>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="hub-policy-card">
+                <h3>Good to Know Before Booking</h3>
+                <ul class="hub-policy-list">
+                    <li>
+                        <strong>Food vs. Delivery Payment:</strong> Only the food subtotal is sent via GCash at checkout. Local delivery fees go directly to your assigned rider in cash.
+                    </li>
+                    <li>
+                        <strong>Schedule Changes &amp; Cancellations:</strong> Self-service cancellations close {{ config('ilaanju.cancellation_lock_days', 5) }} days before your event date so ingredients can be prepared fresh.
+                    </li>
+                    <li>
+                        <strong>Verified Receipts &amp; Refunds:</strong> If a selected date reaches kitchen capacity or you cancel in time, refunds and proof slips appear in your Order Tracker.
+                    </li>
+                </ul>
+
+                <div class="hub-cta-row">
+                    <a href="{{ auth()->check() ? auth()->user()->homePath() : route('register') }}" class="btn-primary-brand">
+                        Start Your Reservation
+                    </a>
                 </div>
             </div>
-        </article>
-
-        <article class="showcase-card">
-            <div class="showcase-media">
-                <img src="{{ asset('images/bilao.png') }}" alt="Premium Bilao">
-            </div>
-            <div class="showcase-body">
-                <h4>Premium Bilao</h4>
-                <p>Signature party bilao tray loaded with Filipino classics ready to serve at any gathering.</p>
-                <div class="showcase-footer">
-                    <span class="showcase-badge">Curated Menu</span>
-                    <a href="{{ route('register') }}" class="maroon-gold-btn showcase-btn">Order Now</a>
-                </div>
-            </div>
-        </article>
-    </div>
-</section>
-
-<section class="landing-section landing-section-alt">
-    <span class="section-mini-tag">Seamless Logistics</span>
-    <h2 class="section-headline-title">How to Get Your Feast</h2>
-
-    <div class="steps-row">
-        <div class="step-card">
-            <div class="step-badge">1</div>
-            <h4>Choose Your Dishes</h4>
-            <p>Explore our catering menu and build your personalized food basket online.</p>
         </div>
-
-        <div class="step-card">
-            <div class="step-badge">2</div>
-            <h4>Secure Your Booking</h4>
-            <p>Upload your GCash receipt to lock in your event date inside our kitchen queue.</p>
-        </div>
-
-        <div class="step-card">
-            <div class="step-badge">3</div>
-            <h4>Enjoy Your Feast</h4>
-            <p>Follow order progress live from kitchen prep through verified rider delivery.</p>
-        </div>
-    </div>
-</section>
-
-<section class="landing-section">
-    <span class="section-mini-tag">Crafted with Care</span>
-    <h2 class="section-headline-title">Why Choose Ila Anju Foods</h2>
-
-    <div class="pillars-flex-matrix">
-        <div class="luxury-card-pillar">
-            <div class="pillar-avatar-badge" aria-hidden="true">
-                <svg style="width: 22px; height: 22px; fill: currentColor;" viewBox="0 0 448 512"><path d="M416 0C433.7 0 448 14.3 448 32v128c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V32C0 14.3 14.3 0 32 0H416zM64 64c-17.7 0-32 14.3-32 32s14.3 32 32 32H384c17.7 0 32-14.3 32-32s-14.3-32-32-32H64zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32v192c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V256z"/></svg>
-            </div>
-            <h4 class="pillar-card-title">Catering Quality</h4>
-            <p class="pillar-card-desc">Fresh ingredients, family recipe traditions, and presentation ready for your guests.</p>
-        </div>
-
-        <div class="luxury-card-pillar">
-            <div class="pillar-avatar-badge" aria-hidden="true">
-                <svg style="width: 22px; height: 22px; fill: currentColor;" viewBox="0 0 448 512"><path d="M12.5 182.5c9.4-9.4 24.6-9.4 33.9 0L192 328.1l145.6-145.6c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-162.6 162.6c-9.4 9.4-24.6 9.4-33.9 0L12.5 216.4c-9.4-9.4-9.4-24.6 0-33.9z"/></svg>
-            </div>
-            <h4 class="pillar-card-title">Crispy Lechon Belly</h4>
-            <p class="pillar-card-desc">Golden-brown crispy skin layered over herb-seasoned pork belly roasted fresh.</p>
-        </div>
-
-        <div class="luxury-card-pillar">
-            <div class="pillar-avatar-badge" aria-hidden="true">
-                <svg style="width: 22px; height: 22px; fill: currentColor;" viewBox="0 0 512 512"><path d="M336 0c-26.5 0-48 21.5-48 48v416c0 26.5 21.5 48 48 48h128c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48H336zM16 128c-8.8 0-16 7.2-16 16s7.2 16 16 16H160c8.8 0 16-7.2 16-16s-7.2-16-16-16H16z"/></svg>
-            </div>
-            <h4 class="pillar-card-title">Reliable Event Delivery</h4>
-            <p class="pillar-card-desc">Coordinated local Southern Leyte routes so your trays arrive hot and on schedule.</p>
-        </div>
-    </div>
-</section>
+    </section>
+</main>
 
 <footer class="landing-footer">
     <div class="landing-footer-grid">
         <div class="landing-footer-col">
-            <h4 style="color: #800000;">Ila Anju Foods</h4>
-            <p>Serving gourmet food trays and crispy roasted lechon belly across Southern Leyte.</p>
+            <h2 class="footer-brand-title">Ila Anju Foods</h2>
+            <p>Serving roasted lechon belly and catering food trays across Sogod and Southern Leyte.</p>
             <div class="social-row">
-                <a href="https://www.facebook.com/ilaanjufoods" target="_blank" rel="noopener" aria-label="Ila Anju Foods Facebook Page" class="social-circle">
-                    <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <a href="https://www.facebook.com/ilaanjufoods" target="_blank" rel="noopener noreferrer" aria-label="Ila Anju Foods Facebook Page" class="social-circle">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                 </a>
                 <a href="mailto:ilaanju0703@gmail.com" aria-label="Email Ila Anju Foods" class="social-circle">
-                    <svg style="width: 17px; height: 17px; fill: currentColor;" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
                 </a>
             </div>
         </div>
 
         <div class="landing-footer-col">
-            <h4>Quick Links</h4>
-            <a href="{{ route('login') }}">Customer Login</a>
+            <h3>Navigation</h3>
+            <a href="#signature-trays">Menu Trays</a>
+            <a href="#booking-flow">How Ordering Works</a>
+            <a href="#visit-us">Kitchen &amp; Hours</a>
+            <a href="{{ route('login') }}">Customer Sign In</a>
             <a href="{{ route('register') }}">Create Account</a>
-            <a href="#globalLuxuryNav">Back to Top</a>
         </div>
 
         <div class="landing-footer-col">
-            <h4>Cooking Hours</h4>
-            <p><strong>Monday - Saturday:</strong><br>8:00 AM - 5:00 PM</p>
-            <p><strong>Sunday Reservations:</strong><br>Advance bookings only</p>
-        </div>
-
-        <div class="landing-footer-col">
-            <h4>Get In Touch</h4>
-            <p>Phone: <strong>{{ config('ilaanju.default_contact_number') }}</strong></p>
-            <p>Hub: Sogod, Southern Leyte</p>
+            <h3>Kitchen &amp; Support</h3>
+            <p><strong>Hours:</strong> Mon to Sat, 8:00 AM to 5:00 PM</p>
+            <p><strong>Hotline:</strong> {{ config('ilaanju.default_contact_number') }}</p>
+            <p><strong>Location:</strong> Brgy. Zone V, Sogod, Southern Leyte</p>
         </div>
     </div>
 
     <div class="landing-footer-bottom">
         <p>&copy; {{ date('Y') }} Ila Anju Foods. All rights reserved.</p>
-        <p class="origin-badge">Proudly Leyteno</p>
+        <p class="origin-badge">Proudly Leyte&ntilde;o</p>
     </div>
 </footer>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const navbar = document.getElementById('globalLuxuryNav');
+        const header = document.getElementById('siteHeader');
+        const menuToggle = document.getElementById('landingMenuToggle');
+        const primaryNav = document.getElementById('landingPrimaryNav');
+
         window.addEventListener('scroll', function () {
-            if (navbar) {
-                navbar.classList.toggle('scrolled', window.scrollY > 40);
+            if (header) {
+                header.classList.toggle('is-scrolled', window.scrollY > 24);
             }
         });
+
+        if (menuToggle && primaryNav) {
+            menuToggle.addEventListener('click', function () {
+                const isOpen = primaryNav.classList.toggle('is-open');
+                menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            primaryNav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    primaryNav.classList.remove('is-open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+                    primaryNav.classList.remove('is-open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuToggle.focus();
+                }
+            });
+        }
     });
 </script>
 </body>

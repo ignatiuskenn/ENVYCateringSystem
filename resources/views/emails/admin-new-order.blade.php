@@ -34,8 +34,8 @@
                     <td style="padding: 12px 0 8px 0; color: #1e293b;">
                         @foreach($order->items as $item)
                             <div style="margin-bottom: 4px;">
-                                {{ $item->item_name }} &times; {{ $item->quantity }}
-                                &mdash; {{ \App\Support\Money::format($item->subtotal) }}
+                                {{ $item->item_name }} &times; {{ $item->quantity }}:
+                                {{ \App\Support\Money::format($item->subtotal) }}
                             </div>
                         @endforeach
                     </td>

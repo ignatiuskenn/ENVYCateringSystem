@@ -1,0 +1,369 @@
+:root {
+    /* Palette: Warm Heritage Maroon, Accent Gold, Cream Surfaces (WCAG AA verified) */
+    --brand-50: #FFF5F5;
+    --brand-100: #FCE8E8;
+    --brand-200: #F5C2C2;
+    --brand-500: #991B1B;
+    --brand-600: #800000;
+    --brand-700: #650014;
+    --brand-800: #4A000E;
+
+    --accent-500: #FFBF00;
+    --accent-600: #E5A900;
+    --accent-soft: #FFFBEB;
+
+    --surface-page: #FDFBF7;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F6F2EC;
+    --surface-muted: #EFE9E0;
+
+    --ink-primary: #1C1917;
+    --ink-secondary: #4A4440;
+    --ink-muted: #5C544E;
+    --ink-on-brand: #FFFFFF;
+    --ink-on-accent: #1C1917;
+
+    --border-subtle: #EAE2D8;
+    --border-default: #DDD5CC;
+    --border-control: #7D7168;
+
+    --status-success-solid: #15803D;
+    --status-success-bg: #ECFDF5;
+    --status-success-border: #A7F3D0;
+    --status-success-ink: #065F46;
+
+    --status-warning-solid: #B45309;
+    --status-warning-bg: #FEF3C7;
+    --status-warning-border: #F59E0B;
+    --status-warning-ink: #92400E;
+
+    --status-danger-solid: #B91C1C;
+    --status-danger-bg: #FEF2F2;
+    --status-danger-border: #FECACA;
+    --status-danger-ink: #991B1B;
+
+    --status-info-solid: #1D4ED8;
+    --status-info-bg: #EFF6FF;
+    --status-info-border: #BFDBFE;
+    --status-info-ink: #1E40AF;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+    /* Radii */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --radius-pill: 9999px;
+
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Elevation */
+    --shadow-sm: 0 2px 8px rgba(28, 25, 23, 0.05);
+    --shadow-md: 0 10px 26px rgba(28, 25, 23, 0.09);
+    --shadow-lg: 0 22px 48px rgba(28, 25, 23, 0.16);
+
+    /* Motion */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --duration-fast: 150ms;
+    --duration-normal: 240ms;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Pointer Cursor Base Layer (R-39) */
+a[href],
+button,
+summary,
+select,
+label[for],
+label:has(> input[type="checkbox"], > input[type="radio"]),
+[role="button"],
+[role="link"],
+[role="tab"],
+[role="menuitem"],
+[role="option"],
+[role="switch"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
+    cursor: pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+    cursor: not-allowed !important;
+}
+
+/* Keyboard Focus Ring (R-32) */
+:focus-visible {
+    outline: 3px solid var(--brand-600);
+    outline-offset: 2px;
+}
+
+.customer-header :focus-visible,
+.admin-header :focus-visible,
+.app-header :focus-visible,
+.luxury-nav-strip :focus-visible,
+.cart-floating-bar :focus-visible {
+    outline-color: var(--accent-500);
+}
+
+/* Screen Reader & Skip Navigation Utilities */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: var(--space-4);
+    z-index: 100000;
+    background: var(--ink-primary);
+    color: var(--ink-on-brand);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    transition: top var(--duration-fast) var(--ease-standard);
+}
+
+.skip-link:focus {
+    top: var(--space-3);
+    outline: 3px solid var(--accent-500);
+    outline-offset: 2px;
+}
+
+main:focus {
+    outline: none;
+}
+
+/* Unified Flash Banners (WCAG AA + Icon Cue, never color-only) */
+.flash-alert-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+}
+
+.flash-alert-body {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    flex: 1;
+    min-width: 0;
+}
+
+.flash-alert-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.flash-alert-success {
+    background: var(--status-success-solid);
+    color: var(--ink-on-brand);
+}
+
+.flash-alert-error {
+    background: var(--status-danger-solid);
+    color: var(--ink-on-brand);
+}
+
+.flash-alert-status {
+    background: var(--status-success-bg);
+    border: 1px solid var(--status-success-border);
+    color: var(--status-success-ink);
+}
+
+.flash-alert-errors {
+    background: var(--status-danger-bg);
+    border: 1.5px solid var(--status-danger-border);
+    color: var(--status-danger-ink);
+}
+
+.flash-alert-errors-title {
+    display: block;
+    font-weight: 700;
+}
+
+.flash-alert-errors-list {
+    margin: var(--space-2) 0 0;
+    padding-left: 1.15rem;
+    font-weight: 600;
+    font-size: 0.825rem;
+}
+
+.flash-alert-close {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    margin: -6px -8px -6px 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    opacity: 0.88;
+    transition: opacity var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.flash-alert-close:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Shared Password Field (44px accessible eye toggle) */
+.password-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    text-align: left;
+}
+
+.password-field-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+}
+
+.password-field-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.password-field-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 48px 10px 12px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    background: var(--surface-card);
+    color: var(--ink-primary);
+    font: inherit;
+    font-size: 0.9rem;
+    transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.password-field-input:focus {
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.14);
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 42px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.password-toggle-btn:hover {
+    color: var(--brand-600);
+    background: var(--brand-50);
+}
+
+.password-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.password-toggle-btn .open-icon {
+    display: none;
+}
+
+/* Form Submit Loading State (R-27) */
+[type="submit"][aria-busy="true"] {
+    opacity: 0.78;
+    position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

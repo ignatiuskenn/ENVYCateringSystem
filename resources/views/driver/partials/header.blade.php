@@ -1,9 +1,9 @@
 <header class="app-header">
     <div class="driver-header-brand">
-        <img src="{{ asset('images/ilaanju.jpg') }}" alt="Ila Anju Foods" class="driver-header-logo">
+        <img src="{{ asset('images/ilaanju.jpg') }}" alt="Ila Anju Foods logo" width="48" height="48" class="driver-header-logo">
         <div class="driver-header-copy">
-            <h1>ILA ANJU FOODS</h1>
-            <p>Dispatch Panel</p>
+            <h1>Ila Anju Foods</h1>
+            <p>Courier Dispatch</p>
         </div>
     </div>
 
@@ -13,6 +13,6 @@
         aria-label="Toggle driver profile"
         onclick="toggleDriverProfileTab()"
     >
-        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+        <span aria-hidden="true">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
     </button>
 </header>

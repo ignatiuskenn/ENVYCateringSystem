@@ -8,7 +8,7 @@
 
         <x-password-field id="password" name="password" label="{{ __('Password') }}" autocomplete="current-password" required />
 
-        <button type="submit" class="btn-maroon" style="width: 100%; border-radius: 8px;">
+        <button type="submit" class="btn-maroon auth-submit-btn">
             {{ __('Confirm') }}
         </button>
     </form>

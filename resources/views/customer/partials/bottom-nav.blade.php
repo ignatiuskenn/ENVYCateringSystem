@@ -1,4 +1,4 @@
-<div class="customer-bottom-nav">
+<nav class="customer-bottom-nav" aria-label="Customer sections">
     <button type="button" class="nav-btn active" data-tab="menu" onclick="showCustomerTab('menu', this)">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="nav-icon" aria-hidden="true">
             <path d="M416 0C400 0 288 32 288 176V288c0 17.7 14.3 32 32 32h32V480c0 17.7 14.3 32 32 32s32-14.3 32-32V320h32c17.7 0 32-14.3 32-32V176C448 32 336 0 416 0zM96 0C78.3 0 64 14.3 64 32v96H48V32C48 14.3 33.7 0 16 0S0 14.3 0 32V240c0 44.2 35.8 80 80 80h16V480c0 17.7 14.3 32 32 32s32-14.3 32-32V320h16c44.2 0 80-35.8 80-80V32c0-17.7-14.3-32-32-32s-32 14.3-32 32v96H144V32c0-17.7-14.3-32-32-32z"/>
@@ -19,4 +19,4 @@
         </svg>
         <span>Tracker</span>
     </button>
-</div>
+</nav>

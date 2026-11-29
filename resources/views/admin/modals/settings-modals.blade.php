@@ -4,9 +4,9 @@
 
         <form method="POST" action="/admin/settings/capacity/update" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;" data-prevent-double-submit>
             @csrf
-            <div>
-                <h3 id="capacityModalTitle" style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Adjust Daily Kitchen Capacity</h3>
-                <p style="margin: 4px 0 0; font-size: 12px; color: #64748b;">Set maximum orders your kitchen can comfortably fulfill in a single day.</p>
+            <div style="padding-right: 40px;">
+                <h3 id="capacityModalTitle" style="margin: 0; font-size: 16px; color: #1C1917; font-weight: 800;">Adjust Daily Kitchen Capacity</h3>
+                <p style="margin: 4px 0 0; font-size: 12px; color: #5C544E;">Set maximum orders your kitchen can comfortably fulfill in a single day.</p>
             </div>
 
             <div class="settings-input-group">
@@ -21,15 +21,15 @@
     </div>
 </div>
 
-<div id="addBlackoutModal" class="settings-modal-backdrop-layer settings-override-isolated" onclick="closeBlackoutModal()" role="dialog" aria-modal="true" aria-labelledby="blackoutModalTitle">
+<div id="addBlackoutModal" class="settings-modal-backdrop-layer" onclick="closeBlackoutModal()" role="dialog" aria-modal="true" aria-labelledby="blackoutModalTitle">
     <div class="settings-modal-content-card" onclick="event.stopPropagation();">
         <button type="button" class="settings-modal-close-x" aria-label="Close blackout modal" onclick="closeBlackoutModal()">&times;</button>
 
         <form method="POST" action="/admin/settings/blackout" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;" data-prevent-double-submit>
             @csrf
-            <div>
-                <h3 id="blackoutModalTitle" style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Block Calendar Date</h3>
-                <p style="margin: 4px 0 0; font-size: 12px; color: #64748b;">Lock calendar dates on checkout to prevent customer bookings.</p>
+            <div style="padding-right: 40px;">
+                <h3 id="blackoutModalTitle" style="margin: 0; font-size: 16px; color: #1C1917; font-weight: 800;">Block Calendar Date</h3>
+                <p style="margin: 4px 0 0; font-size: 12px; color: #5C544E;">Lock calendar dates on checkout to prevent customer bookings.</p>
             </div>
 
             <div class="settings-input-group">
@@ -39,7 +39,7 @@
 
             <div class="settings-input-group">
                 <label for="blackout_reason_input" class="settings-label">Transparency Notice Message</label>
-                <input type="text" id="blackout_reason_input" name="transparency_reason" class="settings-input-field" placeholder="e.g., Closed for Holy Week Observance" required>
+                <input type="text" id="blackout_reason_input" name="transparency_reason" class="settings-input-field" placeholder="Reason shown to customers on checkout" required>
             </div>
 
             <button type="submit" class="settings-primary-btn" style="margin-top: 6px;">
@@ -49,20 +49,20 @@
     </div>
 </div>
 
-<div id="addAreaModal" class="settings-modal-backdrop-layer settings-override-isolated" onclick="closeAddAreaModal()" role="dialog" aria-modal="true" aria-labelledby="addAreaModalTitle">
+<div id="addAreaModal" class="settings-modal-backdrop-layer" onclick="closeAddAreaModal()" role="dialog" aria-modal="true" aria-labelledby="addAreaModalTitle">
     <div class="settings-modal-content-card" onclick="event.stopPropagation();">
         <button type="button" class="settings-modal-close-x" aria-label="Close add delivery area modal" onclick="closeAddAreaModal()">&times;</button>
 
         <form method="POST" action="/admin/delivery-areas" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;" data-prevent-double-submit>
             @csrf
-            <div>
-                <h3 id="addAreaModalTitle" style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Add New Delivery Area</h3>
-                <p style="margin: 4px 0 0; font-size: 12px; color: #64748b;">Specify supported barangay or zone name and its fixed courier rate.</p>
+            <div style="padding-right: 40px;">
+                <h3 id="addAreaModalTitle" style="margin: 0; font-size: 16px; color: #1C1917; font-weight: 800;">Add New Delivery Area</h3>
+                <p style="margin: 4px 0 0; font-size: 12px; color: #5C544E;">Specify supported barangay or zone name and its fixed courier rate.</p>
             </div>
 
             <div class="settings-input-group">
                 <label for="add_area_name" class="settings-label">Barangay / Zone Name</label>
-                <input type="text" id="add_area_name" name="area_name" class="settings-input-field" placeholder="e.g., Barangay Zone 5" required>
+                <input type="text" id="add_area_name" name="area_name" class="settings-input-field" placeholder="Enter barangay or zone name" required>
             </div>
 
             <div class="settings-input-group">
@@ -83,9 +83,9 @@
 
         <form id="editAreaForm" method="POST" style="margin: 0; display: flex; flex-direction: column; gap: 14px; width: 100%;" data-prevent-double-submit>
             @csrf
-            <div>
-                <h3 id="editAreaModalTitle" style="margin: 0; font-size: 16px; color: #0f172a; font-weight: 800;">Edit Delivery Area</h3>
-                <p style="margin: 4px 0 0; font-size: 12px; color: #64748b;">Update zone name or courier fee.</p>
+            <div style="padding-right: 40px;">
+                <h3 id="editAreaModalTitle" style="margin: 0; font-size: 16px; color: #1C1917; font-weight: 800;">Edit Delivery Area</h3>
+                <p style="margin: 4px 0 0; font-size: 12px; color: #5C544E;">Update zone name or courier fee.</p>
             </div>
 
             <div class="settings-input-group">

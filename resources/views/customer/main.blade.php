@@ -3,21 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ILA ANJU FOODS</title>
+    <title>Ila Anju Foods - Customer Ordering Portal</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
     <link rel="stylesheet" href="{{ asset('css/customer.css') }}">
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="customer-wrapper">
-    <x-flash-alerts />
-
     @include('customer.partials.header')
 
-    @include('customer.sections.profile')
-    @include('customer.sections.menu')
-    @include('customer.sections.checkout')
-    @include('customer.sections.tracker')
+    <div class="customer-flash-wrap">
+        <x-flash-alerts />
+    </div>
+
+    <main id="main-content" tabindex="-1">
+        @include('customer.sections.profile')
+        @include('customer.sections.menu')
+        @include('customer.sections.checkout')
+        @include('customer.sections.tracker')
+    </main>
 
     @include('customer.partials.cart-bar')
     @include('customer.partials.bottom-nav')

@@ -23,28 +23,28 @@
         </div>
     </form>
 
-    <div class="order-tabs" role="tablist" aria-label="Order status filters">
-        <button type="button" class="active" onclick="filterOrders('all', this)">All Active</button>
-        <button type="button" onclick="filterOrders('new', this)">New ({{ $newOrdersCount }})</button>
-        <button type="button" onclick="filterOrders('preparing', this)">Preparing ({{ $preparingOrdersCount }})</button>
-        <button type="button" onclick="filterOrders('ready', this)">Ready ({{ $readyOrdersCount }})</button>
-        <button type="button" onclick="filterOrders('delivery', this)">Delivering ({{ $deliveryOrdersCount }})</button>
-        <button type="button" onclick="filterOrders('completed', this)">Completed ({{ $completedOrdersCount }})</button>
-        <button type="button" onclick="filterOrders('cancelled', this)">Cancelled ({{ config('ilaanju.rolling_queue_days', 30) }} Days)</button>
-        <button type="button" onclick="filterOrders('rejected', this)">Rejected ({{ config('ilaanju.rolling_queue_days', 30) }} Days)</button>
+    <div class="order-tabs" role="group" aria-label="Order status filters">
+        <button type="button" class="active" aria-pressed="true" onclick="filterOrders('all', this)">All Active</button>
+        <button type="button" aria-pressed="false" onclick="filterOrders('new', this)">New ({{ $newOrdersCount }})</button>
+        <button type="button" aria-pressed="false" onclick="filterOrders('preparing', this)">Preparing ({{ $preparingOrdersCount }})</button>
+        <button type="button" aria-pressed="false" onclick="filterOrders('ready', this)">Ready ({{ $readyOrdersCount }})</button>
+        <button type="button" aria-pressed="false" onclick="filterOrders('delivery', this)">Delivering ({{ $deliveryOrdersCount }})</button>
+        <button type="button" aria-pressed="false" onclick="filterOrders('completed', this)">Completed ({{ $completedOrdersCount }})</button>
+        <button type="button" aria-pressed="false" onclick="filterOrders('cancelled', this)">Cancelled ({{ config('ilaanju.rolling_queue_days', 30) }} Days)</button>
+        <button type="button" aria-pressed="false" onclick="filterOrders('rejected', this)">Rejected ({{ config('ilaanju.rolling_queue_days', 30) }} Days)</button>
     </div>
 
     <div class="order-grid">
         @forelse ($orders as $order)
             @include('admin.partials.order-card', ['order' => $order])
         @empty
-            <div class="orders-empty-state">
+            <div class="orders-empty-state" role="status">
                 <strong>No orders match your current search</strong>
                 Try clearing filters or switching order status tabs.
             </div>
         @endforelse
 
-        <div id="ordersEmptyState" style="display: none;">
+        <div id="ordersEmptyState" role="status" style="display: none;">
             <strong>No orders in this queue</strong>
             Switch tabs or clear active search filters to inspect other orders.
         </div>

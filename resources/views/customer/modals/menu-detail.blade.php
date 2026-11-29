@@ -11,7 +11,7 @@
 
         <div class="modal-image-wrapper">
             <div id="modalBadgetContainer" class="not-available-badge" style="display: none;">NOT AVAILABLE</div>
-            <img id="detailImage" class="menu-detail-image" src="{{ asset('images/placeholder.svg') }}" alt="Dish preview">
+            <img id="detailImage" class="menu-detail-image" src="{{ asset('images/placeholder.svg') }}" alt="Dish preview" width="440" height="220">
         </div>
 
         <h2 id="detailName"></h2>
